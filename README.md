@@ -8,10 +8,10 @@ I wrote it to understand what happens inside a transformer: the tokenizer, causa
 
 | Model | Validation loss |
 |---|---|
-| Bigram baseline (sees one character) | 2.59 |
+| Bigram baseline (sees one character) | 2.56 |
 | **MiniGPT** (sees up to 64 characters) | **1.92** |
 
-The last 10% of the poem is the validation set. The MiniGPT score was checked on the whole validation set with the saved weights.
+The last 10% of the poem is the validation set. Both scores are for the whole validation set. The bigram score was the same in three runs.
 
 | Setting | Value |
 |---|---|
@@ -49,11 +49,6 @@ Then open `mini_gpt.ipynb` and run all cells. The notebook has two parts:
 | `minigpt_pan_tadeusz.pt` | The trained weights |
 | `pan_tadeusz.txt` | The poem, from [Wolne Lektury](https://wolnelektury.pl) |
 
-## Planned
+## Next
 
-Not built yet:
-
-- [ ] Move the model, training and sampling from the notebook into Python modules with tests
-- [ ] LoRA written from scratch: adapt the model to another Polish poet and compare it with full fine-tuning
-- [ ] int8 quantization: compare size, speed and validation loss
-- [ ] LoRA on a small pretrained open model, compared with the same model without fine-tuning
+Not built yet: LoRA and quantization, a small pretrained model tuned on Polish poetry, a classifier that guesses the poet, and a demo. The phases are in [`docs/PLAN.md`](docs/PLAN.md) and the current state in [`docs/STATUS.md`](docs/STATUS.md).

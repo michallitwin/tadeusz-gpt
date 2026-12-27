@@ -1,0 +1,36 @@
+# Tech stack
+
+"Now" is in the repo today. The rest is added in the phase that needs it, not before.
+
+| Area | Choice | From |
+|---|---|---|
+| Language and packages | Python 3.12 or newer, uv | Now |
+| Models | PyTorch | Now |
+| Checks | pytest, ruff, pyright, GitHub Actions | Phase 1 |
+| Pretrained models | Hugging Face Transformers and Datasets | Phase 4 |
+| LoRA on a pretrained model | PEFT | Phase 4 |
+| 8-bit and 4-bit weights | bitsandbytes, on an NVIDIA GPU | Phase 4 |
+| Classifier baseline | scikit-learn | Phase 5 |
+| Demo | Streamlit | Phase 7 |
+
+## Where things run
+
+- **MacBook (M2 Pro, 16 GB):** TadeuszGPT, tests, the scikit-learn baseline and the demo
+- **Google Colab with a GPU:** training and quantizing the pretrained model, and fine-tuning the classifier
+
+Colab notebooks import the code from this repo. They don't hold a second copy of it.
+
+## Choosing the pretrained model
+
+Choose it at the start of Phase 4, not earlier, because the options change quickly. It must:
+
+1. handle Polish well, checked on ten prompts
+2. have a license that allows fine-tuning and a public demo
+3. be small enough to train with LoRA on a Colab GPU, about 0.5B to 2B parameters
+
+Record the candidates, the choice and the reason in `docs/PLAN.md`.
+
+## Files
+
+- Weights over 10 MB don't go into git. Publish them on the Hugging Face Hub if Michał asks.
+- Keys and tokens go in `.env`, which git ignores.
