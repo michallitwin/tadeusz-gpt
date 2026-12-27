@@ -4,7 +4,7 @@
 
 Show, on one theme, how a language model is built, adapted, compressed and measured. The theme is Polish poetry.
 
-The reader is an engineer or a recruiter hiring for a junior AI or ML role. In two minutes they should see what was built, what the results are and what did not work.
+In two minutes a reader should see what was built, what the results are and what did not work.
 
 ## Three questions
 

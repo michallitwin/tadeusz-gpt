@@ -50,7 +50,7 @@ Eight phases. Each one ends with something that works and can be shown. Phases 1
 - [ ] After training, the frozen weights have not changed
 - [ ] Merging `A` and `B` into the original layer gives the same output, within rounding
 - [ ] The results table has all three versions, on both poets, with three seeds
-- [ ] Michał can explain why `B` starts at zero and why not both
+- [ ] The docs explain why `B` starts at zero and why not both
 
 ## Phase 3: Quantization from scratch
 

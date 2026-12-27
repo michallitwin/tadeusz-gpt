@@ -17,7 +17,7 @@
 2. Add the results to the table in `docs/EVALUATION.md`.
 3. Update `docs/STATUS.md`, and the README if a reader would notice the change.
 4. Commit with a short message that says what changed.
-5. Walk Michał through the code and ask him to explain the main idea in his own words. Don't start the next phase until it is clear.
+5. Walk Michał through the code. Don't start the next phase until it is clear.
 
 ## Checks
 

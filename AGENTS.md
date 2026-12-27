@@ -6,7 +6,7 @@ Instructions for coding agents working in this repo.
 
 TadeuszGPT is a character-level GPT built from scratch in PyTorch and trained on *Pan Tadeusz*. It is growing into a study of Polish poetry with three questions: can a model learn a poet's style, can another model tell who wrote a passage, and can a model read an old edition?
 
-It is a learning and portfolio project. Michał must be able to explain every line in a job interview.
+It is a learning project, so the code has to be easy to follow and to explain.
 
 ## Start here
 
@@ -29,8 +29,7 @@ If the documents and the code disagree, say so and ask. Don't guess.
 You write all the code. Michał directs the work, reviews it and must understand it.
 
 - Before you write code, explain the idea in a few sentences.
-- After each phase, walk him through the important lines: what goes in, what comes out, and why it is done this way.
-- Then ask him two or three questions, like those in an interview. If an answer is wrong, explain it another way.
+- After each phase, walk through the important lines: what goes in, what comes out, and why it is done this way.
 - Prefer code that is easy to explain over code that is clever.
 
 Explain things in simple Polish when he writes in Polish. Code, comments, commits and documents are in English.
