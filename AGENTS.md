@@ -24,19 +24,14 @@ Read `docs/BRAND.md` before you make a chart or change the demo.
 
 If the documents and the code disagree, say so and ask. Don't guess.
 
-## Who writes what
+## How we work
 
-| Michał writes | You write |
-|---|---|
-| `LoRALinear` and the LoRA training run | Modules moved from the notebook |
-| The int8 quantization | Tests and CI |
-| The training loops for the pretrained model and the classifier | Data loading, charts and the demo |
+You write all the code. Michał directs the work, reviews it and must understand it.
 
-For the parts Michał writes:
-
-- Explain the idea, give hints and ask questions. Don't write the solution, not even in a test or an example, unless he asks for it.
-- When he shows you code, check it against the phase's criteria. Say what is wrong and why, then let him fix it.
-- You may write the tests first, so he has something to build against.
+- Before you write code, explain the idea in a few sentences.
+- After each phase, walk him through the important lines: what goes in, what comes out, and why it is done this way.
+- Then ask him two or three questions, like those in an interview. If an answer is wrong, explain it another way.
+- Prefer code that is easy to explain over code that is clever.
 
 Explain things in simple Polish when he writes in Polish. Code, comments, commits and documents are in English.
 
@@ -45,5 +40,5 @@ Explain things in simple Polish when he writes in Polish. Code, comments, commit
 - Work on one phase at a time, in the order of `docs/PLAN.md`. Don't build ahead.
 - Report only numbers that a run in this repo produced. If a result is bad, report it as it is.
 - Keep the original checkpoint, `minigpt_pan_tadeusz.pt`, unchanged. New weights get new names.
-- Ask before you download a model or a dataset, start a training run longer than about 10 minutes, or use anything that costs money.
+- Ask before you download a model or a dataset, start a training run longer than about 10 minutes, or use anything that costs money, including API credits.
 - Never push, publish a model or deploy the demo unless Michał asks.

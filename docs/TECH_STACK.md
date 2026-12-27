@@ -10,6 +10,7 @@
 | Pretrained models | Hugging Face Transformers and Datasets | Phase 4 |
 | LoRA on a pretrained model | PEFT | Phase 4 |
 | 8-bit and 4-bit weights | bitsandbytes, on an NVIDIA GPU | Phase 4 |
+| Reference model for comparisons | Gemini API, with existing credits | Phase 4 |
 | Classifier baseline | scikit-learn | Phase 5 |
 | Demo | Streamlit | Phase 7 |
 

@@ -3,14 +3,13 @@
 ## Before a phase
 
 1. Read `docs/STATUS.md` and the phase in `docs/PLAN.md`.
-2. Say in a few sentences what will change, which files, and who writes which part.
+2. Say in a few sentences what will change, which files, and what the result will be compared with.
 3. Wait for Michał's approval.
 
 ## During a phase
 
 1. Work in small steps. Add a test with each piece of code.
-2. For the parts Michał writes, follow "Who writes what" in `AGENTS.md`.
-3. Before a long training run, do a short one, about 50 steps, to check that the loss falls and nothing crashes.
+2. Before a long training run, do a short one, about 50 steps, to check that the loss falls and nothing crashes.
 
 ## Finishing a phase
 
@@ -18,7 +17,7 @@
 2. Add the results to the table in `docs/EVALUATION.md`.
 3. Update `docs/STATUS.md`, and the README if a reader would notice the change.
 4. Commit with a short message that says what changed.
-5. Ask Michał to explain the main idea of the phase in his own words. If something is unclear, go through it again.
+5. Walk Michał through the code and ask him to explain the main idea in his own words. Don't start the next phase until it is clear.
 
 ## Checks
 

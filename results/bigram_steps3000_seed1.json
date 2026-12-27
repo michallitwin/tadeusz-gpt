@@ -13,5 +13,6 @@
   "parameters": 7569,
   "train_loss": 2.5575,
   "val_loss": 2.5609,
+  "val_accuracy": 0.2442,
   "seconds": 4
 }

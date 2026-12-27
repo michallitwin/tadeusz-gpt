@@ -14,7 +14,7 @@ import torch.nn.functional as F
 from torch import Tensor
 
 from tadeusz.data import ROOT, build_vocab, get_batch, load_text, make_splits
-from tadeusz.evaluate import WINDOW, whole_set_loss
+from tadeusz.evaluate import WINDOW, whole_set_loss, whole_set_scores
 from tadeusz.model import BigramModel, GPTConfig, MiniGPT
 
 
@@ -78,12 +78,14 @@ def main() -> None:
 
     start = time.perf_counter()
     train_model(model, train_data, val_data, config)
+    val_loss, val_accuracy = whole_set_scores(model, val_data, config.eval_window)
     result = {
         "config": asdict(config),
         "device": args.device,
         "parameters": sum(p.numel() for p in model.parameters()),
         "train_loss": round(whole_set_loss(model, train_data, config.eval_window), 4),
-        "val_loss": round(whole_set_loss(model, val_data, config.eval_window), 4),
+        "val_loss": round(val_loss, 4),
+        "val_accuracy": round(val_accuracy, 4),
         "seconds": round(time.perf_counter() - start),
     }
 

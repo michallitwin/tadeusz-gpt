@@ -1,6 +1,6 @@
 # Plan
 
-Eight phases. Each one ends with something that works and can be shown. Phases 1 to 7 are the project; Phase 8 is optional.
+Eight phases. Each one ends with something that works and can be shown. Phases 1 to 7 are the project; Phase 8 is optional. The coding agent writes the code. Michał reviews it and has to understand it before the next phase starts.
 
 | Phase | Result | Shows |
 |---|---|---|
@@ -15,8 +15,6 @@ Eight phases. Each one ends with something that works and can be shown. Phases 1
 
 ## Phase 1: Foundation
 
-**Who:** the coding agent. Michał reviews.
-
 1. Move the code from Part B of the notebook into `tadeusz/`: `data.py`, `model.py`, `train.py` and `generate.py`. Keep the names of the layers, so the saved weights still load.
 2. Add ruff, pyright, pytest and a GitHub Actions workflow.
 3. Add `tadeusz/evaluate.py`, which measures loss on a whole set, and use it for both the model and the bigram baseline.
@@ -29,8 +27,6 @@ Eight phases. Each one ends with something that works and can be shown. Phases 1
 - [ ] All the checks pass in CI
 
 ## Phase 2: LoRA from scratch
-
-**Who:** Michał writes `tadeusz/lora.py` and the training run. The agent prepares the data and the tests.
 
 1. Prepare the second poet's text, starting with Słowacki's *Beniowski*, split by canto. Keep the 87-character vocabulary and record how many characters had to be replaced or removed.
 2. Write `LoRALinear`: the frozen layer plus `(alpha / r) * B(A(x))`, with `A` small and random and `B` zero.
@@ -47,8 +43,6 @@ Eight phases. Each one ends with something that works and can be shown. Phases 1
 
 ## Phase 3: Quantization from scratch
 
-**Who:** Michał writes `tadeusz/quantize.py`. The agent writes the tests and the benchmark.
-
 1. Turn the weights of each linear layer into int8 with one scale per layer, then turn them back when the layer runs.
 2. Try one scale per output row and compare.
 3. Measure the size of the weights, the speed and the loss.
@@ -59,13 +53,12 @@ Eight phases. Each one ends with something that works and can be shown. Phases 1
 
 ## Phase 4: A pretrained model
 
-**Who:** Michał writes the training loop. The agent prepares the data and the Colab notebook.
-
 1. Choose the model with the rules in `docs/TECH_STACK.md`.
 2. Fix the prompts, the sampling settings and the test texts before training.
 3. Measure the model without tuning, including a version with example verses in the prompt.
 4. Train with PEFT LoRA on the target poet.
-5. Load the tuned model in full precision, 8-bit and 4-bit, and compare.
+5. Give the same prompts to a large Gemini model, as an upper reference. It is not trained.
+6. Load the tuned model in full precision, 8-bit and 4-bit, and compare.
 
 - [ ] The model, its license and the reason for the choice are recorded
 - [ ] Loss on the test texts is measured before and after tuning
@@ -74,8 +67,6 @@ Eight phases. Each one ends with something that works and can be shown. Phases 1
 - [ ] The notebook runs from start to finish in a new Colab session
 
 ## Phase 5: Poet classifier
-
-**Who:** Michał writes the training loop. The agent prepares the data.
 
 1. Collect works by four or five poets. Cut them into passages of similar length and split them by whole work.
 2. Remove titles, names of authors and footnotes, which would give the answer away.
@@ -89,20 +80,16 @@ Eight phases. Each one ends with something that works and can be shown. Phases 1
 
 ## Phase 6: Scoring generated text
 
-**Who:** together.
-
-1. Generate the same number of passages from the untuned model, the prompted model and the LoRA model.
+1. Generate the same number of passages from the untuned model, the prompted model, the LoRA model and Gemini.
 2. Score them with the classifier, next to real passages by the target poet.
 3. Look for long word-for-word matches with the training data.
-4. Michał rates 50 passages without knowing which model wrote them, and we compare that with the classifier.
+4. Michał, not the agent, rates 50 passages without knowing which model wrote them, and we compare that with the classifier.
 
 - [ ] The style score is reported for all versions and for real passages
 - [ ] The copying check is reported for all versions
 - [ ] The agreement between Michał's ratings and the classifier is reported
 
 ## Phase 7: Demo
-
-**Who:** the agent. Michał reviews.
 
 1. Build a Streamlit app: choose a poet, write a prompt, see the text and the classifier's guess.
 2. Finish the README: the problem, the results, what did not work, and how to run it.
@@ -114,10 +101,8 @@ Eight phases. Each one ends with something that works and can be shown. Phases 1
 
 ## Phase 8: Scans (optional)
 
-**Who:** Michał transcribes. The agent builds the comparison.
-
-1. Choose public-domain scans and transcribe 50 to 100 lines by hand, keeping the old spelling.
-2. Compare an OCR engine with a vision-language model.
+1. Choose public-domain scans. Michał transcribes 50 to 100 lines by hand, keeping the old spelling, because a model must not write its own answer key.
+2. Compare an OCR engine with a vision-language model, such as Gemini.
 
 - [ ] Character error rate is reported for both on the same lines
 - [ ] The five worst lines are shown with the reason

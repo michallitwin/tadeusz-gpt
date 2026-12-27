@@ -28,6 +28,35 @@ Remove headers, footers, footnotes and repeated passages before splitting. Recor
 
 Losses of a character model and a token model can't be compared with each other.
 
+## What each phase is compared with
+
+A phase is worth keeping only if it beats its baseline, or if the result explains why it doesn't.
+
+| Phase | Baseline | New version | Better means |
+|---|---|---|---|
+| 1 | Bigram | TadeuszGPT | Lower loss |
+| 2 | The model without tuning, and full fine-tuning | LoRA | Loss on the new poet close to full fine-tuning, with far fewer trained parameters and less forgotten |
+| 3 | float32 weights | int8 weights | Much smaller, with almost the same loss |
+| 4 | The untuned model, and the same model with examples in the prompt | LoRA | Lower loss on the test texts |
+| 5 | TF-IDF with logistic regression | Fine-tuned BERT | Higher macro F1 |
+| 6 | Text from the untuned model | Text from the LoRA model | More often taken for the target poet, without copying |
+| 8 | An OCR engine | A vision-language model | Lower character error rate |
+
+## Reading the loss
+
+The loss says how surprised the model is by the real next character. Lower is better, and 0 would be perfect. `e` to the power of the loss is roughly the number of characters the model is still choosing between.
+
+All four on the *Pan Tadeusz* validation set:
+
+| Model | Loss | Choosing between | Next character right |
+|---|---|---|---|
+| Blind guess among 87 characters | 4.47 | 87 | 1% |
+| Always the most common character | 3.39 | 30 | 14% |
+| Bigram | 2.56 | 13 | 24% |
+| TadeuszGPT | 1.92 | 7 | 42% |
+
+Loss is the main metric. Accuracy is only a help for the reader: in a poem several next characters can be correct, and accuracy doesn't see how sure the model was.
+
 ## Rules
 
 1. Compare versions on the same data, prompts and sampling settings.
@@ -36,6 +65,7 @@ Losses of a character model and a token model can't be compared with each other.
 4. Fix the prompts and the number of samples before looking at the output. Don't pick the best samples for the README without saying so.
 5. A pretrained model may have seen these poems already. Say so next to its results.
 6. Keep failed experiments, with the reason.
+7. Gemini is a reference, not a baseline to beat. Record the model name, the date and the cost.
 
 ## Results
 

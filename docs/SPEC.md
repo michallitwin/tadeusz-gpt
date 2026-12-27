@@ -39,6 +39,6 @@ One small public app. The user picks a poet and a prompt, sees the model's text 
 ## Not in scope
 
 - Training a large model from scratch
-- Paid APIs
+- Paid APIs in the demo or in the tests. A paid model may be used only as a reference in an experiment
 - User accounts or a database
 - Claims that the model understands poetry

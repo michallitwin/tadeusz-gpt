@@ -18,8 +18,8 @@ WINDOW = 64
 
 
 @torch.no_grad()
-def whole_set_loss(model: nn.Module, data: Tensor, window: int = WINDOW) -> float:
-    """Mean loss per character over the set, cut into windows that don't overlap."""
+def whole_set_scores(model: nn.Module, data: Tensor, window: int = WINDOW) -> tuple[float, float]:
+    """Loss per character and next-character accuracy, over windows that don't overlap."""
     device = next(model.parameters()).device
     n = (len(data) - 1) // window
     x = data[: n * window].view(n, window)  # (windows, time)
@@ -27,12 +27,19 @@ def whole_set_loss(model: nn.Module, data: Tensor, window: int = WINDOW) -> floa
 
     was_training = model.training
     model.eval()
-    total = 0.0
+    total, correct = 0.0, 0
     for xb, yb in zip(x.split(256), y.split(256), strict=True):
         logits = model(xb.to(device))  # (batch, time, vocab)
-        total += F.cross_entropy(logits.flatten(0, 1), yb.to(device).flatten(), reduction="sum").item()
+        targets = yb.to(device)
+        total += F.cross_entropy(logits.flatten(0, 1), targets.flatten(), reduction="sum").item()
+        correct += int((logits.argmax(dim=-1) == targets).sum())
     model.train(was_training)
-    return total / (n * window)
+    return total / (n * window), correct / (n * window)
+
+
+def whole_set_loss(model: nn.Module, data: Tensor, window: int = WINDOW) -> float:
+    """Loss per character over the whole set."""
+    return whole_set_scores(model, data, window)[0]
 
 
 def main() -> None:
@@ -42,9 +49,8 @@ def main() -> None:
 
     text = load_text()
     _, val_data = make_splits(text, build_vocab(text)[0])
-    print(
-        f"{args.checkpoint.name}: validation loss {whole_set_loss(load_model(args.checkpoint), val_data):.4f}"
-    )
+    loss, accuracy = whole_set_scores(load_model(args.checkpoint), val_data)
+    print(f"{args.checkpoint.name}: validation loss {loss:.4f}, next character right {accuracy:.1%}")
 
 
 if __name__ == "__main__":
