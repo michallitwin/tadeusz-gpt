@@ -42,6 +42,20 @@ A phase is worth keeping only if it beats its baseline, or if the result explain
 | 6 | Text from the untuned model | Text from the LoRA model | More often taken for the target poet, without copying |
 | 8 | An OCR engine | A vision-language model | Lower character error rate |
 
+## The comparison with Gemini
+
+Filled in during Phase 6. Every version gets the same prompts and writes the same number of passages.
+
+| Version | Trained by us | Taken for the target poet | Copied text | Michał's blind rating |
+|---|---|---|---|---|
+| Small model, untuned | No | | | |
+| Small model, examples in the prompt | No | | | |
+| Small model with LoRA | Yes | | | |
+| Gemini, examples in the prompt | No | | | |
+| Real passages by the poet | - | | - | |
+
+Loss is not in this table. We can't measure Gemini's loss on our texts in the same way, and models with different tokens can't be compared by loss per token.
+
 ## Reading the loss
 
 The loss says how surprised the model is by the real next character. Lower is better, and 0 would be perfect. `e` to the power of the loss is roughly the number of characters the model is still choosing between.
