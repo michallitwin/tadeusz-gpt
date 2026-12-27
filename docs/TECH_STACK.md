@@ -21,15 +21,15 @@
 
 Colab notebooks import the code from this repo. They don't hold a second copy of it.
 
-## Choosing the pretrained model
+## Choosing the pretrained models
 
-Choose it at the start of Phase 4, not earlier, because the options change quickly. It must:
+The three candidates are in Phase 4 of `docs/PLAN.md`. Check them again at the start of that phase, because the options change quickly. Each must:
 
 1. handle Polish well, checked on ten prompts
 2. have a license that allows fine-tuning and a public demo
-3. be small enough to train with LoRA on a Colab GPU, about 0.5B to 2B parameters
+3. be small enough to train with LoRA on a Colab GPU, about 0.5B to 5B parameters, in 4-bit if needed
 
-Record the candidates, the choice and the reason in `docs/PLAN.md`.
+Record any change and the reason in `docs/PLAN.md`.
 
 ## Files
 

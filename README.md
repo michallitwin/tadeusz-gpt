@@ -1,6 +1,6 @@
 # TadeuszGPT
 
-A small character-level GPT, built from scratch in PyTorch and trained on Adam Mickiewicz's *Pan Tadeusz*. It reads up to 64 characters and predicts the next one.
+A small character-level GPT, built from scratch in PyTorch and trained on Adam Mickiewicz's *Pan Tadeusz*. It reads up to 128 characters and predicts the next one.
 
 I wrote it to understand what happens inside a transformer: the tokenizer, causal self-attention, multi-head attention, transformer blocks, training and sampling are all in one notebook, [`mini_gpt.ipynb`](mini_gpt.ipynb).
 
@@ -9,23 +9,24 @@ I wrote it to understand what happens inside a transformer: the tokenizer, causa
 | Model | Validation loss |
 |---|---|
 | Bigram baseline (sees one character) | 2.56 |
-| **MiniGPT** (sees up to 64 characters) | **1.92** |
+| First version (165k parameters, sees 64 characters) | 1.92 |
+| **Version 2** (633k parameters, sees 128 characters) | **1.68** |
 
-The last 10% of the poem is the validation set. Both scores are for the whole validation set. The bigram score was the same in three runs.
+The last 10% of the poem is the validation set. All scores are for the whole validation set. The bigram and version 2 scores are the mean of three runs. Version 2 was chosen from nine sets of settings; [what helped and what didn't](docs/EVALUATION.md#phase-1b-what-lowered-the-loss) is in the docs.
 
-| Setting | Value |
+| Version 2 | Value |
 |---|---|
-| Parameters | 164,823 |
-| Blocks / heads / vector size | 3 / 4 / 64 |
-| Context | 64 characters |
+| Parameters | 632,663 |
+| Blocks / heads / vector size | 3 / 4 / 128 |
+| Context | 128 characters |
 | Vocabulary | 87 characters |
-| Training | 5,000 steps, AdamW, batch size 32 |
+| Training | 15,000 steps, AdamW, batch size 32, falling learning rate |
 
 A sample for the prompt "Litwo! Ojczyzno" (temperature 0.8, top-k 10):
 
 ```
-Stalni ochadując nogi. Telimena z słowiem siekieniu,
-I na za szlachtu z pod pod na samie sławo siegł,
+Bóg wrócili i dla ogromna z trzęsem pierścinnie,
+Ale stojąc różnie wyszlify się z gościanku
 ```
 
 It has learned the look of the verse, the punctuation and some real words and names, but not meaning. That is expected for a model and a dataset this small.
@@ -56,7 +57,8 @@ To follow how the model is built, open `mini_gpt.ipynb`. It has two parts:
 | `tadeusz/` | The same model as Python modules, with training, evaluation and generation |
 | `tests/` | The tests |
 | `results/` | Settings and scores of the training runs |
-| `minigpt_pan_tadeusz.pt` | The trained weights |
+| `tadeusz_gpt_v2.pt` | The weights of version 2 |
+| `minigpt_pan_tadeusz.pt` | The weights of the first version, trained in the notebook |
 | `pan_tadeusz.txt` | The poem, from [Wolne Lektury](https://wolnelektury.pl) |
 
 ## Next

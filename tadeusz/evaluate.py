@@ -49,7 +49,8 @@ def main() -> None:
 
     text = load_text()
     _, val_data = make_splits(text, build_vocab(text)[0])
-    loss, accuracy = whole_set_scores(load_model(args.checkpoint), val_data)
+    model = load_model(args.checkpoint)
+    loss, accuracy = whole_set_scores(model, val_data, model.config.block_size)
     print(f"{args.checkpoint.name}: validation loss {loss:.4f}, next character right {accuracy:.1%}")
 
 

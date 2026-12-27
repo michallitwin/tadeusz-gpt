@@ -3,7 +3,7 @@ import torch
 from tadeusz.evaluate import whole_set_loss
 from tadeusz.generate import generate
 from tadeusz.model import GPTConfig, MiniGPT
-from tadeusz.train import TrainConfig, train_model
+from tadeusz.train import TrainConfig, learning_rate, train_model
 
 TINY = GPTConfig(vocab_size=5, d=16, n_heads=2, n_blocks=1, block_size=8)
 
@@ -14,10 +14,11 @@ def test_training_learns_a_repeating_pattern():
     model = MiniGPT(TINY)
     before = whole_set_loss(model, data, window=8)
 
-    config = TrainConfig(model="minigpt", steps=100, lr=1e-2, block_size=8, eval_window=8)
-    train_model(model, data[:400], data[400:], config)
+    config = TrainConfig(model="minigpt", steps=100, lr=1e-2, block_size=8, eval_every=50)
+    history = train_model(model, data[:400], data[400:], config)
 
     assert whole_set_loss(model, data, window=8) < before / 4
+    assert [step for step, _ in history] == [0, 50]
 
 
 def test_same_seed_generates_the_same_text():
@@ -41,3 +42,11 @@ def test_top_k_of_one_always_takes_the_likeliest_character():
     model = MiniGPT(TINY).eval()
     likeliest = model(torch.tensor([[0, 1]]))[0, -1].argmax().item()
     assert generate(model, [0, 1], max_new_tokens=1, top_k=1)[-1] == likeliest
+
+
+def test_cosine_rate_falls_to_a_tenth():
+    config = TrainConfig(model="minigpt", steps=100, lr=1.0, block_size=8, cosine=True)
+    rates = [learning_rate(step, config) for step in range(101)]
+    assert rates[0] == 1.0
+    assert abs(rates[100] - 0.1) < 1e-9
+    assert rates == sorted(rates, reverse=True)

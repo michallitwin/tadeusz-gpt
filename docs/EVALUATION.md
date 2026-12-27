@@ -19,14 +19,14 @@ Remove headers, footers, footnotes and repeated passages before splitting. Recor
 | Part | Metric |
 |---|---|
 | TadeuszGPT | Cross-entropy loss per character, on the whole set, not on random batches |
-| Pretrained model | Loss per token, on the same texts before and after |
+| Pretrained models | Loss per character, on the same texts before and after |
 | Quantization | Size of the weights, characters or tokens per second, loss |
 | Classifier | Macro F1 and a confusion matrix |
 | Generated style | Share of passages the classifier gives to the target poet |
 | Copying | Share of generated text found word for word in the training data |
 | Reading scans | Character error rate |
 
-Losses of a character model and a token model can't be compared with each other.
+Loss per token can't be compared between models that cut text into different tokens. To compare them, divide the total loss on a text by its number of characters, and use the same texts and the same amount of context for every model.
 
 ## What each phase is compared with
 
@@ -54,7 +54,7 @@ Filled in during Phase 6. Every version gets the same prompts and writes the sam
 | Gemini, examples in the prompt | No | | | |
 | Real passages by the poet | - | | - | |
 
-Loss is not in this table. We can't measure Gemini's loss on our texts in the same way, and models with different tokens can't be compared by loss per token.
+Loss is not in this table. We can't measure Gemini's loss on our texts in the same way, so for our own models it is reported separately, per character.
 
 ## Reading the loss
 
@@ -88,3 +88,26 @@ Loss is the main metric. Accuracy is only a help for the reader: in a poem sever
 | 2026-12-27 | 0 | Bigram baseline | *Pan Tadeusz*, whole validation set | Loss | 2.56 | 3 |
 | 2026-12-27 | 0 | TadeuszGPT, original weights | *Pan Tadeusz*, whole validation set | Loss | 1.92 | 1 |
 | 2026-12-27 | 1 | TadeuszGPT, trained again with the modules, seed 0 | *Pan Tadeusz*, whole validation set | Loss | 1.93 | 1 |
+| 2026-12-27 | 1b | TadeuszGPT v2 settings | *Pan Tadeusz*, whole validation set | Loss | 1.68 | 3 |
+
+## Phase 1b: what lowered the loss
+
+Mean of three seeds, with the range of the validation loss. All ran on the Mac's GPU.
+
+| Version | Steps | Training loss | Validation loss | Range | Next character right |
+|---|---|---|---|---|---|
+| Original settings | 5,000 | 1.86 | 1.92 | 1.91 to 1.93 | 42% |
+| Falling learning rate | 5,000 | 1.96 | 2.00 | 1.99 to 2.01 | 40% |
+| Longer context, 128 | 5,000 | 1.90 | 1.96 | 1.94 to 1.97 | 41% |
+| Longer training | 15,000 | 1.67 | 1.78 | 1.78 to 1.79 | 46% |
+| Wider, d = 128 | 5,000 | 1.61 | 1.76 | 1.76 to 1.76 | 47% |
+| Wider and longer training | 15,000 | 1.39 | 1.73 | 1.72 to 1.74 | 48% |
+| The same, longer context | 15,000 | 1.29 | 1.71 | 1.70 to 1.72 | 49% |
+| The same, falling learning rate | 15,000 | 1.39 | 1.70 | 1.70 to 1.70 | 49% |
+| **All four changes (v2)** | 15,000 | 1.31 | **1.68** | 1.68 to 1.69 | 50% |
+
+- A wider model and longer training helped most.
+- A longer context and a falling learning rate made a short run worse, but helped the wider model in a long run.
+- The model now overfits: its training loss is 0.37 lower than its validation loss, against 0.07 before. More steps alone won't help. More text might.
+- The versions were chosen with the validation set, and there is no test set, so 1.68 may be slightly too good.
+- The saved v2 weights are from seed 0, which is the first run, not the best of the three.

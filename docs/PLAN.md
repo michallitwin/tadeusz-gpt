@@ -5,6 +5,7 @@ Eight phases. Each one ends with something that works and can be shown. Phases 1
 | Phase | Result | Shows |
 |---|---|---|
 | 1. Foundation | Modules, tests and CI | Engineering |
+| 1b. Lower the loss | A table of what helped, and a better base model | Experiments |
 | 2. LoRA from scratch | TadeuszGPT adapted to a second poet | How LoRA works |
 | 3. Quantization from scratch | An int8 TadeuszGPT | How quantization works |
 | 4. Pretrained model | A small Polish-capable LLM tuned with LoRA | Practical GenAI |
@@ -26,16 +27,26 @@ Eight phases. Each one ends with something that works and can be shown. Phases 1
 - [x] All the checks pass locally
 - [x] All the checks pass in CI
 
+## Phase 1b: Lower the loss
+
+1. Change one thing at a time from the original settings: longer training, a falling learning rate, a wider model, a longer context.
+2. Run each version with three seeds on the same device.
+3. Combine what helped and watch for overfitting: training loss falls while validation loss rises.
+
+- [x] The table shows every version with the mean and range of three seeds, including those that didn't help
+- [x] The training loss is shown next to the validation loss
+- [x] The base model for Phase 2 is chosen, with the reason
+
 ## Phase 2: LoRA from scratch
 
 1. Prepare the second poet's text, starting with Słowacki's *Beniowski*, split by canto. Keep the 87-character vocabulary and record how many characters had to be replaced or removed.
 2. Write `LoRALinear`: the frozen layer plus `(alpha / r) * B(A(x))`, with `A` small and random and `B` zero.
-3. Load the saved weights, then replace `q` and `v` in every head. Freeze everything else.
+3. Load `tadeusz_gpt_v2.pt`, then replace `q` and `v` in every head. Freeze everything else.
 4. Train with `r = 4`, then try `r = 2` and `r = 8`.
 5. Compare no tuning, LoRA and full fine-tuning on the second poet and on *Pan Tadeusz*.
 
 - [ ] Right after the replacement, the output is the same as before
-- [ ] With `r = 4` on `q` and `v`, 7,680 parameters are trainable
+- [ ] With `r = 4` on `q` and `v`, 15,360 parameters are trainable
 - [ ] After training, the frozen weights have not changed
 - [ ] Merging `A` and `B` into the original layer gives the same output, within rounding
 - [ ] The results table has all three versions, on both poets, with three seeds
@@ -53,14 +64,22 @@ Eight phases. Each one ends with something that works and can be shown. Phases 1
 
 ## Phase 4: A pretrained model
 
-1. Choose the model with the rules in `docs/TECH_STACK.md`.
+1. Give the three candidates the same ten prompts and check them against the rules in `docs/TECH_STACK.md`:
+
+   | Model | Parameters | Question it answers |
+   |---|---|---|
+   | `speakleash/Bielik-1.5B-v3` | 1.6B | The main candidate |
+   | `Qwen/Qwen3-1.7B-Base` | 1.7B | Does a Polish model beat a general one of similar size? |
+   | `speakleash/Bielik-4.5B-v3` | 4.8B | Does a larger model of the same family do better? |
+
+   All three have the Apache 2.0 license (checked on 2026-12-27). Bielik needs a Hugging Face account and accepted terms. Do the whole phase with Bielik 1.5B first, then add the other two.
 2. Fix the prompts, the sampling settings and the test texts before training.
 3. Measure the model without tuning, including a version with example verses in the prompt.
 4. Train with PEFT LoRA on the target poet.
 5. Give the same prompts to a large Gemini model, as an upper reference. It is not trained.
 6. Load the tuned model in full precision, 8-bit and 4-bit, and compare.
 
-- [ ] The model, its license and the reason for the choice are recorded
+- [ ] The three models are compared with the same texts, prompts and LoRA settings, and any difference in settings is recorded
 - [ ] Loss on the test texts is measured before and after tuning
 - [ ] Prompting with examples is compared with LoRA
 - [ ] Memory, speed and loss are measured for all three precisions on the same GPU

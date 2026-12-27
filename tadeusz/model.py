@@ -13,12 +13,13 @@ from torch import Tensor
 
 from tadeusz.data import ROOT
 
-CHECKPOINT = ROOT / "minigpt_pan_tadeusz.pt"
+ORIGINAL = ROOT / "minigpt_pan_tadeusz.pt"
+CHECKPOINT = ROOT / "tadeusz_gpt_v2.pt"
 
 
 @dataclass(frozen=True)
 class GPTConfig:
-    """The shape of the model. The defaults match the saved weights."""
+    """The shape of the model. The defaults match the original weights."""
 
     vocab_size: int = 87
     d: int = 64
@@ -117,7 +118,13 @@ class MiniGPT(nn.Module):
 
 
 def load_model(path: Path = CHECKPOINT, device: str = "cpu") -> MiniGPT:
-    """Load saved MiniGPT weights, ready for measuring or generating."""
-    model = MiniGPT(GPTConfig())
-    model.load_state_dict(torch.load(path, map_location=device, weights_only=True))
+    """Load a saved MiniGPT, ready for measuring or generating.
+
+    The original file holds only weights. Newer ones also hold the shape of the model.
+    """
+    saved = torch.load(path, map_location=device, weights_only=True)
+    if "config" not in saved:
+        saved = {"config": {}, "weights": saved}
+    model = MiniGPT(GPTConfig(**saved["config"]))
+    model.load_state_dict(saved["weights"])
     return model.to(device).eval()
