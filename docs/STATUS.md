@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-12-27. Phase 1 of `docs/PLAN.md` is built. CI has not run yet. Next: Phase 2, LoRA from scratch.
+Last updated: 2026-12-27. Phase 1 of `docs/PLAN.md` is done. Next: Phase 2, LoRA from scratch.
 
 ## What exists
 

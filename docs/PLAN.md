@@ -24,7 +24,7 @@ Eight phases. Each one ends with something that works and can be shown. Phases 1
 - [x] A test shows that changing a later character does not change the predictions for earlier ones
 - [x] The same seed generates the same text
 - [x] All the checks pass locally
-- [ ] All the checks pass in CI
+- [x] All the checks pass in CI
 
 ## Phase 2: LoRA from scratch
 
