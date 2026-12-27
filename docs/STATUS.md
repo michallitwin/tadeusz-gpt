@@ -7,6 +7,7 @@ Last updated: 2026-12-27. Phases 1 and 1b of `docs/PLAN.md` are done. Next: Phas
 - `tadeusz/`: `data.py`, `model.py`, `train.py`, `evaluate.py` and `generate.py`
 - `tests/` and a GitHub Actions workflow with the same checks
 - `mini_gpt.ipynb`: the original notebook, kept as the learning record
+- `results.ipynb`: the scores of all versions, and texts by the bigram, the original and v2
 - `tadeusz_gpt_v2.pt`: the best weights so far, 632,663 parameters, and the base for Phase 2
 - `minigpt_pan_tadeusz.pt`: the original weights, 164,823 parameters
 - `pan_tadeusz.txt`: the poem, from Wolne Lektury

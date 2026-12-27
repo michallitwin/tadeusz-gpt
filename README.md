@@ -54,6 +54,7 @@ To follow how the model is built, open `mini_gpt.ipynb`. It has two parts:
 | File | What it is |
 |---|---|
 | `mini_gpt.ipynb` | How the model is built, step by step |
+| `results.ipynb` | The three models side by side: scores and sample texts |
 | `tadeusz/` | The same model as Python modules, with training, evaluation and generation |
 | `tests/` | The tests |
 | `results/` | Settings and scores of the training runs |

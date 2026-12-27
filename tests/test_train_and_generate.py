@@ -2,7 +2,7 @@ import torch
 
 from tadeusz.evaluate import whole_set_loss
 from tadeusz.generate import generate
-from tadeusz.model import GPTConfig, MiniGPT
+from tadeusz.model import BigramModel, GPTConfig, MiniGPT
 from tadeusz.train import TrainConfig, learning_rate, train_model
 
 TINY = GPTConfig(vocab_size=5, d=16, n_heads=2, n_blocks=1, block_size=8)
@@ -36,6 +36,10 @@ def test_generation_keeps_the_prompt_and_goes_past_the_context():
     ids = generate(MiniGPT(TINY), [0, 1, 2], max_new_tokens=20, top_k=3)
     assert ids[:3] == [0, 1, 2]
     assert len(ids) == 23
+
+
+def test_the_bigram_can_generate_too():
+    assert len(generate(BigramModel(5), [0, 1], max_new_tokens=20, top_k=3)) == 22
 
 
 def test_top_k_of_one_always_takes_the_likeliest_character():

@@ -1,4 +1,4 @@
-"""Write text with a trained MiniGPT.
+"""Write text with a trained model.
 
 uv run python -m tadeusz.generate "Litwo! Ojczyzno"
 """
@@ -10,12 +10,16 @@ import torch
 import torch.nn.functional as F
 
 from tadeusz.data import build_vocab, decode, encode, load_text
-from tadeusz.model import CHECKPOINT, MiniGPT, load_model
+from tadeusz.model import CHECKPOINT, BigramModel, MiniGPT, load_model
 
 
 @torch.no_grad()
 def generate(
-    model: MiniGPT, ids: list[int], max_new_tokens: int, temperature: float = 0.8, top_k: int | None = 10
+    model: MiniGPT | BigramModel,
+    ids: list[int],
+    max_new_tokens: int,
+    temperature: float = 0.8,
+    top_k: int | None = 10,
 ) -> list[int]:
     """Add characters one at a time. Higher temperature is more random; top_k keeps the k likeliest."""
     model.eval()

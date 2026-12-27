@@ -34,6 +34,7 @@ class BigramModel(nn.Module):
 
     def __init__(self, vocab_size: int) -> None:
         super().__init__()
+        self.config = GPTConfig(vocab_size, block_size=1)  # generate() reads the context length here
         self.table = nn.Embedding(vocab_size, vocab_size)
 
     def forward(self, x: Tensor) -> Tensor:
