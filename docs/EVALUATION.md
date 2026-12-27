@@ -42,4 +42,5 @@ Losses of a character model and a token model can't be compared with each other.
 | Date | Phase | Version | Data | Metric | Result | Runs |
 |---|---|---|---|---|---|---|
 | 2026-12-27 | 0 | Bigram baseline | *Pan Tadeusz*, whole validation set | Loss | 2.56 | 3 |
-| 2026-12-27 | 0 | TadeuszGPT | *Pan Tadeusz*, whole validation set | Loss | 1.92 | 1 |
+| 2026-12-27 | 0 | TadeuszGPT, original weights | *Pan Tadeusz*, whole validation set | Loss | 1.92 | 1 |
+| 2026-12-27 | 1 | TadeuszGPT, trained again with the modules, seed 0 | *Pan Tadeusz*, whole validation set | Loss | 1.93 | 1 |

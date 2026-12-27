@@ -36,7 +36,14 @@ It has learned the look of the verse, the punctuation and some real words and na
 uv sync
 ```
 
-Then open `mini_gpt.ipynb` and run all cells. The notebook has two parts:
+Write some verse, or measure the saved weights:
+
+```bash
+uv run python -m tadeusz.generate "Litwo! Ojczyzno"
+uv run python -m tadeusz.evaluate
+```
+
+To follow how the model is built, open `mini_gpt.ipynb`. It has two parts:
 
 - **Part A:** attention by hand, then learned query, key and value on a small memory task
 - **Part B:** the tokenizer, a bigram baseline, the causal mask, multi-head attention, transformer blocks, training and text generation
@@ -45,7 +52,10 @@ Then open `mini_gpt.ipynb` and run all cells. The notebook has two parts:
 
 | File | What it is |
 |---|---|
-| `mini_gpt.ipynb` | The whole project, step by step |
+| `mini_gpt.ipynb` | How the model is built, step by step |
+| `tadeusz/` | The same model as Python modules, with training, evaluation and generation |
+| `tests/` | The tests |
+| `results/` | Settings and scores of the training runs |
 | `minigpt_pan_tadeusz.pt` | The trained weights |
 | `pan_tadeusz.txt` | The poem, from [Wolne Lektury](https://wolnelektury.pl) |
 

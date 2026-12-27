@@ -21,11 +21,12 @@ Eight phases. Each one ends with something that works and can be shown. Phases 1
 2. Add ruff, pyright, pytest and a GitHub Actions workflow.
 3. Add `tadeusz/evaluate.py`, which measures loss on a whole set, and use it for both the model and the bigram baseline.
 
-- [ ] The original checkpoint loads and has 164,823 parameters
-- [ ] Its loss on the whole validation set is 1.92, and the bigram baseline has 2.56
-- [ ] A test shows that changing a later character does not change the predictions for earlier ones
-- [ ] The same seed generates the same text
-- [ ] All the checks pass locally and in CI
+- [x] The original checkpoint loads and has 164,823 parameters
+- [x] Its loss on the whole validation set is 1.92, and the bigram baseline has 2.56
+- [x] A test shows that changing a later character does not change the predictions for earlier ones
+- [x] The same seed generates the same text
+- [x] All the checks pass locally
+- [ ] All the checks pass in CI
 
 ## Phase 2: LoRA from scratch
 

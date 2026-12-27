@@ -1,28 +1,37 @@
 # Status
 
-Last updated: 2026-12-27. No phase of `docs/PLAN.md` has started.
+Last updated: 2026-12-27. Phase 1 of `docs/PLAN.md` is built. CI has not run yet. Next: Phase 2, LoRA from scratch.
 
 ## What exists
 
-- `mini_gpt.ipynb`: attention by hand, a tokenizer, a bigram baseline, MiniGPT, training and text generation
-- `minigpt_pan_tadeusz.pt`: the trained weights, 164,823 parameters
+- `tadeusz/`: `data.py`, `model.py`, `train.py`, `evaluate.py` and `generate.py`
+- `tests/` and a GitHub Actions workflow with the same checks
+- `mini_gpt.ipynb`: the original notebook, kept as the learning record
+- `minigpt_pan_tadeusz.pt`: the original weights, 164,823 parameters
 - `pan_tadeusz.txt`: the poem, from Wolne Lektury
+- `results/`: the settings and scores of each training run
 
-TadeuszGPT has a validation loss of 1.92 on the whole validation set. The bigram baseline has 2.56, the same in three runs. The 2.59 printed in the notebook is the loss of one training batch, not a validation loss.
+TadeuszGPT has a validation loss of 1.92 on the whole validation set. A new run of the same training with the modules gives 1.93. The bigram baseline has 2.56 with three seeds. The 2.59 printed in the notebook is the loss of one training batch, not a validation loss.
 
 ## What does not exist yet
 
-Python modules, tests, CI, LoRA, quantization, a pretrained model, a classifier, a demo and anything with scans.
+LoRA, quantization, a pretrained model, a classifier, a demo and anything with scans.
 
 ## Commands
 
 - `uv sync`: installs the dependencies
-- Open `mini_gpt.ipynb` and run all cells to train the model again. This overwrites `minigpt_pan_tadeusz.pt`, so restore it with `git restore minigpt_pan_tadeusz.pt`
+- `uv run python -m tadeusz.generate "Litwo! Ojczyzno"`: writes text
+- `uv run python -m tadeusz.evaluate`: measures the original weights, or others with `--checkpoint`
+- `uv run python -m tadeusz.train --model minigpt --seed 0`: trains the model, about two to three minutes on the MacBook
+- `uv run python -m tadeusz.train --model bigram --seed 0`: trains the baseline, a few seconds
 
-The commands in `docs/PROCESS.md` under "Checks" work from Phase 1.
+Training saves scores to `results/` and weights to `checkpoints/`, which git ignores. The original weights are never overwritten by these commands. Running the whole notebook does overwrite them; restore them with `git restore minigpt_pan_tadeusz.pt`.
+
+The checks are in `docs/PROCESS.md`.
 
 ## Known limits
 
 - The model sees only 64 characters and has learned the look of the verse, not its meaning.
-- There is one training run and no test set for *Pan Tadeusz*.
+- There is no test set for *Pan Tadeusz*.
 - The model knows only the 87 characters found in *Pan Tadeusz*.
+- The notebook is not linted or tested.
