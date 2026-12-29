@@ -43,6 +43,18 @@ Version 2 adapted to Juliusz Słowacki's *Beniowski*, with [LoRA written from sc
 
 LoRA gets 78% of the improvement with 2.4% of the parameters. On a model this small, full fine-tuning is still better, and LoRA forgets *Pan Tadeusz* only slightly less. [All the runs](docs/EVALUATION.md#phase-2-lora-against-full-fine-tuning) are in the docs.
 
+### Smaller with int8
+
+The weights of version 2 stored as int8, with [quantization written from scratch](tadeusz/quantize.py). Mean of three models.
+
+| Weights | Size | Validation loss | Characters per second, on a laptop CPU |
+|---|---|---|---|
+| float32 | 2.53 MB | 1.6835 | 367 |
+| int8, one scale per layer | 0.73 MB | 1.6839 | 295 |
+| int8, one scale per row | 0.74 MB | 1.6838 | 294 |
+
+int8 made the model 3.5 times smaller, but **not faster**: it is about 20% slower, because the weights are turned back into floats every time they are used. [The details](docs/EVALUATION.md#phase-3-int8-weights) are in the docs.
+
 ## Run it
 
 ```bash
@@ -77,7 +89,7 @@ To follow how the model is built, open `mini_gpt.ipynb`. It has two parts:
 
 ## Next
 
-Not built yet: quantization, a small pretrained model tuned on Polish poetry, a classifier that guesses the poet, and a demo. The phases are in [`docs/PLAN.md`](docs/PLAN.md) and the current state in [`docs/STATUS.md`](docs/STATUS.md).
+Not built yet: a small pretrained model tuned on Polish poetry, a classifier that guesses the poet, and a demo. The phases are in [`docs/PLAN.md`](docs/PLAN.md) and the current state in [`docs/STATUS.md`](docs/STATUS.md).
 
 ## License
 

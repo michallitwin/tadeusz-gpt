@@ -1,0 +1,1 @@
+{"float32": {"bytes": 2530652, "val_loss": 1.68966, "characters_per_second": [369, 366, 367, 365, 367]}, "int8_per_layer": {"bytes": 727956, "val_loss": 1.69009, "characters_per_second": [296, 297, 294, 294, 295]}, "int8_per_row": {"bytes": 741944, "val_loss": 1.68948, "characters_per_second": [293, 293, 294, 297, 294]}}

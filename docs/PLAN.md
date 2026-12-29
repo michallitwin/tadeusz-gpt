@@ -58,9 +58,9 @@ Eight phases. Each one ends with something that works and can be shown. Phases 1
 2. Try one scale per output row and compare.
 3. Measure the size of the weights, the speed and the loss.
 
-- [ ] A test checks that the rounding error of each weight is at most half a step
-- [ ] The table shows float32, int8 per layer and int8 per row
-- [ ] The README says plainly whether int8 made the model faster. It may not, because the weights are turned back into floats
+- [x] A test checks that the rounding error of each weight is at most half a step
+- [x] The table shows float32, int8 per layer and int8 per row
+- [x] The README says plainly whether int8 made the model faster. It may not, because the weights are turned back into floats
 
 ## Phase 4: A pretrained model
 

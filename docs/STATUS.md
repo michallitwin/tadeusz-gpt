@@ -1,11 +1,12 @@
 # Status
 
-Last updated: 2026-12-29. Phases 1, 1b and 2 of `docs/PLAN.md` are done. Next: Phase 3, quantization from scratch.
+Last updated: 2026-12-29. Phases 1 to 3 of `docs/PLAN.md` are done. Next: Phase 4, a pretrained model.
 
 ## What exists
 
 - `tadeusz/`: `data.py`, `model.py`, `train.py`, `evaluate.py` and `generate.py`
 - `tadeusz/lora.py`, `finetune.py` and `final_test.py`: LoRA from scratch, the fine-tuning runs and their test
+- `tadeusz/quantize.py`: int8 weights from scratch, and their size, loss and speed
 - `tests/` and a GitHub Actions workflow with the same checks
 - `mini_gpt.ipynb`: the original notebook, kept as the learning record
 - `results.ipynb`: the scores of all versions, and texts by the bigram, the original and v2
@@ -19,9 +20,11 @@ TadeuszGPT v2 has a validation loss of 1.68, the mean of three seeds. The origin
 
 Adapted to *Beniowski*, v2 goes from a test loss of 2.22 to 1.81 with LoRA (r = 4) and 1.70 with full fine-tuning.
 
+With int8 weights, v2 takes 0.73 MB instead of 2.53 MB with almost the same loss, but writes about 20% slower.
+
 ## What does not exist yet
 
-Quantization, a pretrained model, a classifier, a demo and anything with scans.
+A pretrained model, a classifier, a demo and anything with scans.
 
 ## Commands
 
@@ -33,6 +36,7 @@ Quantization, a pretrained model, a classifier, a demo and anything with scans.
 - `uv run python -m tadeusz.train --name v2 --d 128 --block-size 128 --steps 15000 --cosine --device mps`: trains v2 again, about four minutes
 - `uv run python -m tadeusz.finetune --method lora --r 4 --seed 0 --device mps`: adapts v2 to *Beniowski*, about a minute. For full fine-tuning use `--method full --lr 0.0001`
 - `uv run python -m tadeusz.final_test --device mps`: measures the tuned models on the test cantos. It needs their weights in `checkpoints/`
+- `uv run python -m tadeusz.quantize`: compares float32 with int8, a few seconds
 
 Training saves scores to `results/` and weights to `checkpoints/`, which git ignores. The original weights are never overwritten by these commands. Running the whole notebook does overwrite them; restore them with `git restore minigpt_pan_tadeusz.pt`.
 

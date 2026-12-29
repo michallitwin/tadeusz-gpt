@@ -92,6 +92,9 @@ Loss is the main metric. Accuracy is only a help for the reader: in a poem sever
 | 2026-12-29 | 2 | v2 without tuning | *Beniowski*, test set | Loss | 2.22 | 1 |
 | 2026-12-29 | 2 | v2 with LoRA, r = 4 | *Beniowski*, test set | Loss | 1.81 | 3 |
 | 2026-12-29 | 2 | v2 with full fine-tuning | *Beniowski*, test set | Loss | 1.70 | 3 |
+| 2026-12-29 | 3 | v2, float32 | *Pan Tadeusz*, whole validation set | Loss | 1.6835 | 3 |
+| 2026-12-29 | 3 | v2, int8 per layer | *Pan Tadeusz*, whole validation set | Loss | 1.6839 | 3 |
+| 2026-12-29 | 3 | v2, int8 per row | *Pan Tadeusz*, whole validation set | Loss | 1.6838 | 3 |
 
 ## Phase 1b: what lowered the loss
 
@@ -154,3 +157,18 @@ The learning rate was not tuned again for r = 2 and r = 8. `alpha` stayed at 8, 
 The correction is `(alpha / r) * B(A(x))`. With `B` at zero it is zero, so training starts from exactly the old model.
 
 If `A` were zero too, nothing would ever be learned. The gradient of `A` is multiplied by `B`, and the gradient of `B` by `A`, so both would stay at zero. With a random `A`, `B` moves in the first step, and `A` from the second.
+
+## Phase 3: int8 weights
+
+The three seeds of TadeuszGPT v2, with the weights of every linear layer stored as int8. Nothing was trained. The loss is on the whole *Pan Tadeusz* validation set. The speed is for writing 500 characters on the CPU of a MacBook with an M2 Pro: the median of five rounds, in which the versions take turns.
+
+| Version | Size of the weights | Validation loss | Change, by seed | Characters per second |
+|---|---|---|---|---|
+| float32 | 2.53 MB | 1.6835 | - | 367 |
+| int8, one scale per layer | 0.73 MB | 1.6839 | +0.0003, +0.0004, +0.0004 | 295 |
+| int8, one scale per row | 0.74 MB | 1.6838 | +0.0005, +0.0004, -0.0002 | 294 |
+
+- The weights are 3.5 times smaller, and the loss is almost the same. The three seeds of v2 differ from each other by 0.013, far more than int8 changes any of them.
+- It is not 4 times smaller, because the embeddings, layer norms, biases and scales stay float32. They are 5% of the parameters.
+- int8 made the model about 20% slower. The weights are turned back into floats every time a layer runs, which is extra work. A faster version would need to multiply the int8 numbers directly.
+- One scale per row makes the average rounding error of a weight smaller, 0.0006 against 0.0010, but the loss doesn't show a clear difference. One scale per layer is already precise enough for this model.
