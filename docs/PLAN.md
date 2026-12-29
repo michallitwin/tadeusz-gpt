@@ -45,12 +45,12 @@ Eight phases. Each one ends with something that works and can be shown. Phases 1
 4. Train with `r = 4`, then try `r = 2` and `r = 8`.
 5. Compare no tuning, LoRA and full fine-tuning on the second poet and on *Pan Tadeusz*.
 
-- [ ] Right after the replacement, the output is the same as before
-- [ ] With `r = 4` on `q` and `v`, 15,360 parameters are trainable
-- [ ] After training, the frozen weights have not changed
-- [ ] Merging `A` and `B` into the original layer gives the same output, within rounding
-- [ ] The results table has all three versions, on both poets, with three seeds
-- [ ] The docs explain why `B` starts at zero and why not both
+- [x] Right after the replacement, the output is the same as before
+- [x] With `r = 4` on `q` and `v`, 15,360 parameters are trainable
+- [x] After training, the frozen weights have not changed
+- [x] Merging `A` and `B` into the original layer gives the same output, within rounding
+- [x] The results table has all three versions, on both poets, with three seeds
+- [x] The docs explain why `B` starts at zero and why not both
 
 ## Phase 3: Quantization from scratch
 

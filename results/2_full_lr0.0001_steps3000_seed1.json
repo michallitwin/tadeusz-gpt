@@ -1,0 +1,1 @@
+{"config": {"method": "full", "steps": 3000, "lr": 0.0001, "seed": 1, "r": 4, "alpha": 8}, "device": "mps", "trainable": 632663, "history": [[0, 2.1464], [500, 1.6908], [1000, 1.6671], [1500, 1.6526], [2000, 1.6452], [2500, 1.6407]], "beniowski_train_loss": 1.5167, "beniowski_val_loss": 1.6375, "pan_tadeusz_val_loss": 1.7863, "seconds": 43}

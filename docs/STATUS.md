@@ -1,23 +1,27 @@
 # Status
 
-Last updated: 2026-12-27. Phases 1 and 1b of `docs/PLAN.md` are done. Next: Phase 2, LoRA from scratch.
+Last updated: 2026-12-29. Phases 1, 1b and 2 of `docs/PLAN.md` are done. Next: Phase 3, quantization from scratch.
 
 ## What exists
 
 - `tadeusz/`: `data.py`, `model.py`, `train.py`, `evaluate.py` and `generate.py`
+- `tadeusz/lora.py`, `finetune.py` and `final_test.py`: LoRA from scratch, the fine-tuning runs and their test
 - `tests/` and a GitHub Actions workflow with the same checks
 - `mini_gpt.ipynb`: the original notebook, kept as the learning record
 - `results.ipynb`: the scores of all versions, and texts by the bigram, the original and v2
 - `tadeusz_gpt_v2.pt`: the best weights so far, 632,663 parameters, and the base for Phase 2
 - `minigpt_pan_tadeusz.pt`: the original weights, 164,823 parameters
 - `pan_tadeusz.txt`: the poem, from Wolne Lektury
+- `data/`: Słowacki's *Beniowski*, its source and its splits, loaded by `tadeusz/beniowski.py`
 - `results/`: the settings and scores of each training run
 
 TadeuszGPT v2 has a validation loss of 1.68, the mean of three seeds. The original has 1.92 on the whole validation set. A new run of the same training with the modules gives 1.93. The bigram baseline has 2.56 with three seeds. The 2.59 printed in the notebook is the loss of one training batch, not a validation loss.
 
+Adapted to *Beniowski*, v2 goes from a test loss of 2.22 to 1.81 with LoRA (r = 4) and 1.70 with full fine-tuning.
+
 ## What does not exist yet
 
-LoRA, quantization, a pretrained model, a classifier, a demo and anything with scans.
+Quantization, a pretrained model, a classifier, a demo and anything with scans.
 
 ## Commands
 
@@ -27,6 +31,8 @@ LoRA, quantization, a pretrained model, a classifier, a demo and anything with s
 - `uv run python -m tadeusz.train --model minigpt --seed 0`: trains the model, one to three minutes on the MacBook. Add `--device mps` to use its GPU
 - `uv run python -m tadeusz.train --model bigram --seed 0`: trains the baseline, a few seconds
 - `uv run python -m tadeusz.train --name v2 --d 128 --block-size 128 --steps 15000 --cosine --device mps`: trains v2 again, about four minutes
+- `uv run python -m tadeusz.finetune --method lora --r 4 --seed 0 --device mps`: adapts v2 to *Beniowski*, about a minute. For full fine-tuning use `--method full --lr 0.0001`
+- `uv run python -m tadeusz.final_test --device mps`: measures the tuned models on the test cantos. It needs their weights in `checkpoints/`
 
 Training saves scores to `results/` and weights to `checkpoints/`, which git ignores. The original weights are never overwritten by these commands. Running the whole notebook does overwrite them; restore them with `git restore minigpt_pan_tadeusz.pt`.
 

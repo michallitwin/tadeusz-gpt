@@ -89,6 +89,9 @@ Loss is the main metric. Accuracy is only a help for the reader: in a poem sever
 | 2026-12-27 | 0 | TadeuszGPT, original weights | *Pan Tadeusz*, whole validation set | Loss | 1.92 | 1 |
 | 2026-12-27 | 1 | TadeuszGPT, trained again with the modules, seed 0 | *Pan Tadeusz*, whole validation set | Loss | 1.93 | 1 |
 | 2026-12-27 | 1b | TadeuszGPT v2 settings | *Pan Tadeusz*, whole validation set | Loss | 1.68 | 3 |
+| 2026-12-29 | 2 | v2 without tuning | *Beniowski*, test set | Loss | 2.22 | 1 |
+| 2026-12-29 | 2 | v2 with LoRA, r = 4 | *Beniowski*, test set | Loss | 1.81 | 3 |
+| 2026-12-29 | 2 | v2 with full fine-tuning | *Beniowski*, test set | Loss | 1.70 | 3 |
 
 ## Phase 1b: what lowered the loss
 
@@ -111,3 +114,43 @@ Mean of three seeds, with the range of the validation loss. All ran on the Mac's
 - The model now overfits: its training loss is 0.37 lower than its validation loss, against 0.07 before. More steps alone won't help. More text might.
 - The versions were chosen with the validation set, and there is no test set, so 1.68 may be slightly too good.
 - The saved v2 weights are from seed 0, which is the first run, not the best of the three.
+
+## Phase 2: LoRA against full fine-tuning
+
+TadeuszGPT v2 adapted to Słowacki's *Beniowski*: 3,000 steps, mean of three seeds, with the range of the *Beniowski* validation loss. The splits are in `data/README.md`.
+
+| Version | Trained parameters | *Beniowski*, validation | Range | *Beniowski*, test | *Pan Tadeusz*, validation |
+|---|---|---|---|---|---|
+| No tuning | 0 | 2.15 | one model | 2.22 | 1.68 |
+| LoRA, r = 2 | 7,680 | 1.77 | 1.77 to 1.77 | 1.83 | 1.76 |
+| LoRA, r = 4 | 15,360 | 1.75 | 1.75 to 1.75 | 1.81 | 1.77 |
+| LoRA, r = 8 | 30,720 | 1.74 | 1.74 to 1.74 | 1.79 | 1.79 |
+| Full fine-tuning | 632,663 | 1.64 | 1.64 to 1.64 | 1.70 | 1.79 |
+
+- LoRA with r = 4 trains 2.4% of the parameters and gets 78% of the improvement of full fine-tuning on the test set.
+- LoRA was expected to forget much less of *Pan Tadeusz*. It forgets only a little less, and with r = 8 about the same.
+- Full fine-tuning with a smaller learning rate (0.00003) was better than every LoRA version on both poets: 1.67 and 1.73 on the validation sets. This is one run.
+- LoRA was not faster: about 50 seconds a run, against 45. At this size there is little to save.
+
+### Choosing the learning rate
+
+One run each, seed 0, r = 4 for LoRA. The lowest *Beniowski* validation loss was chosen.
+
+| Method | Learning rate | *Beniowski*, validation | *Pan Tadeusz*, validation |
+|---|---|---|---|
+| LoRA | 0.0003 | 1.77 | 1.76 |
+| **LoRA** | 0.001 | **1.75** | 1.77 |
+| LoRA | 0.003 | 1.76 | 1.78 |
+| LoRA | 0.01 | 1.77 | 1.79 |
+| Full | 0.00003 | 1.67 | 1.73 |
+| **Full** | 0.0001 | **1.64** | 1.79 |
+| Full | 0.0003 | 1.65 | 1.86 |
+| Full | 0.001 | 1.70 | 2.00 |
+
+The learning rate was not tuned again for r = 2 and r = 8. `alpha` stayed at 8, so the correction is multiplied by 4, 2 and 1 for r = 2, 4 and 8.
+
+### Why B starts at zero, and why not both
+
+The correction is `(alpha / r) * B(A(x))`. With `B` at zero it is zero, so training starts from exactly the old model.
+
+If `A` were zero too, nothing would ever be learned. The gradient of `A` is multiplied by `B`, and the gradient of `B` by `A`, so both would stay at zero. With a random `A`, `B` moves in the first step, and `A` from the second.

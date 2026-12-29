@@ -31,6 +31,18 @@ Ale stojąc różnie wyszlify się z gościanku
 
 It has learned the look of the verse, the punctuation and some real words and names, but not meaning. That is expected for a model and a dataset this small.
 
+### A second poet with LoRA
+
+Version 2 adapted to Juliusz Słowacki's *Beniowski*, with [LoRA written from scratch](tadeusz/lora.py). Lower loss is better.
+
+| Version | Trained parameters | *Beniowski*, test loss | *Pan Tadeusz*, validation loss |
+|---|---|---|---|
+| No tuning | 0 | 2.22 | 1.68 |
+| LoRA, r = 4 | 15,360 | 1.81 | 1.77 |
+| Full fine-tuning | 632,663 | 1.70 | 1.79 |
+
+LoRA gets 78% of the improvement with 2.4% of the parameters. On a model this small, full fine-tuning is still better, and LoRA forgets *Pan Tadeusz* only slightly less. [All the runs](docs/EVALUATION.md#phase-2-lora-against-full-fine-tuning) are in the docs.
+
 ## Run it
 
 ```bash
@@ -56,6 +68,7 @@ To follow how the model is built, open `mini_gpt.ipynb`. It has two parts:
 | `mini_gpt.ipynb` | How the model is built, step by step |
 | `results.ipynb` | The three models side by side: scores and sample texts |
 | `tadeusz/` | The same model as Python modules, with training, evaluation and generation |
+| `data/` | *Beniowski*, with its source and splits |
 | `tests/` | The tests |
 | `results/` | Settings and scores of the training runs |
 | `tadeusz_gpt_v2.pt` | The weights of version 2 |
@@ -64,8 +77,8 @@ To follow how the model is built, open `mini_gpt.ipynb`. It has two parts:
 
 ## Next
 
-Not built yet: LoRA and quantization, a small pretrained model tuned on Polish poetry, a classifier that guesses the poet, and a demo. The phases are in [`docs/PLAN.md`](docs/PLAN.md) and the current state in [`docs/STATUS.md`](docs/STATUS.md).
+Not built yet: quantization, a small pretrained model tuned on Polish poetry, a classifier that guesses the poet, and a demo. The phases are in [`docs/PLAN.md`](docs/PLAN.md) and the current state in [`docs/STATUS.md`](docs/STATUS.md).
 
 ## License
 
-The code is under the [MIT license](LICENSE). It does not cover `pan_tadeusz.txt`: the terms for that edition are at the end of the file.
+The code is under the [MIT license](LICENSE). It does not cover `pan_tadeusz.txt` or the texts in `data/`: the terms for those editions are at the end of each file.

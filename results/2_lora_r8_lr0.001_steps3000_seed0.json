@@ -1,0 +1,1 @@
+{"config": {"method": "lora", "steps": 3000, "lr": 0.001, "seed": 0, "r": 8, "alpha": 8}, "device": "mps", "trainable": 30720, "history": [[0, 2.1464], [500, 1.7769], [1000, 1.7582], [1500, 1.7474], [2000, 1.7422], [2500, 1.7393]], "beniowski_train_loss": 1.7253, "beniowski_val_loss": 1.7379, "pan_tadeusz_val_loss": 1.7855, "seconds": 49}
