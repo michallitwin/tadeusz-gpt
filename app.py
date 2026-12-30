@@ -115,7 +115,9 @@ def show_tadeusz() -> None:
 st.set_page_config(page_title="TadeuszGPT", page_icon=":material/menu_book:", layout="wide")
 st.title("TadeuszGPT")
 st.write(
-    "Can a language model learn a poet's style? [Code and results](https://github.com/michallitwin/tadeusz-gpt)"
+    "Can a language model learn a poet's style? "
+    "[Code and results](https://github.com/michallitwin/tadeusz-gpt) · "
+    "[The best model](https://huggingface.co/majkelo33/bielik-4.5b-beniowski-lora)"
 )
 show_pretrained()
 st.divider()

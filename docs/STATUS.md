@@ -18,7 +18,7 @@ Last updated: 2026-12-30. Phases 1 to 3 of `docs/PLAN.md` are done. Phase 4 is i
 - `tadeusz_gpt_beniowski.pt`: v2 with LoRA on *Beniowski* (r = 4, seed 0), used by the demo
 - `minigpt_pan_tadeusz.pt`: the original weights, 164,823 parameters
 - `pan_tadeusz.txt`: the poem, from Wolne Lektury
-- `docs/MODEL_CARD.md`: the description of the Bielik 4.5B adapter for the Hugging Face Hub. Not published yet
+- `docs/MODEL_CARD.md`: the description of the Bielik 4.5B adapter on the [Hugging Face Hub](https://huggingface.co/majkelo33/bielik-4.5b-beniowski-lora), published on 2026-12-30
 - `data/`: Słowacki's *Beniowski*, its source and its splits, loaded by `tadeusz/beniowski.py`
 - `results/`: the settings and scores of each training run
 

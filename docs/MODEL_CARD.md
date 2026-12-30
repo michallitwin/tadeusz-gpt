@@ -43,7 +43,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 base = "speakleash/Bielik-4.5B-v3"
 tokenizer = AutoTokenizer.from_pretrained(base)
 model = AutoModelForCausalLM.from_pretrained(base, dtype=torch.float16, device_map="auto")
-model = PeftModel.from_pretrained(model, "REPO_ID")
+model = PeftModel.from_pretrained(model, "majkelo33/bielik-4.5b-beniowski-lora")
 
 prompt = tokenizer.bos_token + "Nad stepem wschodził księżyc, a w starym dworze"
 x = tokenizer(prompt, add_special_tokens=False, return_tensors="pt").to(model.device)

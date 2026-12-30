@@ -107,7 +107,7 @@ Two more models with the same texts and LoRA settings: [`compare.ipynb`](compare
 | Bielik 1.5B | 1.274 | 1.190 |
 | **Bielik 4.5B** | 1.165 | **1.080** |
 
-The Polish model beat a general one of similar size: Bielik 1.5B was better before tuning than Qwen after it. The larger Bielik was the best, but needs three times the memory. It continued the same prompt like this (generated, first lines):
+The Polish model beat a general one of similar size: Bielik 1.5B was better before tuning than Qwen after it. The larger Bielik was the best, but needs three times the memory. Its adapter is on the [Hugging Face Hub](https://huggingface.co/majkelo33/bielik-4.5b-beniowski-lora). It continued the same prompt like this (generated, first lines):
 
 ```
 Nad stepem wschodził księżyc, a w starym dworze
