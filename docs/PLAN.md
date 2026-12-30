@@ -80,9 +80,9 @@ Eight phases. Each one ends with something that works and can be shown. Phases 1
 6. Load the tuned model in full precision, 8-bit and 4-bit, and compare.
 
 - [ ] The three models are compared with the same texts, prompts and LoRA settings, and any difference in settings is recorded
-- [ ] Loss on the test texts is measured before and after tuning
-- [ ] Prompting with examples is compared with LoRA
-- [ ] Memory, speed and loss are measured for all three precisions on the same GPU
+- [x] Loss on the test texts is measured before and after tuning
+- [x] Prompting with examples is compared with LoRA
+- [x] Memory, speed and loss are measured for all three precisions on the same GPU
 - [ ] The notebook runs from start to finish in a new Colab session
 
 ## Phase 5: Poet classifier

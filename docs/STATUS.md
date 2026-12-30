@@ -1,12 +1,13 @@
 # Status
 
-Last updated: 2026-12-29. Phases 1 to 3 of `docs/PLAN.md` are done. Next: Phase 4, a pretrained model.
+Last updated: 2026-12-30. Phases 1 to 3 of `docs/PLAN.md` are done. Phase 4 is in progress: Bielik 1.5B is tuned and measured. Left: Gemini as a reference, Qwen3 1.7B, Bielik 4.5B, and one run of the notebook from start to finish in a new session.
 
 ## What exists
 
 - `tadeusz/`: `data.py`, `model.py`, `train.py`, `evaluate.py` and `generate.py`
 - `tadeusz/lora.py`, `finetune.py` and `final_test.py`: LoRA from scratch, the fine-tuning runs and their test
 - `tadeusz/quantize.py`: int8 weights from scratch, and their size, loss and speed
+- `tadeusz/pretrained.py` and `bielik.ipynb`: LoRA on Bielik 1.5B with PEFT, for a Colab GPU
 - `tests/` and a GitHub Actions workflow with the same checks
 - `mini_gpt.ipynb`: the original notebook, kept as the learning record
 - `results.ipynb`: the scores of all versions, and texts by the bigram, the original and v2
@@ -22,9 +23,11 @@ Adapted to *Beniowski*, v2 goes from a test loss of 2.22 to 1.81 with LoRA (r = 
 
 With int8 weights, v2 takes 0.73 MB instead of 2.53 MB with almost the same loss, but writes about 20% slower.
 
+Bielik 1.5B goes from a test loss of 1.274 per character on *Beniowski* to 1.190 with LoRA. The adapter is 10 MB. It is in `checkpoints/`, which git ignores.
+
 ## What does not exist yet
 
-A pretrained model, a classifier, a demo and anything with scans.
+A classifier, a demo and anything with scans.
 
 ## Commands
 

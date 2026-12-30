@@ -215,7 +215,9 @@ def write(model, tokenizer, prompt: str, examples: str = "", new_tokens: int = 1
         top_p=0.9,
         pad_token_id=tokenizer.eos_token_id,
     )
-    return prompt + tokenizer.decode(output[0, len(ids) :], skip_special_tokens=True)
+    # Decoding only the new tokens would lose the space before the first word, so decode all and cut.
+    read = tokenizer.decode(ids, skip_special_tokens=True)
+    return prompt + tokenizer.decode(output[0], skip_special_tokens=True)[len(read) :]
 
 
 def tokens_per_second(model, tokenizer, new_tokens: int = 100, rounds: int = 3) -> list[float]:

@@ -95,6 +95,9 @@ Loss is the main metric. Accuracy is only a help for the reader: in a poem sever
 | 2026-12-29 | 3 | v2, float32 | *Pan Tadeusz*, whole validation set | Loss | 1.6835 | 3 |
 | 2026-12-29 | 3 | v2, int8 per layer | *Pan Tadeusz*, whole validation set | Loss | 1.6839 | 3 |
 | 2026-12-29 | 3 | v2, int8 per row | *Pan Tadeusz*, whole validation set | Loss | 1.6838 | 3 |
+| 2026-12-30 | 4 | Bielik 1.5B, untuned | *Beniowski*, test set | Loss per character | 1.274 | 1 |
+| 2026-12-30 | 4 | Bielik 1.5B, examples in the prompt | *Beniowski*, test set | Loss per character | 1.224 | 1 |
+| 2026-12-30 | 4 | Bielik 1.5B with LoRA | *Beniowski*, test set | Loss per character | 1.190 | 1 |
 
 ## Phase 1b: what lowered the loss
 
@@ -172,3 +175,32 @@ The three seeds of TadeuszGPT v2, with the weights of every linear layer stored 
 - It is not 4 times smaller, because the embeddings, layer norms, biases and scales stay float32. They are 5% of the parameters.
 - int8 made the model about 20% slower. The weights are turned back into floats every time a layer runs, which is extra work. A faster version would need to multiply the int8 numbers directly.
 - One scale per row makes the average rounding error of a weight smaller, 0.0006 against 0.0010, but the loss doesn't show a clear difference. One scale per layer is already precise enough for this model.
+
+## Phase 4: Bielik 1.5B
+
+`speakleash/Bielik-1.5B-v3`, a Polish model with 1.6 billion parameters, adapted to *Beniowski* with PEFT LoRA on `q` and `v`: r = 16, alpha = 32, learning rate 0.0002. It ran in `bielik.ipynb` on a free Colab T4. These were the first settings tried; nothing else was tuned. The loss is per character, on passages of about 1,000 characters.
+
+| Version | Trained parameters | *Beniowski*, validation | *Beniowski*, test |
+|---|---|---|---|
+| Untuned | 0 | 1.241 | 1.274 |
+| About 2,000 characters of *Beniowski* in the prompt | 0 | 1.188 | 1.224 |
+| LoRA | 2,490,368 | 1.152 | 1.190 |
+
+- LoRA beat both baselines while training 0.16% of the parameters. Training took two minutes.
+- Three seeds gave validation losses of 1.1519, 1.1525 and 1.1519. The test is one run, seed 0.
+- The second of three epochs was the best with every seed. In the third the training loss still fell and the validation loss rose slightly.
+- Before tuning the model continued the ten fixed prompts with prose. After it, it writes in verse, but the sense is weak and it often repeats itself. All the texts are in `results/4_bielik_1.5b_samples.json`. Some of them miss the space after the prompt: our code dropped it when it turned tokens back into text. This is fixed for later runs.
+- *Beniowski* is a well-known text, so Bielik may have seen it before we did anything.
+- The losses of TadeuszGPT are not directly comparable: it reads other lengths of text and a version with some characters replaced.
+
+### 16, 8 and 4 bits
+
+The tuned model loaded with bitsandbytes on the same T4. The loss is on the validation cantos, and the speed is the median of three runs.
+
+| Weights | Memory | Validation loss | Tokens per second |
+|---|---|---|---|
+| 16-bit | 3.20 GB | 1.152 | 17.7 |
+| 8-bit | 1.71 GB | 1.157 | 5.1 |
+| 4-bit (nf4) | 0.96 GB | 1.224 | 12.4 |
+
+8 bits cost almost no quality but ran 3.5 times slower. 4 bits lost most of what LoRA had gained: the result is worse than the untuned 16-bit model with examples in the prompt. LoRA was trained next to 16-bit weights; training it next to 4-bit weights was not tried. The 16-bit version is the one to use when the memory allows it.

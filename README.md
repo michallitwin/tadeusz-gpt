@@ -55,6 +55,42 @@ The weights of version 2 stored as int8, with [quantization written from scratch
 
 int8 made the model 3.5 times smaller, but **not faster**: it is about 20% slower, because the weights are turned back into floats every time they are used. [The details](docs/EVALUATION.md#phase-3-int8-weights) are in the docs.
 
+### A pretrained Polish model
+
+[Bielik 1.5B](https://huggingface.co/speakleash/Bielik-1.5B-v3), adapted to *Beniowski* with the PEFT library on a free Colab GPU: [`bielik.ipynb`](bielik.ipynb).
+
+| Version | Test loss per character |
+|---|---|
+| Untuned | 1.274 |
+| Verses of *Beniowski* in the prompt | 1.224 |
+| **LoRA**, 0.16% of the parameters trained | **1.190** |
+
+The first of ten fixed prompts, "Nad stepem wschodził księżyc, a w starym dworze". Both texts are generated and cut to their first lines. The space missing after the prompt is a fixed bug in our code, not the model's mistake.
+
+Before:
+
+```
+Nad stepem wschodził księżyc, a w starym dworzena łące, nad którą leżała wioska, leżała jakaś postać, podobna do dziewczyny. W blasku księżyca widać było, że jest to postać kobieca, ale nie podobna do żadnej z tych, które tu mieszkają.
+
+- A cóż to za dziwo? - spytał głos.
+
+- To jakaś zjawa, moja dobra przyjaciółko! - odparł drugi głos, a postać zbiegła z łąki i weszła do dworu.
+
+```
+
+After:
+
+```
+Nad stepem wschodził księżyc, a w starym dworze
+  W oknie pochodnię trzymał i nasłuchiwał.
+Wtem nagle się w oknie uchylił róg,
+  A z okna wyszedł mu młody mężczyzna —
+Zęby miał tak białe, że jak by były z lodu,
+W oknie stał, jak ptak, co się wychylił,
+```
+
+It switched from prose to verse, but the sense is weak and it repeats itself. In 8 bits the model takes half the memory with almost the same loss, but runs 3.5 times slower. In 4 bits it loses most of what LoRA gained. [The details](docs/EVALUATION.md#phase-4-bielik-15b) are in the docs.
+
 ## Run it
 
 ```bash
@@ -89,7 +125,7 @@ To follow how the model is built, open `mini_gpt.ipynb`. It has two parts:
 
 ## Next
 
-Not built yet: a small pretrained model tuned on Polish poetry, a classifier that guesses the poet, and a demo. The phases are in [`docs/PLAN.md`](docs/PLAN.md) and the current state in [`docs/STATUS.md`](docs/STATUS.md).
+Not built yet: a comparison with two other pretrained models and Gemini, a classifier that guesses the poet, and a demo. The phases are in [`docs/PLAN.md`](docs/PLAN.md) and the current state in [`docs/STATUS.md`](docs/STATUS.md).
 
 ## License
 
