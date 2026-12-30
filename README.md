@@ -6,6 +6,15 @@ A small character-level GPT, built from scratch in PyTorch and trained on Adam M
 
 I wrote it to understand what happens inside a transformer: the tokenizer, causal self-attention, multi-head attention, transformer blocks, training and sampling are all in one notebook, [`mini_gpt.ipynb`](mini_gpt.ipynb).
 
+## In short
+
+The question: can a language model learn a poet's style?
+
+- **A small GPT from scratch** learned *Pan Tadeusz*, then a second poet, with LoRA and int8 quantization also written from scratch.
+- **Three pretrained models** were tuned on Juliusz Słowacki's *Beniowski* with the same settings. The best, Bielik 4.5B, went from a test loss of 1.165 to 1.080 per character.
+- **Knowing Polish mattered more than tuning:** Bielik 1.5B before tuning beat Qwen3 1.7B after it.
+- **What did not work:** int8 made the small model smaller but slower, 4 bits cost Bielik 1.5B most of its gain, and even the best verses often lack sense.
+
 ## Results
 
 | Model | Validation loss |
@@ -124,7 +133,11 @@ Lecz w niej, jak w kokoszy, są jaja czarne.
 
 ## Run it
 
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which also installs Python and the packages:
+
 ```bash
+git clone https://github.com/michallitwin/tadeusz-gpt.git
+cd tadeusz-gpt
 uv sync
 ```
 

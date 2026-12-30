@@ -114,9 +114,9 @@ Eight phases. Each one ends with something that works and can be shown. Phases 1
 2. Finish the README: the problem, the results, what did not work, and how to run it.
 3. Deploy the app when Michał asks.
 
-- [ ] The app works in a private browser window, on a computer and on a phone
+- [x] The app works in a private browser window, on a computer and on a phone
 - [x] Generated text is marked as generated
-- [ ] A new reader can run the project from the README alone
+- [x] A new reader can run the project from the README alone
 
 ## Phase 8: Scans (optional)
 
