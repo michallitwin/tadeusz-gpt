@@ -1,0 +1,11 @@
+[theme]
+base = "light"
+primaryColor = "#8C2F39"
+backgroundColor = "#FAF7F0"
+secondaryBackgroundColor = "#F1ECDF"
+textColor = "#1F2430"
+font = "'Source Sans 3':https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&display=swap, sans-serif"
+headingFont = "'Source Serif 4':https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap, serif"
+
+[browser]
+gatherUsageStats = false

@@ -110,6 +110,12 @@ uv run python -m tadeusz.generate "Litwo! Ojczyzno"
 uv run python -m tadeusz.evaluate
 ```
 
+Open the demo in the browser. It shows the saved texts of Bielik before and after LoRA, and the small model writes live:
+
+```bash
+uv run streamlit run app.py
+```
+
 To follow how the model is built, open `mini_gpt.ipynb`. It has two parts:
 
 - **Part A:** attention by hand, then learned query, key and value on a small memory task
@@ -122,17 +128,19 @@ To follow how the model is built, open `mini_gpt.ipynb`. It has two parts:
 | `mini_gpt.ipynb` | How the model is built, step by step |
 | `results.ipynb` | All the results with their outputs: scores, charts and sample texts |
 | `bielik.ipynb` | The Colab notebook that tunes and measures Bielik |
+| `app.py` | The demo |
 | `tadeusz/` | The same model as Python modules, with training, evaluation and generation |
 | `data/` | *Beniowski*, with its source and splits |
 | `tests/` | The tests |
 | `results/` | Settings and scores of the training runs |
 | `tadeusz_gpt_v2.pt` | The weights of version 2 |
+| `tadeusz_gpt_beniowski.pt` | Version 2 adapted to *Beniowski* with LoRA, r = 4 |
 | `minigpt_pan_tadeusz.pt` | The weights of the first version, trained in the notebook |
 | `pan_tadeusz.txt` | The poem, from [Wolne Lektury](https://wolnelektury.pl) |
 
 ## Next
 
-Not built yet: a comparison with two other pretrained models and Gemini, a classifier that guesses the poet, and a demo. The phases are in [`docs/PLAN.md`](docs/PLAN.md) and the current state in [`docs/STATUS.md`](docs/STATUS.md).
+Not built yet: a comparison with two other pretrained models and Gemini, and a classifier that guesses the poet. The phases are in [`docs/PLAN.md`](docs/PLAN.md) and the current state in [`docs/STATUS.md`](docs/STATUS.md).
 
 ## License
 

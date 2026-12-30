@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-12-30. Phases 1 to 3 of `docs/PLAN.md` are done. Phase 4 is in progress: Bielik 1.5B is tuned and measured. Left: Gemini as a reference, Qwen3 1.7B, Bielik 4.5B, and one run of the notebook from start to finish in a new session.
+Last updated: 2026-12-30. Phases 1 to 3 of `docs/PLAN.md` are done. Phase 4 is in progress: Bielik 1.5B is tuned and measured. Left: Gemini as a reference, Qwen3 1.7B, Bielik 4.5B, and one run of the notebook from start to finish in a new session. Michał chose to build the demo of Phase 7 first; it runs locally and is not deployed.
 
 ## What exists
 
@@ -8,11 +8,13 @@ Last updated: 2026-12-30. Phases 1 to 3 of `docs/PLAN.md` are done. Phase 4 is i
 - `tadeusz/lora.py`, `finetune.py` and `final_test.py`: LoRA from scratch, the fine-tuning runs and their test
 - `tadeusz/quantize.py`: int8 weights from scratch, and their size, loss and speed
 - `tadeusz/pretrained.py` and `bielik.ipynb`: LoRA on Bielik 1.5B with PEFT, for a Colab GPU
+- `app.py` and `.streamlit/config.toml`: the demo. Bielik's texts are saved ones; only the small model writes live
 - `tests/` and a GitHub Actions workflow with the same checks
 - `mini_gpt.ipynb`: the original notebook, kept as the learning record
 - `results.ipynb`: the results of all phases with their outputs, and sample texts
 - `tadeusz/charts.py`: draws the charts of the README into `docs/charts/`
 - `tadeusz_gpt_v2.pt`: the best weights so far, 632,663 parameters, and the base for Phase 2
+- `tadeusz_gpt_beniowski.pt`: v2 with LoRA on *Beniowski* (r = 4, seed 0), used by the demo
 - `minigpt_pan_tadeusz.pt`: the original weights, 164,823 parameters
 - `pan_tadeusz.txt`: the poem, from Wolne Lektury
 - `data/`: Słowacki's *Beniowski*, its source and its splits, loaded by `tadeusz/beniowski.py`
@@ -28,7 +30,7 @@ Bielik 1.5B goes from a test loss of 1.274 per character on *Beniowski* to 1.190
 
 ## What does not exist yet
 
-A classifier, a demo and anything with scans.
+A classifier, its guess in the demo, and anything with scans.
 
 ## Commands
 
@@ -40,6 +42,7 @@ A classifier, a demo and anything with scans.
 - `uv run python -m tadeusz.train --name v2 --d 128 --block-size 128 --steps 15000 --cosine --device mps`: trains v2 again, about four minutes
 - `uv run python -m tadeusz.finetune --method lora --r 4 --seed 0 --device mps`: adapts v2 to *Beniowski*, about a minute. For full fine-tuning use `--method full --lr 0.0001`
 - `uv run python -m tadeusz.final_test --device mps`: measures the tuned models on the test cantos. It needs their weights in `checkpoints/`
+- `uv run streamlit run app.py`: opens the demo
 - `uv run python -m tadeusz.quantize`: compares float32 with int8, a few seconds
 
 Training saves scores to `results/` and weights to `checkpoints/`, which git ignores. The original weights are never overwritten by these commands. Running the whole notebook does overwrite them; restore them with `git restore minigpt_pan_tadeusz.pt`.

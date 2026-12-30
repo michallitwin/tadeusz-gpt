@@ -115,7 +115,7 @@ Eight phases. Each one ends with something that works and can be shown. Phases 1
 3. Deploy the app when Michał asks.
 
 - [ ] The app works in a private browser window, on a computer and on a phone
-- [ ] Generated text is marked as generated
+- [x] Generated text is marked as generated
 - [ ] A new reader can run the project from the README alone
 
 ## Phase 8: Scans (optional)

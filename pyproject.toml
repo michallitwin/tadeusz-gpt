@@ -8,6 +8,7 @@ dependencies = [
     "ipykernel>=7.3.0",
     "numpy>=2.5.5",
     "peft>=0.22",
+    "streamlit>=1.69.0",
     "torch>=2.9",
     "transformers>=5.27",
 ]
@@ -33,7 +34,7 @@ extend-exclude = ["*.ipynb"]
 select = ["E", "F", "I", "B", "UP", "SIM"]
 
 [tool.pyright]
-include = ["tadeusz", "tests"]
+include = ["app.py", "tadeusz", "tests"]
 venvPath = "."
 venv = ".venv"
 
