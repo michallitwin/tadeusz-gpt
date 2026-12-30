@@ -13,7 +13,7 @@ def app():
 
 def write(app, prompt, poet=0):
     app.text_input[0].set_value(prompt)
-    app.selectbox[1].select_index(poet)
+    app.selectbox[2].select_index(poet)
     app.button[0].click().run()
     assert not app.exception
     return app
@@ -42,5 +42,13 @@ def test_a_prompt_with_nothing_to_read_gives_a_warning(app):
 
 def test_changing_the_opening_line_changes_the_saved_texts(app):
     first = app.markdown[2].value
-    app.selectbox[0].select_index(3).run()
+    app.selectbox[1].select_index(3).run()
     assert app.markdown[2].value != first
+
+
+@pytest.mark.parametrize("model", [1, 2])
+def test_every_pretrained_model_has_its_own_texts(app, model):
+    first = app.markdown[3].value
+    app.selectbox[0].select_index(model).run()
+    assert not app.exception
+    assert app.markdown[3].value != first

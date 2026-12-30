@@ -1,4 +1,4 @@
-"""The demo: Bielik before and after LoRA, and the small TadeuszGPT writing live.
+"""The demo: pretrained models before and after LoRA, and the small TadeuszGPT writing live.
 
 uv run streamlit run app.py
 """
@@ -17,6 +17,11 @@ from tadeusz.model import CHECKPOINT, MiniGPT, load_model
 POETS = {
     "Adam Mickiewicz, Pan Tadeusz": CHECKPOINT,
     "Juliusz Słowacki, Beniowski": ROOT / "tadeusz_gpt_beniowski.pt",
+}
+PRETRAINED = {  # the names of the saved results, the best model first
+    "Bielik 4.5B, Polish": "4_bielik_4.5b",
+    "Bielik 1.5B, Polish": "4_bielik_1.5b",
+    "Qwen3 1.7B, multilingual": "4_qwen3_1.7b",
 }
 LENGTH = 400  # characters
 POEM_STYLE = (
@@ -51,14 +56,17 @@ def show_poem(prompt: str, continuation: str) -> None:
     st.markdown(f'<div style="{POEM_STYLE}"><b>{escape(prompt)}</b>{added}</div>', unsafe_allow_html=True)
 
 
-def show_bielik() -> None:
-    """The saved texts of Bielik, side by side."""
-    st.header("Bielik, before and after")
+def show_pretrained() -> None:
+    """The saved texts of the large models, side by side."""
+    st.header("Before and after LoRA")
     st.write(
-        "Bielik 1.5B is a Polish language model. It stays frozen, and small LoRA matrices next to it "
-        "learn from Juliusz Słowacki's *Beniowski*: 0.16% of the parameters, two minutes on a free GPU."
+        "Large pretrained models meet Juliusz Słowacki's *Beniowski*. Each one stays frozen, "
+        "and only the small LoRA matrices next to it learn the poem."
     )
-    samples, loss = read_result("4_bielik_1.5b_samples"), read_result("4_bielik_1.5b")["test_loss"]
+    name = st.selectbox("Model", list(PRETRAINED))
+    result, samples = read_result(PRETRAINED[name]), read_result(f"{PRETRAINED[name]}_samples")
+    trained, minutes = result["training"]["trainable"] / 1e6, result["training"]["seconds"] / 60
+    st.caption(f"{trained:.1f} million numbers trained in {minutes:.0f} minutes on a free GPU.")
     prompt = st.selectbox("Opening line", samples["prompts"])
     i = samples["prompts"].index(prompt)
     for column, title, key in zip(
@@ -66,11 +74,11 @@ def show_bielik() -> None:
     ):
         with column:
             st.subheader(title)
-            st.caption(f"Loss per character on unseen cantos: {loss[key]:.3f}")
-            show_poem(prompt, "\n" + samples[key][i].removeprefix(prompt).lstrip("\n"))
+            st.caption(f"Loss per character on unseen cantos: {result['test_loss'][key]:.3f}")
+            show_poem(prompt, "\n" + samples[key][i].removeprefix(prompt).removeprefix(" ").lstrip("\n"))
     st.caption(
-        "Generated text, not Słowacki. Bielik needs a GPU to write quickly, so these are saved: "
-        "the first text for each of ten prompts fixed before training. Lower loss is better."
+        "Generated text, not Słowacki. These models need a GPU to write quickly, so the texts are saved: "
+        "the first one for each of ten prompts fixed before training. Lower loss is better."
     )
 
 
@@ -109,6 +117,6 @@ st.title("TadeuszGPT")
 st.write(
     "Can a language model learn a poet's style? [Code and results](https://github.com/michallitwin/tadeusz-gpt)"
 )
-show_bielik()
+show_pretrained()
 st.divider()
 show_tadeusz()

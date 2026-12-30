@@ -9,7 +9,7 @@ Last updated: 2026-12-30. Phases 1 to 3 of `docs/PLAN.md` are done. Phase 4 is i
 - `tadeusz/quantize.py`: int8 weights from scratch, and their size, loss and speed
 - `tadeusz/pretrained.py` and `bielik.ipynb`: LoRA on Bielik 1.5B with PEFT, for a Colab GPU
 - `tadeusz/compare.py` and `compare.ipynb`: the same measurements for Qwen3 1.7B and Bielik 4.5B
-- `app.py` and `.streamlit/config.toml`: the demo. Bielik's texts are saved ones; only the small model writes live
+- `app.py` and `.streamlit/config.toml`: the demo. The texts of the pretrained models are saved ones; only the small model writes live
 - `tests/` and a GitHub Actions workflow with the same checks
 - `mini_gpt.ipynb`: the original notebook, kept as the learning record
 - `results.ipynb`: the results of all phases with their outputs, and sample texts
@@ -18,6 +18,7 @@ Last updated: 2026-12-30. Phases 1 to 3 of `docs/PLAN.md` are done. Phase 4 is i
 - `tadeusz_gpt_beniowski.pt`: v2 with LoRA on *Beniowski* (r = 4, seed 0), used by the demo
 - `minigpt_pan_tadeusz.pt`: the original weights, 164,823 parameters
 - `pan_tadeusz.txt`: the poem, from Wolne Lektury
+- `docs/MODEL_CARD.md`: the description of the Bielik 4.5B adapter for the Hugging Face Hub. Not published yet
 - `data/`: Słowacki's *Beniowski*, its source and its splits, loaded by `tadeusz/beniowski.py`
 - `results/`: the settings and scores of each training run
 

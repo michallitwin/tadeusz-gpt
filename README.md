@@ -133,7 +133,7 @@ uv run python -m tadeusz.generate "Litwo! Ojczyzno"
 uv run python -m tadeusz.evaluate
 ```
 
-Open the demo in the browser. It shows the saved texts of Bielik before and after LoRA, and the small model writes live:
+Open the demo in the browser. It shows the saved texts of the three pretrained models before and after LoRA, and the small model writes live:
 
 ```bash
 uv run streamlit run app.py
