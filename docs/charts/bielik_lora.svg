@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" role="img" aria-label="Drop in test loss per character on Beniowski, from 1.274 for untuned Bielik 1.5B. Verses in the prompt: 0.050. LoRA: 0.084." font-family="'Source Sans 3', 'Helvetica Neue', Arial, sans-serif">
+<rect width="760" height="200" fill="#FAF7F0"/>
+<text x="24" y="38" font-size="20" fill="#1F2430" font-weight="600">LoRA helped Bielik more than examples did</text>
+<text x="24" y="68" font-size="15" fill="#5D626D" font-weight="400">Drop in test loss per character on Beniowski, from 1.274 for untuned Bielik 1.5B</text>
+<path d="M184 86H471.11361320163957Q475.11361320163957 86 475.11361320163957 90V104Q475.11361320163957 108 471.11361320163957 108H184Z" fill="#8A8F98"/>
+<text x="483.11361320163957" y="102" font-size="15" fill="#1F2430" font-weight="600">0.050</text>
+<text x="24" y="102" font-size="15" fill="#1F2430" font-weight="400">Verses in the prompt</text>
+<path d="M184 122H670.0Q674.0 122 674.0 126V140Q674.0 144 670.0 144H184Z" fill="#8C2F39"/>
+<text x="682.0" y="138" font-size="15" fill="#1F2430" font-weight="600">0.084</text>
+<text x="24" y="138" font-size="15" fill="#1F2430" font-weight="400">LoRA</text>
+<line x1="184" y1="80" x2="184" y2="150" stroke="#D9D2C3"/>
+<text x="24" y="180" font-size="13" fill="#5D626D" font-weight="400">Longer is better.</text>
+</svg>

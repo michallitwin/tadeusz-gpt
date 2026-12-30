@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 238" role="img" aria-label="16-bit: 3.20 GB, 0.000 added loss, 17.7 tokens a second; 8-bit: 1.71 GB, 0.005 added loss, 5.1 tokens a second; 4-bit: 0.96 GB, 0.072 added loss, 12.4 tokens a second" font-family="'Source Sans 3', 'Helvetica Neue', Arial, sans-serif">
+<rect width="760" height="238" fill="#FAF7F0"/>
+<text x="24" y="38" font-size="20" fill="#1F2430" font-weight="600">8 bits keep the quality but run slowly, 4 bits lose it</text>
+<text x="24" y="72" font-size="15" fill="#5D626D" font-weight="400">Memory, GB</text>
+<path d="M82 90H248.0Q252.0 90 252.0 94V108Q252.0 112 248.0 112H82Z" fill="#8C2F39"/>
+<text x="260.0" y="106" font-size="15" fill="#1F2430" font-weight="600">3.20</text>
+<text x="24" y="106" font-size="15" fill="#1F2430" font-weight="400">16-bit</text>
+<path d="M82 126H168.52634548815783Q172.52634548815783 126 172.52634548815783 130V144Q172.52634548815783 148 168.52634548815783 148H82Z" fill="#8C2F39"/>
+<text x="180.52634548815783" y="142" font-size="15" fill="#1F2430" font-weight="600">1.71</text>
+<text x="24" y="142" font-size="15" fill="#1F2430" font-weight="400">8-bit</text>
+<path d="M82 162H128.78951823223673Q132.78951823223673 162 132.78951823223673 166V180Q132.78951823223673 184 128.78951823223673 184H82Z" fill="#8C2F39"/>
+<text x="140.78951823223673" y="178" font-size="15" fill="#1F2430" font-weight="600">0.96</text>
+<text x="24" y="178" font-size="15" fill="#1F2430" font-weight="400">4-bit</text>
+<line x1="82" y1="84" x2="82" y2="190" stroke="#D9D2C3"/>
+<text x="338" y="72" font-size="15" fill="#5D626D" font-weight="400">Loss added by rounding</text>
+<rect x="338" y="90" width="1" height="22" fill="#8C2F39"/>
+<text x="346.0" y="106" font-size="15" fill="#1F2430" font-weight="600">0.000</text>
+<path d="M338 126H343.05001625324354Q347.05001625324354 126 347.05001625324354 130V144Q347.05001625324354 148 343.05001625324354 148H338Z" fill="#8C2F39"/>
+<text x="355.05001625324354" y="142" font-size="15" fill="#1F2430" font-weight="600">0.005</text>
+<path d="M338 162H462.0Q466.0 162 466.0 166V180Q466.0 184 462.0 184H338Z" fill="#8C2F39"/>
+<text x="474.0" y="178" font-size="15" fill="#1F2430" font-weight="600">0.072</text>
+<line x1="338" y1="84" x2="338" y2="190" stroke="#D9D2C3"/>
+<text x="552" y="72" font-size="15" fill="#5D626D" font-weight="400">Tokens per second</text>
+<path d="M552 90H676.0Q680.0 90 680.0 94V108Q680.0 112 676.0 112H552Z" fill="#8C2F39"/>
+<text x="688.0" y="106" font-size="15" fill="#1F2430" font-weight="600">17.7</text>
+<path d="M552 126H584.6794024142514Q588.6794024142514 126 588.6794024142514 130V144Q588.6794024142514 148 584.6794024142514 148H552Z" fill="#8C2F39"/>
+<text x="596.6794024142514" y="142" font-size="15" fill="#1F2430" font-weight="600">5.1</text>
+<path d="M552 162H638.0886519012107Q642.0886519012107 162 642.0886519012107 166V180Q642.0886519012107 184 638.0886519012107 184H552Z" fill="#8C2F39"/>
+<text x="650.0886519012107" y="178" font-size="15" fill="#1F2430" font-weight="600">12.4</text>
+<line x1="552" y1="84" x2="552" y2="190" stroke="#D9D2C3"/>
+<text x="24" y="218" font-size="13" fill="#5D626D" font-weight="400">Tuned Bielik 1.5B on a Tesla T4. Loss per character, validation cantos.</text>
+</svg>

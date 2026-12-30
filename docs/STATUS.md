@@ -10,7 +10,8 @@ Last updated: 2026-12-30. Phases 1 to 3 of `docs/PLAN.md` are done. Phase 4 is i
 - `tadeusz/pretrained.py` and `bielik.ipynb`: LoRA on Bielik 1.5B with PEFT, for a Colab GPU
 - `tests/` and a GitHub Actions workflow with the same checks
 - `mini_gpt.ipynb`: the original notebook, kept as the learning record
-- `results.ipynb`: the scores of all versions, and texts by the bigram, the original and v2
+- `results.ipynb`: the results of all phases with their outputs, and sample texts
+- `tadeusz/charts.py`: draws the charts of the README into `docs/charts/`
 - `tadeusz_gpt_v2.pt`: the best weights so far, 632,663 parameters, and the base for Phase 2
 - `minigpt_pan_tadeusz.pt`: the original weights, 164,823 parameters
 - `pan_tadeusz.txt`: the poem, from Wolne Lektury

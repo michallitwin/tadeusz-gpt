@@ -65,6 +65,8 @@ int8 made the model 3.5 times smaller, but **not faster**: it is about 20% slowe
 | Verses of *Beniowski* in the prompt | 1.224 |
 | **LoRA**, 0.16% of the parameters trained | **1.190** |
 
+![LoRA lowered the test loss by 0.084, verses in the prompt by 0.050](docs/charts/bielik_lora.svg)
+
 The first of ten fixed prompts, "Nad stepem wschodził księżyc, a w starym dworze". Both texts are generated and cut to their first lines. The space missing after the prompt is a fixed bug in our code, not the model's mistake.
 
 Before:
@@ -89,7 +91,11 @@ Zęby miał tak białe, że jak by były z lodu,
 W oknie stał, jak ptak, co się wychylił,
 ```
 
-It switched from prose to verse, but the sense is weak and it repeats itself. In 8 bits the model takes half the memory with almost the same loss, but runs 3.5 times slower. In 4 bits it loses most of what LoRA gained. [The details](docs/EVALUATION.md#phase-4-bielik-15b) are in the docs.
+It switched from prose to verse, but the sense is weak and it repeats itself.
+
+![Memory, added loss and speed in 16, 8 and 4 bits](docs/charts/bielik_bits.svg)
+
+In 8 bits the model takes half the memory with almost the same loss, but runs 3.5 times slower. In 4 bits it loses most of what LoRA gained. [The details](docs/EVALUATION.md#phase-4-bielik-15b) are in the docs.
 
 ## Run it
 
@@ -114,7 +120,8 @@ To follow how the model is built, open `mini_gpt.ipynb`. It has two parts:
 | File | What it is |
 |---|---|
 | `mini_gpt.ipynb` | How the model is built, step by step |
-| `results.ipynb` | The three models side by side: scores and sample texts |
+| `results.ipynb` | All the results with their outputs: scores, charts and sample texts |
+| `bielik.ipynb` | The Colab notebook that tunes and measures Bielik |
 | `tadeusz/` | The same model as Python modules, with training, evaluation and generation |
 | `data/` | *Beniowski*, with its source and splits |
 | `tests/` | The tests |
