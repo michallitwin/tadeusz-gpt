@@ -52,18 +52,19 @@ def replace_unknown(text: str) -> tuple[str, dict[str, int]]:
     return text, counts
 
 
-def load_cantos() -> dict[str, str]:
-    """Read all 14 cantos, cleaned."""
+def load_cantos(only_known: bool = True) -> dict[str, str]:
+    """Read all 14 cantos, cleaned. only_known keeps to the characters TadeuszGPT has."""
     cantos = {}
     for path in FILES:
         for number, text in split_cantos(path.read_text(encoding="utf-8")).items():
-            cantos[number] = replace_unknown(remove_markers(text))[0]
+            text = remove_markers(text)
+            cantos[number] = replace_unknown(text)[0] if only_known else text
     return cantos
 
 
-def load_splits() -> dict[str, str]:
+def load_splits(only_known: bool = True) -> dict[str, str]:
     """Join the cantos into the training, validation and test texts."""
-    cantos = load_cantos()
+    cantos = load_cantos(only_known)
     train_cantos = [n for n in cantos if n not in VAL_CANTOS + TEST_CANTOS]
     groups = {"train": train_cantos, "val": VAL_CANTOS, "test": TEST_CANTOS}
     return {name: "\n\n".join(cantos[n] for n in numbers) for name, numbers in groups.items()}
