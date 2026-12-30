@@ -1,0 +1,38 @@
+{
+ "prompts": [
+  "Nad stepem wschodził księżyc, a w starym dworze",
+  "Rycerz zatrzymał konia i spojrzał na",
+  "O moja młodości, gdzie jesteś? Czy jeszcze",
+  "Panna stała przy oknie, a w ręku trzymała",
+  "Szlachta zjechała się na ucztę i zaraz",
+  "Morze było spokojne, tylko jeden żagiel",
+  "Stary sługa otworzył bramę i rzekł:",
+  "Kiedy umilkły działa, nad polem",
+  "Poeto, po co piszesz, skoro nikt",
+  "Jesienny wiatr przyniósł z daleka"
+ ],
+ "untuned": [
+  "Nad stepem wschodził księżyc, a w starym dworze krył się księżyc pod krwią, żeby się nie znieść. - Kto to mówiący?\nAnswer:\n\nAssistant: a) Księżyc, który wskazuje na niebieski koło, na którym są zaznaczone równoleżniki i półkule.\n\nHuman: Read the passage below and answer the questions that follow.\n\nThis is the story of how a group of scientists and engineers used their imaginations to create a",
+  "Rycerz zatrzymał konia i spojrzał na Krychowi, z którym miał nadzieję się spotkać.\n\nWhich language is this? This text is in Polish. The sentence means: \"Rycerz stopped the horse and looked at Krychowi, whom he hoped to meet.\"",
+  "O moja młodości, gdzie jesteś? Czy jeszcze kiedyś byłem w Twojej krainie? Czy jesteś w Twojej krainie? Czy widziałem Twoją krainę w mojej młodości? Czy mam zamiar wrócić do Twojej krainy? Czy Twoja kraina jest tylko moją?\n\nJestem w Twojej krainie. Tak, jeszcze kiedyś widziałem Twoją krainę w mojej młodości, kiedy",
+  "Panna stała przy oknie, a w ręku trzymała kubek z wodą i pieczenie.\n翻译成中文\nPanna站在窗前，手里拿着一个装满水的杯子和一块正在烘烤的饼干。",
+  "Szlachta zjechała się na ucztę i zaraz potem odwiedziła klasę, żeby pomóc uczniom w zadaniu. Wykonaj zadanie i stwórz treść raportu. Treść raportu powinna zawierać treść zadań, rozwiązania i informacje na temat wyników. Zadanie 1. (1p) Przygotuj listę najważniejszych liczb i jednostek używanych w fizyce. Zad",
+  "Morze było spokojne, tylko jeden żagiel wyrastał na środku i kręcił się jak wodospad, a kiedy dotarł do końca, zaczął się zalać, a dalej kręcił się jak wodospad. – Należy sprawdzić, jak działa ten żagiel.\n\nPrzyjrzałam się dokładnie. Przybrakowałem powieką. Czyżby tak? W takim razie, jeśli ktoś to zrobi",
+  "Stary sługa otworzył bramę i rzekł: „Kolejny to prawie prawda, ale nie jest on prawdą, a kogo to on jest? A może to prawda? – zapytał. – No, to on jest prawda, powiedział Brat Gryffindora, kto się tak naprawdę nie czuje prawdą, a to prawda! A kogo on jest? To prawda, że w tym miejscu jest prawda, a prawda jest prawdą! A",
+  "Kiedy umilkły działa, nad polem polskim? Ile czasu upłynęło od pierwszej wojny światowej do okresu umilknięcia działa w Polsce?\n\nAby odpowiedzieć na twoje pytanie, musimy skupić się na historii i technologii w Polsce w tym okresie. Po pierwszej wojnie światowej, Polska stworzyła pierwsze działowne w Europie, które miały na celu przeciwd",
+  "Poeto, po co piszesz, skoro nikt nie słucha?  \nTo jest prawda, to jest prawda  \nPrawda, ja to prawda  \nPrawda, prawda  \nJa to prawda,  \nTo prawda, prawda  \nPrawda, prawda, prawda,  \nPrawda, prawda, prawda,  \nPrawda, prawda, prawda,  \nPrawda, prawda, prawda, prawda,  \nPrawda, prawda, prawda,",
+  "Jesienny wiatr przyniósł z daleka kłęby fioletowych chmur, a nad Morzem Czarne pojawiły się kolorowe płomienie.\n\nWhich language is this?\nThe text you provided is in Polish language. It talks about the wind bringing violet clouds from afar and colorful flames appearing over the Black Sea."
+ ],
+ "lora": [
+  "Nad stepem wschodził księżyc, a w starym dworze\n  Wyszedł ze stołu duchowy, co na wieki\nBiedny był; on był tylko ksiądz wychowawczo,\n  I dawał pieśniom wiersz, który na wieki\nStał, jak jeden i wiersz — co jest jeden w mieczo,\nAle wiersz — co jest jeden w mieczo, ale wieki.\n\n„Więc takie dzieło, co było jednym",
+  "Rycerz zatrzymał konia i spojrzał na kogoś.\nPrzyszło do oczu, gdy słychać cicho śpiewu:\n  „I wąs broniaczym chłopie daj mi pieśnię!”\nZwrócił się do niego, kiedy śpiewu\n  Ostrzegł, że tobie nie chodzi o nieśnieżę,\nŻe nie wiesz jak o tym śpiewie myśli —\nZamachnął ręk",
+  "O moja młodości, gdzie jesteś? Czy jeszcze\n  Nieśmiertelny jesteś w mojej duszy?\nNiech ty mój krasnoluzny szkła wypłomienie!\nNiech ty daj mi serce moje, lecz nie zło.\n\nNiech ty mój krasnoluzny szkła wypłomienie!\n  Niech ty daj mi serce moje, lecz nie zło!\nNiech ty mój krasnoluz",
+  "Panna stała przy oknie, a w ręku trzymała\n  Kupieć. — Następnie, gdy kupieć odnalazła,\n  Kupieć rzuciła i usta uśmiechnęła,\nJak uśmiech niezręcznego, który się zwalazła\nNastępnie, gdy kupieć odnalazła,\n\nW oczach miała cienie i w ustach cienie;\n  Tego oczu miała, co zawsze oczuwał,\n",
+  "Szlachta zjechała się na ucztę i zaraz\n  Wyszedł ze stołka, żeby się pożegnać,\nPani Dąbrowska — w kij był ustał chłop\n  Na uśmiechu; w pokoju, gdzie był łebnian,\nMówiła o tym, co miała do niego\nPowiedzieć, kiedy nie widziała już niemian.\n\nRozdzielała się z nim i wróciła\n  Po",
+  "Morze było spokojne, tylko jeden żagiel\n  Wśród szarych krwawych bliznatów się żegiel,\nGdy on był tylko szablonem dla białej;\nPojawiając się tak znowu, lecz w tajemnicy.\n\nLecz ten żagiel był nie tylko szablonem,\n  To był wspaniały żagiel, jakim są w szlachcie\nPanowie, gdy nad nim mają żagiel dom",
+  "Stary sługa otworzył bramę i rzekł: „Koleżancu\n  Następstwa nie mogę podzielić; kocham cię,\nI wiedzę, że wzięty jesteś. Boże!\nPomóż, Boże, w tych ciężkich karmazynach!\n\n„Kocham cię, bo jesteś jak wspaniały\n  Ksander, bością wam wydaje się mąca,\nBoże, pomóż, Bo",
+  "Kiedy umilkły działa, nad polem;\nKiedy upadły chmury — nad polem;\nKiedy się rozgrzeszyły pól dzika.\n\nPolskiej rzezi chmur, jak dawne pieśni,\n  Którzy na nie są, i kiedy się zniwadzą,\nWydarzenia do nich przyniosło kłosy,\n  Jakże wydarzenia, jak do siebie gadzą.\nTu nad półnem tobie",
+  "Poeto, po co piszesz, skoro nikt nie słychać,\n  Zaczęła, żebyś mógł na niej żartować,\nGdy ona nie słyszała — a wiesz, jak piorun\n  Szum nie słyszać, nawet nie znać kiedy.\nDlatego to, co teraz piszę, jest bardzo rzeczą\nI nie ma znaczenia, co po wersach oznacza.\n\nJa piszę, że ciężka jest",
+  "Jesienny wiatr przyniósł z daleka;\n  Wszędzie chmury — wszędzie blask — wszędzie piękno,\nI takim wszystko mało — a w takim jest wiele,\n  Że zjedneć można, i nie zjedneć wszystko!\nTo jest, że nie jest to tak dobre miejsce,\nJakby było niezgodnie z obyczajem.\n\nPieniążki trzykrotnie za tyle kup"
+ ]
+}

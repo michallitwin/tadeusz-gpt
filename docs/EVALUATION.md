@@ -98,6 +98,10 @@ Loss is the main metric. Accuracy is only a help for the reader: in a poem sever
 | 2026-12-30 | 4 | Bielik 1.5B, untuned | *Beniowski*, test set | Loss per character | 1.274 | 1 |
 | 2026-12-30 | 4 | Bielik 1.5B, examples in the prompt | *Beniowski*, test set | Loss per character | 1.224 | 1 |
 | 2026-12-30 | 4 | Bielik 1.5B with LoRA | *Beniowski*, test set | Loss per character | 1.190 | 1 |
+| 2026-12-30 | 4 | Qwen3 1.7B, untuned | *Beniowski*, test set | Loss per character | 1.511 | 1 |
+| 2026-12-30 | 4 | Qwen3 1.7B with LoRA | *Beniowski*, test set | Loss per character | 1.381 | 1 |
+| 2026-12-30 | 4 | Bielik 4.5B, untuned | *Beniowski*, test set | Loss per character | 1.165 | 1 |
+| 2026-12-30 | 4 | Bielik 4.5B with LoRA | *Beniowski*, test set | Loss per character | 1.080 | 1 |
 
 ## Phase 1b: what lowered the loss
 
@@ -204,3 +208,20 @@ The tuned model loaded with bitsandbytes on the same T4. The loss is on the vali
 | 4-bit (nf4) | 0.96 GB | 1.224 | 12.4 |
 
 8 bits cost almost no quality but ran 3.5 times slower. 4 bits lost most of what LoRA had gained: the result is worse than the untuned 16-bit model with examples in the prompt. LoRA was trained next to 16-bit weights; training it next to 4-bit weights was not tried. The 16-bit version is the one to use when the memory allows it.
+
+### Three models
+
+`compare.ipynb` measured two more models on the same T4 type, with the same texts, prompts and LoRA settings, in 16 bits. The settings are those of Bielik 1.5B and were not tuned for the new models. One run each, seed 0, test loss per character:
+
+| Model | Memory | Untuned | Examples in the prompt | LoRA | LoRA's gain |
+|---|---|---|---|---|---|
+| Qwen3 1.7B | 3.44 GB | 1.511 | 1.453 | 1.381 | 0.130 |
+| Bielik 1.5B | 3.20 GB | 1.274 | 1.224 | 1.190 | 0.084 |
+| Bielik 4.5B | 9.51 GB | 1.165 | 1.114 | 1.080 | 0.086 |
+
+- Untuned Bielik 1.5B beat tuned Qwen3 1.7B, a slightly larger model that is not made for Polish. Without tuning Qwen sometimes switched to English.
+- Bielik 4.5B was the best in every column. Untuned, it already beat the tuned Bielik 1.5B. It needs three times the memory, and training took 423 seconds instead of 119.
+- The order was the same for all three models: LoRA, then examples, then no tuning.
+- The differences between the models are over 100 times larger than those between the three seeds of Bielik 1.5B (0.0006). The new models have one seed.
+- Qwen's validation loss was still falling in the third and last epoch, so longer training might help it. The best epoch of both Bieliks was the second.
+- One difference in settings: Bielik 4.5B read the four blocks of a batch one at a time, to fit in memory. The gradients add up to the same update, apart from rounding.

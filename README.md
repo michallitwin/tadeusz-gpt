@@ -97,6 +97,29 @@ It switched from prose to verse, but the sense is weak and it repeats itself.
 
 In 8 bits the model takes half the memory with almost the same loss, but runs 3.5 times slower. In 4 bits it loses most of what LoRA gained. [The details](docs/EVALUATION.md#phase-4-bielik-15b) are in the docs.
 
+### Which model learns the poet best?
+
+Two more models with the same texts and LoRA settings: [`compare.ipynb`](compare.ipynb). Test loss per character, one run each:
+
+| Model | Untuned | LoRA |
+|---|---|---|
+| Qwen3 1.7B | 1.511 | 1.381 |
+| Bielik 1.5B | 1.274 | 1.190 |
+| **Bielik 4.5B** | 1.165 | **1.080** |
+
+The Polish model beat a general one of similar size: Bielik 1.5B was better before tuning than Qwen after it. The larger Bielik was the best, but needs three times the memory. It continued the same prompt like this (generated, first lines):
+
+```
+Nad stepem wschodził księżyc, a w starym dworze
+  W oknie stała panienka w czarnej sukni,
+Oczy miała podkrążone, a usta
+  Na wpół otwarte, i jak gdyby płakały.
+Ona jedną z tych jest, co się nie śmieją,
+  A za to płaczą z powodu rzeczy,
+Które się nigdy nie spełnią, ani staną,
+Lecz w niej, jak w kokoszy, są jaja czarne.
+```
+
 ## Run it
 
 ```bash
@@ -128,7 +151,7 @@ To follow how the model is built, open `mini_gpt.ipynb`. It has two parts:
 | `mini_gpt.ipynb` | How the model is built, step by step |
 | `results.ipynb` | All the results with their outputs: scores, charts and sample texts |
 | `bielik.ipynb` | The Colab notebook that tunes and measures Bielik |
-| `compare.ipynb` | The same measurements for two more models, not run yet |
+| `compare.ipynb` | The same measurements for two more models |
 | `app.py` | The demo |
 | `tadeusz/` | The same model as Python modules, with training, evaluation and generation |
 | `data/` | *Beniowski*, with its source and splits |
@@ -141,7 +164,7 @@ To follow how the model is built, open `mini_gpt.ipynb`. It has two parts:
 
 ## Next
 
-Not built yet: a comparison with two other pretrained models and Gemini, and a classifier that guesses the poet. The phases are in [`docs/PLAN.md`](docs/PLAN.md) and the current state in [`docs/STATUS.md`](docs/STATUS.md).
+Not built yet: a comparison with Gemini, and a classifier that guesses the poet. The phases are in [`docs/PLAN.md`](docs/PLAN.md) and the current state in [`docs/STATUS.md`](docs/STATUS.md).
 
 ## License
 

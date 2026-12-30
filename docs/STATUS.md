@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-12-30. Phases 1 to 3 of `docs/PLAN.md` are done. Phase 4 is in progress: Bielik 1.5B is tuned and measured. Left: Gemini as a reference, Qwen3 1.7B, Bielik 4.5B, and one run of the notebook from start to finish in a new session. Michał chose to build the demo of Phase 7 first; it runs locally and is not deployed.
+Last updated: 2026-12-30. Phases 1 to 3 of `docs/PLAN.md` are done. Phase 4 is in progress: three models are tuned and compared. Left: Gemini as a reference, and one run of `bielik.ipynb` from start to finish in a new session. Michał chose to build the demo of Phase 7 first; it runs locally and is not deployed.
 
 ## What exists
 
@@ -8,7 +8,7 @@ Last updated: 2026-12-30. Phases 1 to 3 of `docs/PLAN.md` are done. Phase 4 is i
 - `tadeusz/lora.py`, `finetune.py` and `final_test.py`: LoRA from scratch, the fine-tuning runs and their test
 - `tadeusz/quantize.py`: int8 weights from scratch, and their size, loss and speed
 - `tadeusz/pretrained.py` and `bielik.ipynb`: LoRA on Bielik 1.5B with PEFT, for a Colab GPU
-- `tadeusz/compare.py` and `compare.ipynb`: the same measurements for Qwen3 1.7B and Bielik 4.5B. Not run yet
+- `tadeusz/compare.py` and `compare.ipynb`: the same measurements for Qwen3 1.7B and Bielik 4.5B
 - `app.py` and `.streamlit/config.toml`: the demo. Bielik's texts are saved ones; only the small model writes live
 - `tests/` and a GitHub Actions workflow with the same checks
 - `mini_gpt.ipynb`: the original notebook, kept as the learning record
@@ -28,6 +28,8 @@ Adapted to *Beniowski*, v2 goes from a test loss of 2.22 to 1.81 with LoRA (r = 
 With int8 weights, v2 takes 0.73 MB instead of 2.53 MB with almost the same loss, but writes about 20% slower.
 
 Bielik 1.5B goes from a test loss of 1.274 per character on *Beniowski* to 1.190 with LoRA. The adapter is 10 MB. It is in `checkpoints/`, which git ignores.
+
+Bielik 4.5B is the best model so far: 1.165 before LoRA and 1.080 after it. Qwen3 1.7B goes from 1.511 to 1.381. Their adapters are 25 MB and 13 MB, also in `checkpoints/`.
 
 ## What does not exist yet
 
