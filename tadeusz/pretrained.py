@@ -46,6 +46,7 @@ class TuneConfig:
     batch_size: int = 4
     block_size: int = 256  # tokens
     seed: int = 0
+    micro_batch: int = 4  # blocks read at once; fewer need less memory and give the same training
 
 
 def compute_dtype() -> torch.dtype:
@@ -170,14 +171,17 @@ def tune(
         total, batches = 0.0, 0
         for i in range(0, len(order), config.batch_size):
             x = blocks[order[i : i + config.batch_size]].to(device)  # (batch, block_size + 1)
-            with torch.autocast(device, dtype=model.dtype, enabled=device == "cuda"):
-                logits = model(input_ids=x).logits
-            loss = next_token_loss(logits, x, "mean")
             optimizer.zero_grad()
-            scaler.scale(loss).backward()
+            # The gradients of the parts add up to the gradient of the whole batch.
+            for part in x.split(config.micro_batch):
+                with torch.autocast(device, dtype=model.dtype, enabled=device == "cuda"):
+                    logits = model(input_ids=part).logits
+                loss = next_token_loss(logits, part, "mean") * len(part) / len(x)
+                scaler.scale(loss).backward()
+                total += loss.item()
             scaler.step(optimizer)
             scaler.update()
-            total, batches, step = total + loss.item(), batches + 1, step + 1
+            batches, step = batches + 1, step + 1
             if step == max_steps:
                 return {"steps": step, "seconds_per_step": (time.perf_counter() - start) / step}
 

@@ -1,7 +1,8 @@
+import copy
+from dataclasses import replace
+
 import pytest
 import torch
-from tokenizers import ByteLevelBPETokenizer
-from transformers import LlamaConfig, LlamaForCausalLM, PreTrainedTokenizerFast
 
 from tadeusz.pretrained import (
     TuneConfig,
@@ -13,27 +14,9 @@ from tadeusz.pretrained import (
     tune,
     write,
 )
+from tests.conftest import TEXT
 
-TEXT = "Szumiał gaj zielony,\nA nad gajem wrony.\n" * 60
 CONFIG = TuneConfig(r=2, alpha=4, lr=0.01, epochs=2, batch_size=4, block_size=16)
-
-
-@pytest.fixture
-def tokenizer():
-    bpe = ByteLevelBPETokenizer()
-    bpe.train_from_iterator([TEXT], vocab_size=300, special_tokens=["<s>", "</s>"], show_progress=False)
-    return PreTrainedTokenizerFast(tokenizer_object=bpe._tokenizer, bos_token="<s>", eos_token="</s>")
-
-
-@pytest.fixture
-def model():
-    """A random model with the same architecture as Bielik, only tiny."""
-    torch.manual_seed(0)
-    shape = LlamaConfig(
-        vocab_size=300, hidden_size=32, intermediate_size=64, num_hidden_layers=2, num_attention_heads=4,
-        num_key_value_heads=2, max_position_embeddings=512, bos_token_id=0, eos_token_id=1,
-    )  # fmt: skip
-    return LlamaForCausalLM(shape).eval()
 
 
 def test_passages_keep_every_character_and_whole_lines():
@@ -90,3 +73,12 @@ def test_writing_keeps_the_prompt_and_repeats_with_the_same_seed(model, tokenize
     assert first.startswith("Szumiał")
     assert first == write(model, tokenizer, "Szumiał", new_tokens=5)
     assert len(tokens_per_second(model, tokenizer, new_tokens=5, rounds=2)) == 2
+
+
+def test_smaller_parts_of_a_batch_give_the_same_training(model, tokenizer):
+    losses = []
+    for micro_batch in (4, 1):
+        config = replace(CONFIG, micro_batch=micro_batch)
+        tuned = add_lora(copy.deepcopy(model), config)
+        losses.append(tune(tuned, tokenizer, TEXT, [TEXT[:100]], config)["history"][-1]["val_loss"])
+    assert losses[0] == pytest.approx(losses[1], rel=1e-3)

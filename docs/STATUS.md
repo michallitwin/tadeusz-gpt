@@ -8,6 +8,7 @@ Last updated: 2026-12-30. Phases 1 to 3 of `docs/PLAN.md` are done. Phase 4 is i
 - `tadeusz/lora.py`, `finetune.py` and `final_test.py`: LoRA from scratch, the fine-tuning runs and their test
 - `tadeusz/quantize.py`: int8 weights from scratch, and their size, loss and speed
 - `tadeusz/pretrained.py` and `bielik.ipynb`: LoRA on Bielik 1.5B with PEFT, for a Colab GPU
+- `tadeusz/compare.py` and `compare.ipynb`: the same measurements for Qwen3 1.7B and Bielik 4.5B. Not run yet
 - `app.py` and `.streamlit/config.toml`: the demo. Bielik's texts are saved ones; only the small model writes live
 - `tests/` and a GitHub Actions workflow with the same checks
 - `mini_gpt.ipynb`: the original notebook, kept as the learning record

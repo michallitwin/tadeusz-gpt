@@ -128,6 +128,7 @@ To follow how the model is built, open `mini_gpt.ipynb`. It has two parts:
 | `mini_gpt.ipynb` | How the model is built, step by step |
 | `results.ipynb` | All the results with their outputs: scores, charts and sample texts |
 | `bielik.ipynb` | The Colab notebook that tunes and measures Bielik |
+| `compare.ipynb` | The same measurements for two more models, not run yet |
 | `app.py` | The demo |
 | `tadeusz/` | The same model as Python modules, with training, evaluation and generation |
 | `data/` | *Beniowski*, with its source and splits |
