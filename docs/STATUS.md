@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-12-30. Phases 1 to 3 of `docs/PLAN.md` are done. Phase 4 is in progress: three models are tuned and compared. Left: Gemini as a reference, and one run of `bielik.ipynb` from start to finish in a new session. Michał chose to build the demo of Phase 7 first; it runs locally and is not deployed.
+Last updated: 2026-12-30. Phases 1 to 3 of `docs/PLAN.md` are done. Phase 4 is in progress: three models are tuned and compared. Left: Gemini as a reference, and one run of `bielik.ipynb` from start to finish in a new session. Michał chose to build the demo of Phase 7 first; it is at https://tadeusz-gpt.streamlit.app and follows `main`.
 
 ## What exists
 

@@ -107,11 +107,13 @@ def show_tadeusz() -> None:
         st.warning("Write at least one Polish letter to start from.")
         return
     torch.seed()  # a new text every time
-    ids = generate(get_model(poet), encode(known, stoi), LENGTH, temperature)
+    with st.spinner("Writing..."):
+        ids = generate(get_model(poet), encode(known, stoi), LENGTH, temperature)
     show_poem(known, decode(ids, itos)[len(known) :])
     st.caption("Generated text, not a poem by the poet.")
 
 
+torch.set_num_threads(1)  # the model is so small that sharing the work between cores slows it down
 st.set_page_config(page_title="TadeuszGPT", page_icon=":material/menu_book:", layout="wide")
 st.title("TadeuszGPT")
 st.write(

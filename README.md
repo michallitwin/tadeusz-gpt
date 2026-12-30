@@ -2,6 +2,8 @@
 
 A small character-level GPT, built from scratch in PyTorch and trained on Adam Mickiewicz's *Pan Tadeusz*. It reads up to 128 characters and predicts the next one.
 
+**[Try the demo](https://tadeusz-gpt.streamlit.app)**: the small model writes live, next to larger models before and after LoRA.
+
 I wrote it to understand what happens inside a transformer: the tokenizer, causal self-attention, multi-head attention, transformer blocks, training and sampling are all in one notebook, [`mini_gpt.ipynb`](mini_gpt.ipynb).
 
 ## Results
