@@ -13,6 +13,8 @@
 | Reference model for comparisons | Gemini API through Google AI Studio | Phase 4 |
 | Classifier baseline | scikit-learn | Phase 5 |
 | Demo | Streamlit | Phase 7 |
+| Service | FastAPI, Docker | Phase 10 |
+| Preference tuning | DPO with Hugging Face TRL | Phase 11 |
 
 ## Where things run
 

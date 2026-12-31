@@ -1,6 +1,6 @@
 # Plan
 
-Eight phases. Each one ends with something that works and can be shown. Phases 1 to 7 are the project; Phase 8 is optional. The coding agent writes the code. Michał reviews it and has to understand it before the next phase starts.
+Eleven phases. Each one ends with something that works and can be shown. Phases 8 and 11 are optional. The order from here is 5, 6, 9, 10, then 11 or 8. The coding agent writes the code. Michał reviews it and has to understand it before the next phase starts.
 
 | Phase | Result | Shows |
 |---|---|---|
@@ -13,6 +13,9 @@ Eight phases. Each one ends with something that works and can be shown. Phases 1
 | 6. Scoring generated text | A style score and a copying check | LLM evaluation |
 | 7. Demo | A public app and a finished README | Delivery |
 | 8. Scans (optional) | Reading an old edition | Computer vision |
+| 9. Faster writing | A KV cache from scratch | How inference works |
+| 10. API and Docker | The models as a service | Deployment |
+| 11. Learning from preferences (optional) | Bielik tuned on Michał's choices | Alignment |
 
 ## Phase 1: Foundation
 
@@ -128,6 +131,36 @@ Closed on 2026-12-31 without two things, by Michał's choice: the full rerun of 
 - [ ] Character error rate is reported for both on the same lines
 - [ ] The five worst lines are shown with the reason
 
+## Phase 9: Faster writing
+
+1. Give each attention head a cache of the keys and values it has already computed, so writing one more character needs only one new row.
+2. Handle the end of the context. TadeuszGPT learned a vector for each of its 128 positions, so once the window slides, every position changes and the old cache is no longer valid.
+3. Measure the speed with and without the cache, for texts of different lengths.
+
+- [ ] A test shows that the cached and the plain version give the same logits, within rounding
+- [ ] The same seed writes the same text with and without the cache
+- [ ] The speed is reported below and above 128 characters, even if the cache doesn't help there
+
+## Phase 10: API and Docker
+
+1. Build a small FastAPI service: one endpoint writes with TadeuszGPT, one asks the classifier from Phase 5 who wrote a passage.
+2. Check the input, limit its length and log the time of each request, but not the text.
+3. Pack it in a Docker image that CI builds and tests.
+
+- [ ] Tests cover a good request, an empty one and one that is too long
+- [ ] The image starts from the README alone and answers a health check
+- [ ] The response time is measured with several requests at once
+
+## Phase 11: Learning from preferences (optional)
+
+1. Show Michał pairs of continuations of the same prompt. He picks the better one, without knowing which settings wrote it. The agent and the classifier don't pick.
+2. Tune the LoRA adapter on these pairs with DPO, which makes the chosen text more likely and the rejected one less likely.
+3. Compare the versions before and after on prompts that were not used for training.
+
+- [ ] The number of pairs is fixed before training, and some prompts are held out
+- [ ] Michał compares the two versions blind, and the result is reported even if DPO did not help
+- [ ] The test loss and the copying check of Phase 6 are reported again, to see what got worse
+
 ## When to stop
 
-After Phase 4 the project already shows LoRA and quantization on a real model. If time is short, go straight to Phase 7 and leave 5, 6 and 8 for later.
+After Phase 4 the project already shows LoRA and quantization on a real model. If time is short, do 5, 6 and 10: they add a classifier, a real evaluation and a service.
