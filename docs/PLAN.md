@@ -85,6 +85,8 @@ Eight phases. Each one ends with something that works and can be shown. Phases 1
 - [x] Memory, speed and loss are measured for all three precisions on the same GPU
 - [ ] The notebook runs from start to finish in a new Colab session
 
+Closed on 2026-12-31 without two things, by Michał's choice: the full rerun of `bielik.ipynb`, so its box stays empty, and the Gemini reference of step 5. `compare.ipynb` was run in a new session.
+
 ## Phase 5: Poet classifier
 
 1. Collect works by four or five poets. Cut them into passages of similar length and split them by whole work.

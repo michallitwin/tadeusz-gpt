@@ -179,7 +179,7 @@ To follow how the model is built, open `mini_gpt.ipynb`. It has two parts:
 
 ## Next
 
-Not built yet: a comparison with Gemini, and a classifier that guesses the poet. The phases are in [`docs/PLAN.md`](docs/PLAN.md) and the current state in [`docs/STATUS.md`](docs/STATUS.md).
+Not built yet: a classifier that guesses the poet. The phases are in [`docs/PLAN.md`](docs/PLAN.md) and the current state in [`docs/STATUS.md`](docs/STATUS.md).
 
 ## License
 
