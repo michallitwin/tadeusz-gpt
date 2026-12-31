@@ -6,7 +6,7 @@
 |---|---|---|
 | Language and packages | Python 3.12 or newer, uv | Now |
 | Models | PyTorch | Now |
-| Checks | pytest, ruff, pyright, GitHub Actions | Phase 1 |
+| Checks | pytest, ruff, pyright, lefthook, GitHub Actions | Phase 1 |
 | Pretrained models | Hugging Face Transformers and Datasets | Phase 4 |
 | LoRA on a pretrained model | PEFT | Phase 4 |
 | 8-bit and 4-bit weights | bitsandbytes, on an NVIDIA GPU | Phase 4 |

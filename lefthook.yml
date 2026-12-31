@@ -1,0 +1,15 @@
+# Formats the staged Python files, then runs the same checks as CI. The first failure stops the commit.
+glob_matcher: doublestar
+
+pre-commit:
+  jobs:
+    - name: python
+      glob: "**/*.py"
+      group:
+        piped: true
+        jobs:
+          - run: uv run ruff format {staged_files}
+            stage_fixed: true
+          - run: uv run ruff check .
+          - run: uv run pyright
+          - run: uv run pytest -q

@@ -14,7 +14,12 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pyright>=1.1.400", "pytest>=8.4", "ruff>=0.12"]
+dev = [
+    "lefthook>=2.1",
+    "pyright>=1.1.400",
+    "pytest>=8.4",
+    "ruff>=0.12",
+]
 
 # On Linux, the default PyTorch build brings several GB of GPU libraries that CI doesn't need.
 [tool.uv.sources]

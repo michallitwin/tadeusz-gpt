@@ -39,6 +39,7 @@ A classifier, its guess in the demo, and anything with scans.
 ## Commands
 
 - `uv sync`: installs the dependencies
+- `uv run lefthook install`: turns on the checks before each commit, once per clone
 - `uv run python -m tadeusz.generate "Litwo! Ojczyzno"`: writes text
 - `uv run python -m tadeusz.evaluate`: measures the v2 weights, or others with `--checkpoint`
 - `uv run python -m tadeusz.train --model minigpt --seed 0`: trains the model, one to three minutes on the MacBook. Add `--device mps` to use its GPU

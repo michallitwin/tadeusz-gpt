@@ -32,6 +32,7 @@ uv run pytest
 
 - Tests take less than a minute in total. They download nothing and use tiny models.
 - CI runs the same checks. It never trains a model.
+- `lefthook.yml` runs them on every commit that changes a Python file. Turn it on once per clone with `uv run lefthook install`.
 
 ## Rules
 
