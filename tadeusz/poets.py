@@ -183,6 +183,33 @@ def load_passages() -> list[dict]:
     return passages
 
 
+def find_names(texts: list[str]) -> set[str]:
+    """Words with a capital letter in the middle of a sentence that are never written with a small one."""
+    joined = "\n".join(texts)
+    small = set(re.findall(r"\b[^\W\d_]+\b", joined)) & set(re.findall(r"\b[^\W\d_]+\b", joined.lower()))
+    # A letter or a comma before the space means that no new sentence starts here.
+    capital = {w for w in re.findall(r"(?<=[\w,] )[^\W\d_]+\b", joined) if w[0].isupper()}
+    return {name for name in capital if name.lower() not in small}
+
+
+def hide_names(text: str, names: set[str]) -> str:
+    """Write X for every name, also at the start of a verse."""
+    return re.sub(r"\b[^\W\d_]+\b", lambda word: "X" if word.group() in names else word.group(), text)
+
+
+def load_split_texts(hidden_names: bool = False) -> dict[str, tuple[list[str], list[str]]]:
+    """The passages and their poets, for each split."""
+    passages = load_passages()
+    names = find_names([p["text"] for p in passages]) if hidden_names else set()
+    return {
+        split: (
+            [hide_names(p["text"], names) for p in passages if p["split"] == split],
+            [p["poet"] for p in passages if p["split"] == split],
+        )
+        for split in SHARES
+    }
+
+
 def main() -> None:
     """Download the poems if they are not saved yet, then show how many passages each poet has."""
     if not POEMS.exists():

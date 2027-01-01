@@ -12,6 +12,8 @@ from tadeusz.poets import (
     cut_passages,
     drop_repeats,
     even_out,
+    find_names,
+    hide_names,
     load_passages,
     long_verses,
     pick_evenly,
@@ -51,6 +53,13 @@ def test_top_work_climbs_to_the_whole_volume():
 
 def test_even_out_hides_the_edition():
     assert even_out("«téj» „tej” –\n— a potem") == '"Tej" "tej" —\n— A potem'
+
+
+def test_hide_names_finds_heroes_but_not_the_first_word_of_a_verse():
+    texts = ["Wtem do izby wszedł Pimpuś", "Pimpuś skoczył", "Nagle wszedł Pan, a pan"]
+    names = find_names(texts)
+    assert names == {"Pimpuś"}
+    assert hide_names(texts[1], names) == "X skoczył"
 
 
 def test_cut_passages_keeps_every_verse_and_joins_a_short_ending():

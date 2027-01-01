@@ -15,7 +15,7 @@ from sklearn.metrics import confusion_matrix
 from sklearn.pipeline import Pipeline
 
 from tadeusz.data import ROOT
-from tadeusz.poets import POETS, load_passages
+from tadeusz.poets import POETS, load_split_texts
 
 
 @dataclass(frozen=True)
@@ -76,9 +76,9 @@ def strongest_words(classifier: Pipeline, count: int = 12) -> dict[str, list[str
 
 
 def main() -> None:
-    passages = load_passages()
-    texts = {s: [p["text"] for p in passages if p["split"] == s] for s in ("train", "val")}
-    poets = {s: [p["poet"] for p in passages if p["split"] == s] for s in ("train", "val")}
+    splits = load_split_texts()
+    texts = {s: splits[s][0] for s in ("train", "val")}
+    poets = {s: splits[s][1] for s in ("train", "val")}
 
     most_common = max(POETS, key=poets["train"].count)
     result = {"always_" + most_common: score(poets["val"], [most_common] * len(poets["val"])), "runs": []}
@@ -91,6 +91,14 @@ def main() -> None:
             run["strongest"] = strongest_words(classifier)
         result["runs"].append(run)
         print(f"{config}: train {run['train_macro_f1']:.3f}, validation {run['val']['macro_f1']:.3f}")
+
+    # How much of the best score came from names of heroes and places?
+    best = max(range(len(CONFIGS)), key=lambda i: result["runs"][i]["val"]["macro_f1"])
+    hidden = load_split_texts(hidden_names=True)
+    classifier = build_classifier(CONFIGS[best]).fit(*hidden["train"])
+    result["best"] = asdict(CONFIGS[best])
+    result["best_with_hidden_names"] = score(hidden["val"][1], list(classifier.predict(hidden["val"][0])))
+    print(f"the best one with hidden names: {result['best_with_hidden_names']['macro_f1']:.3f}")
 
     path = ROOT / "results" / "5_tfidf_val.json"
     path.write_text(json.dumps(result, ensure_ascii=False) + "\n", encoding="utf-8")
