@@ -38,11 +38,16 @@ A few lines later it compares her to a hen with black eggs, so the sense is stil
 | + LoRA on *Beniowski*, 2.4% of the parameters | 1.77 | 1.81 |
 | + full fine-tuning on *Beniowski* | 1.79 | 1.70 |
 
-- At this size full fine-tuning still beats LoRA, and LoRA forgets Mickiewicz only slightly less.
-- int8 makes the model 3.5 times smaller, but about 20% slower.
-- It has learned what verse looks like, not what it means.
+int8 makes the model 3.5 times smaller with almost the same loss.
 
 These losses can't be compared with the table above: the small model reads shorter pieces of a slightly changed text. How everything was measured is in [`docs/EVALUATION.md`](docs/EVALUATION.md).
+
+## What did not work
+
+- **LoRA did not protect the old style.** I expected it to forget much less of *Pan Tadeusz* than full fine-tuning. It forgot only slightly less, and on the small model full fine-tuning also learned *Beniowski* better.
+- **int8 did not make the small model faster.** It writes about 20% slower, because the weights are turned back into floats every time a layer runs.
+- **4 bits cost too much quality.** Bielik 1.5B went from a validation loss of 1.152 to 1.224 and lost most of what LoRA had gained.
+- **The sense is still weak.** The small model learned what verse looks like, not what it means, and the tuned Bielik models lose the thread after a few lines.
 
 ## Run it
 
