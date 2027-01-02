@@ -53,6 +53,20 @@ A classifier reads about a dozen verses and guesses which of five poets wrote th
 
 With the names of heroes and places hidden, the simple model still gets 0.74, so it does not just recognize the characters.
 
+## Does it sound like Słowacki?
+
+The same classifier read about 100 new passages from each model and guessed the author.
+
+| Who wrote it | Taken for Słowacki |
+|---|---|
+| Bielik 4.5B, untuned | 15% |
+| Bielik 4.5B, verses in the prompt | 21% |
+| **Bielik 4.5B with LoRA** | **39%** |
+| Gemini, verses in the prompt | 47% |
+| Real *Beniowski* | 63% |
+
+LoRA more than doubled the score without copying the poem: no run of five words in its passages comes from *Beniowski*. The gap to Gemini is too small to call with this many texts. No person rated the passages, so this measures what the classifier sees, not how good the poems are.
+
 ## What did not work
 
 - **LoRA did not protect the old style.** I expected it to forget much less of *Pan Tadeusz* than full fine-tuning. It forgot only slightly less, and on the small model full fine-tuning also learned *Beniowski* better.
@@ -81,8 +95,9 @@ Without the browser: `uv run python -m tadeusz.generate "Litwo! Ojczyzno"`. The 
 - [`tadeusz/`](tadeusz): the code
 - [`bielik.ipynb`](bielik.ipynb) and [`compare.ipynb`](compare.ipynb): tuning the large models in Colab
 - [`classifier.ipynb`](classifier.ipynb): fine-tuning HerBERT in Colab
+- [`style.ipynb`](style.ipynb): writing the passages for the style score in Colab
 
-Next is using the classifier to check whether the tuned Bielik really sounds like Słowacki. The plan is in [`docs/PLAN.md`](docs/PLAN.md).
+Next is showing the classifier's guess in the demo. The plan is in [`docs/PLAN.md`](docs/PLAN.md).
 
 ## License
 

@@ -8,6 +8,7 @@ uv run python -m tadeusz.gemini --model MODEL --count 1
 import argparse
 import json
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 from tadeusz.data import ROOT
 from tadeusz.pretrained import PROMPTS
@@ -68,11 +69,17 @@ def main() -> None:
     parser.add_argument("--count", type=int, default=len(PROMPTS) * PER_PROMPT)
     args = parser.parse_args()
 
-    key, examples, samples = read_key(), load_examples(), []
-    for i in range(args.count):
-        samples.append(ask(args.model, key, PROMPTS[i % len(PROMPTS)], examples))
-        # Saved after each request, so an error doesn't waste what was paid for.
-        save_samples("gemini" if args.count > 1 else "gemini_trial", samples)
+    key, examples = read_key(), load_examples()
+    version = "gemini" if args.count > 1 else "gemini_trial"
+    path = ROOT / "results" / f"6_samples_{version}.json"
+    # Saved after every ten requests, so a run that stops can go on without paying twice.
+    samples = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+    with ThreadPoolExecutor(len(PROMPTS)) as pool:
+        while len(samples) < args.count:
+            prompts = PROMPTS[: args.count - len(samples)]
+            samples += pool.map(lambda prompt: ask(args.model, key, prompt, examples), prompts)
+            save_samples(version, samples)
+            print(f"{len(samples)} texts", flush=True)
     tokens = {side: sum(s[f"{side}_tokens"] for s in samples) for side in ("input", "output")}
     print(samples[-1]["text"], "\n", tokens)
 

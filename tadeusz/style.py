@@ -11,6 +11,7 @@ import re
 
 import torch
 from peft import PeftModel
+from sklearn.pipeline import Pipeline
 
 from tadeusz.beniowski import TEST_CANTOS, load_cantos, load_splits
 from tadeusz.classify import TfidfConfig, build_classifier
@@ -115,6 +116,13 @@ def copied_share(text: str, source: set[tuple[str, ...]]) -> float:
     return len(copied) / max(len(words), 1)
 
 
+def train_classifier() -> Pipeline:
+    """The classifier of Phase 5, trained again. It takes about a second."""
+    chosen = json.loads((ROOT / "results" / "5_tfidf_val.json").read_text(encoding="utf-8"))["best"]
+    config = TfidfConfig(**chosen | {"ngrams": tuple(chosen["ngrams"])})
+    return build_classifier(config).fit(*load_split_texts()["train"])
+
+
 def score_style(classifier, passages: list[str]) -> dict:
     """How many passages the classifier gives to each poet."""
     guesses = list(classifier.predict([even_out(p) for p in passages]))
@@ -126,11 +134,7 @@ def score_style(classifier, passages: list[str]) -> dict:
 
 
 def main() -> None:
-    chosen = json.loads((ROOT / "results" / "5_tfidf_val.json").read_text(encoding="utf-8"))["best"]
-    splits = load_split_texts()
-    classifier = build_classifier(TfidfConfig(**chosen | {"ngrams": tuple(chosen["ngrams"])}))
-    classifier.fit(*splits["train"])
-
+    classifier = train_classifier()
     cantos = load_cantos(only_known=False)
     everything = set().union(*(find_runs(text) for text in cantos.values()))
     without_test = set().union(*(find_runs(t) for n, t in cantos.items() if n not in TEST_CANTOS))
@@ -141,7 +145,8 @@ def main() -> None:
         path = ROOT / "results" / f"6_samples_{version}.json"
         if path.exists():
             samples = json.loads(path.read_text(encoding="utf-8"))
-            versions[version] = [take_passage(sample["text"]) for sample in samples]
+            passages = [take_passage(sample["text"]) for sample in samples]
+            versions[version] = [p for p in passages if p]  # Gemini sometimes returned nothing
 
     result = {}
     print(f"{'':10}{'passages':>9}{'Słowacki':>10}{'copied':>9}{'most copied':>13}")
