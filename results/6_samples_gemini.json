@@ -1,0 +1,702 @@
+[
+ {
+  "prompt": "Nad stepem wschodził księżyc, a w starym dworze",
+  "text": "\n  Hulały tylko wiatry po komnatach;\nPiec dawno wygasł, pusto lśniło w komorze,\n  Więc pająk prządł swe sieci po szkarłatach,\nCo niegdyś kryły łoże; — dziś na tym łożu\n  Spał wierny szablak w podartych bławatch,\nA pan Maurycy dumał przy okienku,\nTrzymając pusty kielich w białym ręku.\n\nLecz choć mu w kieszeń zaglądała bieda,\n  A dach przeciekał niby stare sito,\nOn uśmiechnięty mruczał, że się nie da,\n  Choćby mu jutro i ten dach rozbito!\nDzisiaj młodzieniec wnet się diabłu sprzeda,\n  Gdy mu komornik weźmie ze spichrza żyto —\nWówczas szlachcica fantazja tak niosła,\nŻe kpił z fortuny, z prawa i z rzemiosła.",
+  "input_tokens": 844,
+  "output_tokens": 260,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Rycerz zatrzymał konia i spojrzał na",
+  "text": "\n  Rodzinny dworek, co tonął w jabłoniach;\nŁza mu się w oku zakręciła szklana,\n  A wiatr podolski grał w stepowych błoniach.\nChociaż mu sakwa nie brzęczała z rana,\n  Jeszcze czuł szablę w niespokojnych dłoniach,\nA w młodej piersi miał tyle fantazji,\nŻe mógłby ruszyć choćby w środek Azji.\n\nDziś tacy ludzie już się nam nie rodzą!\n  Nasz wiek rachuje grosze i procenty,\nRozsądek zimny jest mu dzisiaj wodzą,\n  A duch w okowach kupieckich zamknięty.\nDawniej, gdy szlachcic szedł z niedolą srogą,\n  To śmiał się w oczy burzom uśmiechnięty;\nWięc i nasz panicz splunął na frasunek,\nPoprawił pasa i zmienił kierunek.",
+  "input_tokens": 837,
+  "output_tokens": 240,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "O moja młodości, gdzie jesteś? Czy jeszcze",
+  "text": "\n  W jakimś szumiącym stepie tam na wschodzie\nCzekasz, aż znowu na jej liściach wieszcze\n  Spoczną dumania o dawnej swobodzie?\nAch! dziś mnie tylko paryskie drą deszcze\n  I melancholia topi w czarnej wodzie;\nA zamiast szabli, co błyskała w dłoni,\nMam tylko pióro, co za rymem goni.\n\nLecz wróćmy lepiej do naszego pana,\n  Co pod jesionem stał z czupryną dumną.\nFortuna jego, chociaż pogrzebana,\n  Nie była dlań wszak marmurową trumną;\nBo szlachcic polski, gdy ma w czubie z rana,\n  Świat cały bierze za swoją stodołę, za gumno,\nWięc i Beniowski, splunąwszy na biedę,\nRzekł: — Diabli wzięli! Ja do Barskich jadę!",
+  "input_tokens": 835,
+  "output_tokens": 236,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Panna stała przy oknie, a w ręku trzymała",
+  "text": "\n  Różę, co przed godziną jeszcze w słońcu kwitła;\nTwarz jej była jak posąg marmurowy biała,\n  A myśl, w sieć tajemniczych domysłów uwikła,\nGdzieś daleko za stepy podolskie leciała —\n  Tam, gdzie szabel stalowych błyskawica nikła.\nBo w jej sercu, choć dumnym i z pozoru chłodnym,\nTlił się ogień, co czyni anioła — człowiekiem.\n\nAch, te panny podolskie! Kto ich wzrok pamięta,\n  Ten wie, ile w nim kryje się burzy i ciszy;\nDziś w salonach mdlejące widujemy święta,\n  Którym tylko francuski romans towarzyszy;\nDawniej w dworku szlacheckim rosły nam dziewczęta\n  Z krwią gorącą — a kiedy ucho tętent słyszy,\nNie uciekały z krzykiem chować się za matki,\nLecz patrzyły przez szyby, skubiąc róży płatki.",
+  "input_tokens": 839,
+  "output_tokens": 267,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Szlachta zjechała się na ucztę i zaraz",
+  "text": "\n  Pękły ostatnie w piwnicy gąsiory;\nKażdy nad jego losem wzdychał naraz,\n  Lecz pił za zdrowie aż do późnej pory.\n Bo w polskiej duszy dziwny jest ambaras:\n  Płakać nad bratem każdy bardzo skory,\nLecz nim łzę otrze z wąsa po sąsiedzku,\nWprzód mu do reszty wyje po szlachecku.\n\nPan Zbigniew patrzał na te puste dzbany\n  Z uśmiechem, w którym było trochę wzgardy —\nDzisiaj by młodzik płakał zadłużany,\n  Lecz wtenczas naród był w nieszczęściu twardy! —\nWięc tylko szablę zdjął z bielonej ściany,\n  Gdzie wisiał niegdyś łup z tureckiej hardy,\nI rzekł, ścisnąwszy rękojeść ze stali:\n„Czas jechać w stepy, gdy się dworek wali!”",
+  "input_tokens": 837,
+  "output_tokens": 252,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Morze było spokojne, tylko jeden żagiel",
+  "text": "\n  Bielał na fali, niby duch łabędzi;\nA wiatr zachodni, czuły dziwny magiel,\n  Gładził te płótna i ku gwiazdom pędzi.\nPan Zbigniew patrzył, jak słoneczny kagiel\n  Gasł purpurowo na świata krawędzi,\nI myślał sobie z gorzką w sercu dumą,\nŻe los człowieka jest li tylko pianą, szumą.\n\nBo czegóż szukał na tym oceanie,\n  Rzuciwszy stepy, kurhany i wrzosy?\nCzy mu wygnaniec rzekł: „Mościwy Panie,\n  Tam na rubieżach lepsze kwitną kłosy”?\nAch, łatwiej szablą pisać na kurhanie,\n  Niż z własną duszą wieść podniebne głosy,\nGdy zamiast wrogów i tatarskiej dziczy,\nTylko się fale i wspomnienia liczy!",
+  "input_tokens": 835,
+  "output_tokens": 239,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Stary sługa otworzył bramę i rzekł:",
+  "text": "\n  „Panie! już woźni jadą z trybunału!\nSłyszałem dobrze, jak pod górą człekł\n  Ich chudy szkapsko, dysząc bez zapału.\nZaliż z ojcowizny będziesz dzisiaj zbiegł?\n  Czy im pozwolisz wejść do pryncypału?”\nA na to szlachcic, gładząc wąsa w dłoni:\n„Wpuść ich, Grzegorzu — i podaj mi koni!\n\nNiechaj pieczęcie kładą na kominie,\n  Niech się panoszą w pustym lamusiku!\nBo nie w papierach szlachecka krew płynie,\n  Lecz w dobrej szabli i w głośnym okrzyku.\nKto ma fantazję, ten w świecie nie zginie,\n  Choćby mu przyszło sypiać na rzemiku;\nZostawmy przeto jurystom te śmiecie,\nA sami sprawdźmy, co tam słychać w świecie!”",
+  "input_tokens": 838,
+  "output_tokens": 252,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Kiedy umilkły działa, nad polem",
+  "text": " i drogą\n  Zawisł dym siny, ciężki jak żałoba;\nJuż noc stąpała cichą, srebrną nogą,\n  Która się tylko poetom podoba,\nBo szlachcic ranny klął na dolę srogą\n  I myślał, czy mu jeszcze wątroba\nPozwoli wypić dzban starego miodu,\nNim go kozacy dobiją od wschodu.\n\nLecz nasz bohater, z szablą wyszczerbioną,\n  Stał na kurhanie jak posąg z marmuru;\nWiatr mu rozwiewał burkę pokrwawioną,\n  A on nie słuchał nocnego ponuru,\nTylko spoglądał w tę stronę zieloną,\n  Gdzie bielał w mroku róg dawnego muru —\nI gorzko westchnął, bo w tym białym dworze\nZostawił serce, długi i obroże.",
+  "input_tokens": 833,
+  "output_tokens": 236,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Poeto, po co piszesz, skoro nikt",
+  "text": "\n  Nie słucha dzisiaj twych oktaw i żalów?\nWolałbyś kupić w Paryżu swój wikt,\n  Niż rzucać perły przed zgraję krytyków-gburów!\nLecz w mojej piersi płonie dawny mit\n  I duch, co kruszy najtwardszy z kryształów;\nWięc choćby ziemia ogłuchła jak głaz,\nJa będę śpiewał — choćby jeszcze raz!\n\nNie dbam o laury, co więdną na skroni,\n  Ani o poklask salonowych dam,\nGdzie każdy fircyk za modą dziś goni,\n  A serce puste jak rozbity dzban.\nMój rym jak szpada w zapalczywej dłoni\n  Przecina chmury i uderza w kłam,\nA jeśli zginę w tej nierównej walce,\nTo z piórem w ręku — i z dumą zuchwalca!",
+  "input_tokens": 834,
+  "output_tokens": 234,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Jesienny wiatr przyniósł z daleka",
+  "text": " znaki,\n  Szumiały gniewnie stepowe burzany,\nJakby już w polu zbierały się szlaki\n  I błyszczał w mroku oręż nieskalany.\nLecz mój bohater, jak wolne te ptaki,\n  Którym nie straszne ni grzmoty, ni rany,\nPoprawił pasa, wzrok rzucił na błonia\nI kazał siodłać ostatniego konia.\n\nCóż mu po wiosce, gdy świat stoi w ogniu,\n  A młoda dusza aż rwie się do czynu?\nDziś w kawiarnianym dymie i w przedsionku\n  Szuka się sławy śród marnego gminu!\nLecz dawniej szlachcic w rycerskim rynsztunku\n  Nie dbał o laury z zwiędłego wawrzynu —\nWolał na szablę brać losu wyroki,\nNiż w pyle sądów wycierać obłoki.",
+  "input_tokens": 835,
+  "output_tokens": 241,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Nad stepem wschodził księżyc, a w starym dworze",
+  "text": "\n  Hulały tylko wiatry po komnatach.\nNasz bohater już dumał o nowej porze,\n  Gdy los mu zwróci złoto w świetnych szatach;\nChoć sakwa pusta, w sercu szumi morze\n  I krew uderza tak, jak w dawnych latach,\nGdy szablą pisał prawa na sejmiku,\nNie dbając wcale o sądowym krzyku.\n\nBo cóż jest chudoba dla takiej natury,\n  Co z gwiazd potrafi czytać własne dzieje?\nNiechaj palestra ostrzy swe pazury,\n  Niechaj się sędzia z jego biedy śmieje —\nOn głowę dumnie podnosi do góry,\n  W siodło wskakuje i w przyszłość ma nadzieję;\nOstatni kielich o stół rozbił szklany\nI ruszył w ciemność — goły, lecz niepokonany.",
+  "input_tokens": 844,
+  "output_tokens": 232,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Rycerz zatrzymał konia i spojrzał na",
+  "text": " dworek,\n  Co niegdyś jaśniał niby perła w życie,\nA dziś mu dach dziurawy przykrył chmurek worek\n  I wiatr jesienny hulał po suficie;\nWestchnął głęboko, z sakwy wyjął worek,\n  Lecz w nim dukatów nie było obficie —\nZaledwie kilka groszy brzękło na dnie,\nJak łza ostatnia, zanim w proch upadnie.\n\nLecz cóż tam grosze dla szlacheckiej duszy,\n  Gdy szabla przy boku, a fantazja w głowie!\nNie taki jeszcze los człowieka skruszy —\n  Choć dzisiaj o tem nie śnią filozofie,\nCo w kałamarzach topią krew kontuszy\n  I ważą męstwo w drukowanem słowie;\nOn ścisnął wodze, w strzemionach się podniósł\nI w step szeroki dumne czoło odniósł.",
+  "input_tokens": 837,
+  "output_tokens": 245,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "O moja młodości, gdzie jesteś? Czy jeszcze",
+  "text": "\n  W jakimś stepowym błąkasz się kurhanie?\nCzy łowisz uchem te podmuchy wieszcze,\n  Kiedy o świcie wstaje słońce na nie,\nA w piersiach budzą się szalone dreszcze\n  I rwie się dusza na dzikie hasanie?\nMinęłaś jako błyskawica złota,\nZostawiasz popiół — i skrzypiące wrota.\n\nLecz dajmy pokój smętnym jeremiadom!\n  Nie czas łzy ronić w podróżne puchary,\nBo dzisiaj świat jest oddany gromadom\n  Kupców, co łokciem mierzą dawne czary;\nWięc lepiej wrócić do podolskich śladom,\n  Gdzie nasz bohater, choć bez grosza, jary,\nWskoczył na konia, ścisnął szablę w dłoni —\nI pojechał w świat, niech go diabeł goni!",
+  "input_tokens": 835,
+  "output_tokens": 237,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Panna stała przy oknie, a w ręku trzymała",
+  "text": "\n  List pisany pośpiesznie, z pieczęcią herbową.\nTwarz jej, zwykle różana, nagle pobladniała,\n  Gdy wzrokiem przebiegała zaklęcie za słowem.\nPierś jej pod gorsetami jak gołąb zadrżała,\n  Wiatr zachodni za szybą szumiał jej nad głową,\nA z daleka, od jarów, gdzie huczały wody,\nSzedł tętent — to na koniu gnał kochanek młody.\n\nAch, dzisiaj nasze panny czytają romanse\n  I wzdychają do cieniów przy blasku księżyca,\nLecz dawniej miłość miała zupełnie inne szanse,\n  Gdy szablą trzeba było rąbać u dziedzińca!\nNie dbano o posagi ani o alianse,\n  Kiedy krew gorączkowa biła do policzka;\nBo kto kochał na stepie, ten wśród gromów burzy\nWiedział, że tylko sercu i ojczyźnie służy.",
+  "input_tokens": 839,
+  "output_tokens": 258,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Szlachta zjechała się na ucztę i zaraz",
+  "text": "\n  Beczki starego węgrzyna pękały.\nKażdy miał wtenczas na obliczu wyraz\n  Taki szlachetny, dumny i wspaniały,\nJakby nie winem, lecz krwią spływał obraz\n  Ojczyzny, której bronić miały strzały —\nChoć dzisiaj szlachcic, gdy wypije zdrowie,\nMa w sercu pustkę, a procenty w głowie.\n\nGospodarz stary krzątał się przy stole,\n  Wąsa podkręcał i nalewał czary;\nZapomniał całkiem o swej ciężkiej doli,\n  Że jutro przyjdą z pozwem komisarze.\nBo Polak, kiedy serce go zaboli,\n  Topi frasunek w złocistym pucharze,\nI choć mu dach się wali nad łysiną,\nOn jeszcze krzyczy: „Bracia, lejcie wino!”",
+  "input_tokens": 837,
+  "output_tokens": 226,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Morze było spokojne, tylko jeden żagiel",
+  "text": "\n  Bielał daleko, jak skrzydełko mewy;\nCzasem z pokładu błysnął srebrny bagiel\n  Lub wiatr przynosił marynarskie śpiewy.\nStał pan Maurycy, patrząc w morski magiel,\n  Co mu wygładzał dawne serca gniewy,\nI myślał sobie, czy na tamtym brzegu\nZnajdzie choć chwilę spoczynku po biegu.\n\nLecz próżno szukać ciszy w takim losie,\n  Co nas jak liścia po błękitach miota!\nJuż widzę krytyków z krzywą miną w nosie,\n  Że znów dygresja, że znowu tęsknota —\nNiechaj tam sobie piszczą w własnym sosie,\n  Mnie bardziej nęci fal morskich pozłota\nNiż ich kałamarz pełen czarnej żółci;\nWiatr dmuchnął w płótna — okręt z drogi zwróci!",
+  "input_tokens": 835,
+  "output_tokens": 247,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Stary sługa otworzył bramę i rzekł:",
+  "text": "\n  „Panie! już woźny stoi na dziedzińcu,\nZ papierem, w którym diabeł palce piekł,\n  A za nim czereda w starym gościńcu!\nOstatni gąsior z beczki nam wyciekł,\n  Kucharka płacze przy pustym zwierzyńcu,\nCzas nam wędrować na tatarskie szlaki,\nGdzie zamiast pozwów latają kulbaki!”\n\nUśmiechnął się pan, wąsa w górę podbił —\n  Ach, któż dziś tak z rozpaczy drwić potrafi,\nGdy mu komornik ostatni próg odbił\n  I śmieje się w głos cała parafia! —\nNa starym koniu wnet czaprak ozdobił,\n  Bo w szabli cała jego filozofia,\nI krzyknął: „Ruszaj z Bogiem, mój Grzegorzu!\nKto stracił groblę, ten popłynie w morzu!”",
+  "input_tokens": 838,
+  "output_tokens": 247,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Kiedy umilkły działa, nad polem",
+  "text": " znów,\n  Zawieja dymów szła jako całuny,\nA kruki z krzywych i krwawych swych dziobów\n  Rzucały klątwy na stepowe runy;\nLecz nasz bohater nie liczył tam grobów,\n  Inne mu w sercu uderzały struny!\nOtarł z posoki szablę o czaprak konia\nI w cwał wypuścił go w podolskie błonia.\n\nDziś by poeta nad taką ruiną\n  Wylał zapewne z tuzin łez rzęsistych,\nI kląłby losy z bardzo kwaśną miną\n  W rymach okropnie długich i mgławistych;\nLecz tamci ludzie, nim marnie przeminą,\n  Więcej w swych duszach mieli barw ognistych:\nŚmierci się śmiali prosto w puste oczy,\nChoć wiedzieli, że robak kości stoczy.",
+  "input_tokens": 833,
+  "output_tokens": 236,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Poeto, po co piszesz, skoro nikt",
+  "text": "\n  Nie słucha dzisiaj rymów o szlachcicu?\nWoli czytelnik modny, blady świt,\n  I łzy roniące panny przy księżycu.\nDla nich mój rubin to fałszywy sznyt,\n  A złota szabla w starym lamusicu\nJest tylko rdzawym, nudnym rekwizytem —\nWięc próżno sypię perły przed krytykiem!\n\nLecz ja nie dbam o laur, co skronie chłodzi,\n  Ani o żółć, co kapie z gęsich piór;\nNiechaj po bruku paryskim się wodzi\n  Ten zrozpaczony, czarno-biały chór!\nMnie step szeroki i szum Dniestru godzi\n  Z tym światem, pełnym poetyckich chmur;\nWięc wracam na koń, za moim bohaterem,\nChoćby mnie mieli nazwać szalbierzem i zerem.",
+  "input_tokens": 834,
+  "output_tokens": 238,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Jesienny wiatr przyniósł z daleka",
+  "text": " gwary,\n  Dzwoniąc po szybach szlacheckiego dworu;\nW kominie z sykiem gasły resztki żary,\n  Jak dawne dzieje bez chwały, bez wzoru.\nPanicz na ścianie wzrok zawiesił szary,\n  Gdzie rdza zjadała szablę bez oporu,\nI dumał gorzko nad losem sieroty,\nCo ma w kieszeni wiatr — a w sercu grzmoty.\n\nBo cóż mu przyszło z herbowej pieczęci,\n  Gdy w pustej skrzyni jeno mysz szeleści?\nŚwiat dziś kuglarzy bardziej w złoto nęci,\n  Niżli rycerzy z rycerskich powieści.\n(Choć nam, poeci, wciąż się w głowie kręci,\n  Że duch szlachetny w łachmanie się zmieści!)\nWięc splunął w ogień, czapkę wcisnął w czoło,\nI ruszył w stepy — gdzie krwawo, lecz wesoło.",
+  "input_tokens": 835,
+  "output_tokens": 260,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Nad stepem wschodził księżyc, a w starym dworze",
+  "text": "\n  Hulały tylko wiatry po komnatach;\nPuste już były spichrze i obroże,\n  Choć jeszcze wisiał kurdesz w dawnych szatach,\nŚwiadek dni świetnych, gdy w złotej pokorze\n  Kłaniał się sąsiad, bywając w tych chatach;\nDziś tylko pająk snuje tam kobierce,\nA w piersi pana bije dumne serce.\n\nOstatni puchar wychylił do spodu\n  Z miodem, co jeszcze pamiętał pradziada —\nDzisiaj tak czystych trunków brak u rodu,\n  Bo w naszych czasach wszystko w dół upada,\nI ludzie jacyś słabsi są za młodu —\n  Więc rzekł do siebie: „Trudno, taka rada!\nGdy dach nad głową biorą mi psubraty,\nNiechże mi za dom starczy step skrzydlaty!”",
+  "input_tokens": 844,
+  "output_tokens": 241,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Rycerz zatrzymał konia i spojrzał na",
+  "text": "\n  Kurhany stare w stepowej powodzi,\nGdzie wiatr jesienny suche osty gna,\n  A blady księżyc nad mogiłą wschodzi.\nW sakwie dukatów nie zostało dna —\n  Lecz cóż to szlachcie fantazyjnej szkodzi,\nGdy szabla u boku o strzemię zadzwoni,\nA krew gorąca wre i bije w skroni?\n\nDzisiaj by młodzik nad pustą szkatułą\n  Zalał się łzami albo pisał treny,\nKlnąc na fortunę zdradną i nieczułą,\n  Co mu skazała los tak podłej ceny;\nDawniej — żelazo z ognia losy kuło!\n  Więc panicz tylko poprawił rzemieny,\nSplunął na troski, ścisnął konia boki\nI ruszył prosto w step — i w świat szeroki.",
+  "input_tokens": 837,
+  "output_tokens": 232,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "O moja młodości, gdzie jesteś? Czy jeszcze",
+  "text": "\n  W jakim podolskim błąkasz się kurhanie?\nCzy łowisz w polu owe wichry wieszcze,\n  Gdy księżyc blady nad Dniestrem przystanie?\nDzisiaj mi jeno jesienne lśnią deszcze\n  I nudne słyszę krytyków krakanie;\nA tam, gdzie dawniej rżały moje konie,\nPająk na pustym rozsnuł sieci tronie.\n\nLecz dajmy pokój tym łzom brylantowym,\n  Bo łza na papier kapnięta — to plama,\nA ja chcę błysnąć rytmem piorunowym,\n  Nim się zatrzaśnie przed pieśnią ta brama!\nWróćmy do szlachty z czerepem rubasznie zdrowym,\n  Gdzie przy kielichu kończyła się drama,\nA nasz bohater, choć bez grosza w trzosem,\nZ uśmiechem stawał przed szablą i losem.",
+  "input_tokens": 835,
+  "output_tokens": 232,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Panna stała przy oknie, a w ręku trzymała",
+  "text": "\n  List pisany pośpiesznie i piórem z łabędzia;\nTwarz jej, zwykle różowa, jak płótno pobladła,\n  Jakby wyrok czytała surowego sędzia.\nWkoło szumiał stary sad i lipowa aleja,\n  Gdzie wiatr jesienny liście z gałęzi opędza;\nOna jednak nie słyszy, jak wicher szeleści,\nZatopiwszy źrenice w tajemniczej treści.\n\nAch, te listy miłosne z dawnego stulecia!\n  Dziś już takich nie piszą panowie poeci;\nDziś w nich pełno jest żółci i próżnego śmiecia,\n   Żaden płomień prawdziwy z papieru nie świeci.\nDawniej szlachcic, gdy kochał, to jak w ogień leci,\n  Gotów szablą wyrąbać los dla swoich dzieci,\nAlbo zginąć na stepie z jej imieniem w krtani —\nTak kochano za czasów naszej pięknej pani.",
+  "input_tokens": 839,
+  "output_tokens": 266,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Szlachta zjechała się na ucztę i zaraz",
+  "text": "\n  Brzęknęły szable o progi dębowe.\nKażdy miał jakiś na obliczu wyraz,\n  Co zapowiadał kłótnie sejmikowe;\nLecz nim na stole stanął pierwszy zraz,\n  Już utopiono troski powiatowe\nW starym węgrzynie, który — mówiąc szczerze —\nNa kredyt wzięty był w pobliskiej wierze.\n\nWiwatowano na cześć gospodarza!\n  Choć dach przeciekał, a wiatr wył w kominie,\nNikt na ruinę w Polsce nie uważa,\n  Dopóki złoty trunek w gardła płynie.\nDziś świat rachuje, waży i pomnaża,\n  I w zimnym groszu cała cnota ginie —\nLecz tamten szlachcic, choć go bieda gniotła,\nPił, jakby w skrzyniach miał dukatów kotła.",
+  "input_tokens": 837,
+  "output_tokens": 234,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Morze było spokojne, tylko jeden żagiel",
+  "text": "\n  Bielał na fali jako liść kaliny;\nChoć wiatr z północy nie rwał go za rygiel,\n  Szumiały pod nim głębokie równiny.\nNasz szlachcic patrzał w ten błękitny tygiel,\n  Gdzie los warzyły nieznane godziny,\nI wzdychał cicho do wierzb nad ruczajem,\nBo trudno sercu rozstać się z swym krajem.\n\nLecz cóż tam morze dla polskiej natury!\n  Wszak i na stepie bywają odmęty,\nGdy wiatr rozbuja kłosiane purpury,\n  A koń jak okręt leci w cwał zacięty.\nWięc chociaż w dali ciemniały już chmury\n  I los go rzucał w żywioł niepojęty,\nPoprawił pasa, wąsa podkręciwszy,\nI rzekł, że wraca — ale już szczęśliwszy.",
+  "input_tokens": 835,
+  "output_tokens": 240,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Stary sługa otworzył bramę i rzekł:",
+  "text": "\n  „Panie! już woźny stoi na dziedzińcu,\nZ papierem, jakby sam czart z niego piekł\n  Placki smołowe na tym naszym glincu!”\nSzlachcic się zaśmiał, choć mu w oku ciekł\n  Błysk gniewu, zwykły owemu zwierzyńcu\nHerbowych lwów, co w klatce nie usiedzą,\nGdy im jurysta stanie nad miedzę.\n\nWskoczył na konia, co mu został jeden,\n  Chudy jak szczapa, lecz krwi czystej, wschodniej;\nSpojrzał na dworek, swój utracony Eden,\n  Gdzie mu bywało dawniej tak swobodniej —\nDziś w kieszeni wiatr, a w sercu jak Wieden\n  Przed odsieczą król, lecz duszy swobodniej\nNiż tym, co w złocie topią swoje troski:\nSplunął, czapkę zdjął i ruszył z wioski.",
+  "input_tokens": 838,
+  "output_tokens": 247,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Kiedy umilkły działa, nad polem",
+  "text": " i wioską\n  Rozlał się wieczór jak krew purpurowy,\nA dym prochowy wisiał chmurą boską\n  Nad lasem, w którym chował się zwierz płowy;\nNasz pan Maurycy nie łamał rąk z troską,\n  Chociaż mu losy rwały włos już z głowy,\nLecz wsparty dumnie na złamanej szabli,\nKlął świat — i czekał, aż go porwą diabli.\n\nBo w naszych czasach, drodzy czytelnicy,\n  Gdy komu wezmą ostatnią koszulę,\nZaraz z rozpaczy topi się w krynicy\n  Lub sobie w czaszkę pakuje dwie kule;\nDawniej — szlachcic się śmiał z takiej nędznicy!\n  Wsiadał na konia, żegnał panny czule,\nI jechał w stepy szukać nowej gwiazdy,\nNie dbając wcale o koszty podjazdy.",
+  "input_tokens": 833,
+  "output_tokens": 237,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Poeto, po co piszesz, skoro nikt",
+  "text": "\n  Nie słucha dzisiaj twej zgrzytliwej lutni?\nKrytycy wrzeszczą, a ten dziwny wikt\n  Połyka tylko garstka ludzi smutnych;\nReszta ucieka, jakby widząc sztych,\n  Co pruje brzuchy w szatach bałamutnych.\nŚwiat woli dzisiaj grosz i pełną misę,\nNiż twoje rymy, żółcią podbite i ciszę.\n\nLecz mniejsza o to! Niech się wścieka tłum,\n  Niechaj recenzent piórem w żółci macza!\nJa wolę burzę i stepowy szum,\n  Niż salonowych lalek pisk puchacza.\nGdy w mojej głowie huczy myśli tłum,\n  A serce czasem z gniewu aż zapłacze,\nWtedy na papier rzucam ognia skry —\nI znowu patrzę, jak ten motłoch drży.",
+  "input_tokens": 834,
+  "output_tokens": 228,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Jesienny wiatr przyniósł z daleka",
+  "text": " znamię,\n  Szumiąc po stepie niby chór żałobny;\nLecz młody szlachcic nie opuścił ramię,\n  Bo na ruinach stał jak posąg drobny,\nCo prędzej w boju twardą stal połamie,\n  Niż do dzisiejszych płaczków jest podobny —\n(Dziś by poeta z żalu wnet osiwiał,\nOn tylko wąsa w zadumie pokrzywiał).\n\nZostała przy nim jedna szabla krzywa\n  I koń kozacki, co wiatr w polu goni;\nFortuna, chociaż ślepa i fałszywa,\n  Nie mogła wydrzeć tej ostatniej broni.\nSpojrzał na dworek, gdzie już chwast porasta,\n  Splunął na prawo, kędy siedzą sędzie,\nI rzekł: „Niech ginie ta prawnicza kasta!\n  Gdzie koń mój stanie, tam mój powiat będzie!”",
+  "input_tokens": 835,
+  "output_tokens": 235,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Nad stepem wschodził księżyc, a w starym dworze",
+  "text": "\n  Hulały tylko wiatry po komnatach;\nPuste już były spichrze i obroże,\n  Choć jeszcze wisiał kurdesz po obiatach.\nPan dziedzic patrzał w ciemne zbóż przestworze\n  W wytartym pasie i dziurawych szatach,\nLecz dumnie trzymał u boku karabelę,\nGotów na wszystko — choć miał już niewiele.\n\nBo cóż mu po tem, że komornik srogi\n  Pieczęcie kładzie na dębowe skrzynie?\nŻe mu wierzyciel zastępuje progi,\n  A złoty dukat jak woda odpłynie?\nDziś bankrut płacze i upada w trwogi,\n  Gdy mu wekslowy termin nagle minie —\nNasz szlachcic tylko wąsa podkręcił w górę,\nWskoczył na konia i wjechał w wichurę.",
+  "input_tokens": 844,
+  "output_tokens": 242,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Rycerz zatrzymał konia i spojrzał na",
+  "text": "\n  Kurhany stare, co w stepie drzemały.\nPierś jego była dumna, lecz zbolała,\n  A w oczach skrzył się jakiś płomień śmiały.\nCóż, że fortuna jak bańka pryskała?\n  Dziś go witały ukraińskie skały,\nWiatr mu w kontuszu grał pieśń pożegnania,\nA koń rwał uzdę, chętny do hasania.\n\nAch! dziś młodzieńcy, gdy stracą dukaty,\n  Bledną i piszą żałosne sonety,\nLub w czarne, modne ubrawszy się szaty,\n  Skarżą na losy w salonach kobiety.\nLecz mój bohater, choć w długi bogaty,\n  Nie znał, co rozpacz dzisiejszej estety:\nŚcisnął rękojeść swej szabli jedynej\nI ruszył w burzę — szukać nowej winy.",
+  "input_tokens": 837,
+  "output_tokens": 237,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "O moja młodości, gdzie jesteś? Czy jeszcze",
+  "text": "\n  Wracasz na skrzydłach błędnego żurawia,\nBy mi wyśpiewać dawne sny złowieszcze,\n  Które dziś tylko gorycz w piersiach wznawia?\nPróżno ja dłonią zimne struny pieszczę —\n  Muza się moja z krytykami bawia,\nA zamiast ognia, co w szlacheckim dzbanie,\nZostał mi popiół i to rymowanie.\n\nLecz wróćmy lepiej tam, gdzie Pan Beniowski\n  Pod swym jesionem dumał bez grosiwa;\nW kieszeni wiatr miał, a na czole troski,\n  Bo go fortuna zdradziła fałszywa.\nJuż cudzy włodarz deptał jego wioski,\n  Już mu z komina dym się nie dobywa —\nWięc splunął tylko, szablę przypiął z boku\nI na koń skoczył o wieczornym mroku.",
+  "input_tokens": 835,
+  "output_tokens": 236,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Panna stała przy oknie, a w ręku trzymała",
+  "text": "",
+  "input_tokens": 839,
+  "output_tokens": 4000,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Szlachta zjechała się na ucztę i zaraz",
+  "text": "",
+  "input_tokens": 837,
+  "output_tokens": 4000,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Morze było spokojne, tylko jeden żagiel",
+  "text": "\n  Bielał daleko, niby skrzydło mewy.\nLos naszego szlachcica rzucał jako kręgiel\n  W odmęty szumne i w dzikie powiewy.\nZamiast ojczystych łanów miał pod stopą węgiel\n  Okrętowego pokładu i gniewy\nKapitana, co klął po niderlandzku,\nChoć sam wyglądał dość po szarlatansku.\n\nLecz nasz wygnaniec mało dbał o burze\n  I o tę całą morską awanturę;\nWsparty o masztu sosnowego kruże,\n  Spoglądał dumnie w lazurową chmurę.\n (Dzisiaj poeci w takiej samej pozie\n  Klną na swój żywot i na swą naturę,\nLecz Pan Maurycy, nie znając Byrona,\nPo prostu splunął w głąb oceanu łona).",
+  "input_tokens": 835,
+  "output_tokens": 232,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Stary sługa otworzył bramę i rzekł:",
+  "text": "\n  „Panie! już woźny stoi na dziedzińcu,\nZ papierem, w którym diabeł pieczęć wypiekł,\n  A za nim zgraja łotrów na gościńcu;\nOstatni gąsior wczoraj z beczki wyciekł,\n  Nie ma czym zalać robaka w tym szańcu,\nWięc chyba szablą przyjdzie nam zapłacić\nZa to, co przyszło przez jurystów stracić!”\n\nBeniowski na to uśmiechnął się blado,\n  Poprawił pasa i pokręcił wąsa.\n„Niechaj tam sobie na folwarku siadą!\n  Niechaj palestra mój dobytek kąsa!\nJa się nie zlęknę przed tą lichą zdradą,\n  Choć się fortuna jak kochanka dąsa;\nKulbaka jeszcze została na grzbiecie,\nA szlachcic z szablą nie zginie na świecie!”",
+  "input_tokens": 838,
+  "output_tokens": 237,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Kiedy umilkły działa, nad polem",
+  "text": " i wsią\n  Biały się opar powoli podnosił;\nGdzie jeszcze wczoraj szable krwią się lśnią,\n  Tam dzisiaj kruki wiatr na ucztę prosił.\nDzisiaj poeci tylko o tym śnią,\n  Jak ów szlachciura rąbał, siekł i kosił —\nBo w naszych czasach, pełnych mdłej krytyki,\nZamiast karabel mamy parasole i dzienniki.\n\nLecz wróćmy lepiej do naszego pana,\n  Co na kulbace wsparty patrzył w zorze.\nFortuna jego była już przegrana,\n  Wiatr mu wygwizdał resztki w pustym dworze;\nJednak mu dusza, ogniem kołysana,\n  Rwała się naprzód, w stepy lub na morze.\nSplunął na troski, ścisnął konia boki\nI w dym wjechał jak w złote obłoki.",
+  "input_tokens": 833,
+  "output_tokens": 237,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Poeto, po co piszesz, skoro nikt",
+  "text": "\n  Nie słucha dzisiaj twych oktaw ze złota?\nKsięgarski ledwie przytuli cię wikt,\n  A tłum przyziemny z muzami się miota;\nSurowy krytyk wyda swój werdykt,\n  Że w twoich rymach czai się pustota,\nI zanim pieśń twa pod niebo ulata,\nJuż ją przykryje kurz nudnego świata.\n\nLecz cóż mi po tym! Niechaj wrzeszczy zgraja,\n  Co z kałamarza pije żółć z octami!\nMnie dzika lutnia do boju uzbraja,\n  Ja wolę burzę z jej błyskawicami\nNiż gnuśny spokój, co dusze rozstraja\n  I każe pełzać w prochu przed panami.\nWięc dalej w pole, mój skrzydlaty koniu,\nChoćbyśmy mieli skonać na ustroniu!",
+  "input_tokens": 834,
+  "output_tokens": 229,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Jesienny wiatr przyniósł z daleka",
+  "text": " znaki,\n  Szumiały wrzosy i stepowe trawy,\nA nad kurhanem krakały puszczyki,\n  Wieszcząc dla szlachty czas burzliwy, krwawy;\nPan Zbigniew siodłał ostatniego konia,\n  Bo mu już obrzydł cichy kąt bez sławy,\nWięc rzekł do siebie, klnąc na sądy grodzkie:\n„Niechaj mnie wiodą wyroki sieroce!”\n\nSpojrzał raz jeszcze na ojcowskie progi,\n  Gdzie teraz obcy panował komornik;\nW kieszeni został jeno grosz ubogi,\n  U boku szabla — wierny bezwiednik.\nAch! w naszych czasach człowiek tak złowrogi\n  Już by w rozpaczy skoczył w jakiś zbiornik,\nLecz on wesoło świsnął na rumaka:\n„Świat jest szeroki dla chudopachołka!”",
+  "input_tokens": 835,
+  "output_tokens": 241,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Nad stepem wschodził księżyc, a w starym dworze",
+  "text": "\n  Hulały tylko wiatry po komnatach;\nPusto i głucho, jak w klasztornym chórze,\n  Gdzie pająk przędzie sieć na srebrnych szatach.\nNasz bohater stał właśnie na rozdrożu,\n  Myśląc o dawnych, przehulanych latach,\nLecz zamiast płakać nad fortuny stratą,\nŚmiał się i szablę poprawiał bogatą.\n\nBo cóż mu po tem, że komornik srogi\n  Zabrał kobierce i gdańskie zegary?\nDzisiaj świat cały stoi mu otworem,\n  A w piersiach płonie jeszcze ogień stary!\nWięc tylko splunął na ojczyste progi,\n  Wskoczył na konia, co był jak wiatr szary —\nI ruszył w pole, kędy los go woła,\nZ fantazją w sercu, z dumą uokoła.",
+  "input_tokens": 844,
+  "output_tokens": 242,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Rycerz zatrzymał konia i spojrzał na",
+  "text": " niwy,\n  Gdzie ongiś stały jego własne pługi;\nWestchnął głęboko, lecz nie był płaczliwy,\n  Choć za nim ciągnął się cień klęski długi.\nDziś w kiesie jeno wiatr hulał straszliwy,\n  A w dawnym dworze gospodarzą sługi\nNowego pana, co kupił z licyty\nStary gościniec i dach gontem kryty.\n\nLecz cóż to znaczy dla szlacheckiej duszy,\n  Że dzisiaj musi sypiać pod kurhanem?\n Kto ma przy boku kord, tego nie wzruszy\n  Los, co go z rana uczynił wygnanem!\nŚwiat jest szeroki — nim w stepy wyruszy,\n  Skinął czapeczką nad złocistym łanem,\nWbił ostrogi w bok i z uśmiechem w oku\nPomknął, jak orzeł ginący w obłoku.",
+  "input_tokens": 837,
+  "output_tokens": 253,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "O moja młodości, gdzie jesteś? Czy jeszcze",
+  "text": "\n  Wrócisz na skrzydłach jutrzenki różanej,\nBy mi znów w piersiach budzić dreszcze wieszcze\n  I leczyć blizny z każdej dawnej rany?\nDziś tylko w szyby biją zimne deszcze,\n  A ja tu siedzę w proch powijak tkany,\nPatrząc, jak ogień na kominku gaśnie,\nZabrawszy z sobą twe rycerskie baśnie.\n\nLecz dość tych żalów! Bo czytelnik gotów\n  Pomyśleć, żem się w elegijne tony\nZaplątał niby w sieć pajęczych splotów,\n  I że mój bohater siedzi rozżalony!\nPrzeciwnie: pełen fantazji i grotów\n  Dowcipu, chociaż z włości wywłaszczony,\nPan Zbigniew wąsa podkręcił z uśmiechem,\nTrzasnął szabelką i pożegnał strzechę.",
+  "input_tokens": 835,
+  "output_tokens": 242,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Panna stała przy oknie, a w ręku trzymała",
+  "text": "\n  Różę, co przed godziną jeszcze w słońcu kwitła;\nLecz z ust jej koralowych skarga uleciała,\n  Gdy wzrokiem mgły wieczorne na stepie rozwidła.\nPierś pod białym atłasem z cicha zadrżała,\n  Jakby ją niewidzialne potrąciły skrzydła\nAnioła, który niesie zakochanym trwogę,\nZanim rycerz na białym koniu ruszy w drogę.\n\nDziś panny już nie stoją tak smętnie przy szybie!\n  Wolą liczyć posagi lub grać na klawikordzie,\nA serce mają zimne, jak łuska na rybie,\n  I więcej dbają o to, co w paryskiej modzie.\nLecz tamta była inna — w szlacheckiej siedzibie\n  Chowana na legendach o rycerskim rodzie,\nWiedziała, że gdy miłość w sercu się rozpali,\nTo trzeba płakać cicho i wypatrywać w dali.",
+  "input_tokens": 839,
+  "output_tokens": 265,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Szlachta zjechała się na ucztę i zaraz",
+  "text": "",
+  "input_tokens": 837,
+  "output_tokens": 4000,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Morze było spokojne, tylko jeden żagiel",
+  "text": "\n  Bielał daleko, jak skrzydełko mewy;\nCzasem wiatr westchnął i maszt lekko nagiął,\n  Budząc na falach ciche, senne śpiewy.\nNasz bohater u burty na liny się zagiął,\n  Tłumiąc w swej piersi szlacheckie zrzędzenia i gniewy,\nBo choć fortuny szukał za świata rubieżą,\nTęsknił za dymem chaty i lipową wieżą.\n\nAch, te podróże! Dziś człek w dyliżansie\n  Albo na parze pędzi niby strzała,\nDawniej los trzymał wędrowca w dystansie\n  I sama droga za pokutę stała.\nLecz Pan Maurycy w każdym dziwnym szaleństwie i w transie\n  Czuł, jak mu dusza w piersiach potężniała;\nSplunął więc w wodę, poprawił kontusza\nI rzekł do fal błękitnych: „Niechaj okręt rusza!”",
+  "input_tokens": 835,
+  "output_tokens": 263,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Stary sługa otworzył bramę i rzekł:",
+  "text": "\n  „Panie! już woźni jadą przez dąbrowę,\nZdaleka słyszę trzask ich podłych biczysk,\n  Przyszedł nam termin na wygnanie nowe!”\nPan Zbigniew z konia zeskoczył bez przysięg,\n  Na wąs nawinął myśli gorączkowe,\nSpojrzał na gniazdo ojców z wielką dumą,\nCo miało ulec palestrantów tłumom.\n\nNie uroniła łzy źrenica sucha\n  (Bo płacz jest dzisiaj modny u młodzieży,\nCo ma w westchnieniach całego swego ducha,\n  A w białych dłoniach tylko wierszyk świeży);\nSzlachcic poprawił u pasa obucha,\n  Gwiazdę swą ujrzał na niebios rubieży,\nSplunął na progi, zawołał na sługę —\nI ruszył w stepy, jak w żeglugę długą.",
+  "input_tokens": 838,
+  "output_tokens": 240,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Kiedy umilkły działa, nad polem",
+  "text": "\n  Dym tylko czarny snuł się jako mara;\nNiejeden szlachcic pożegnał się z molem,\n  Co mu żarł kontusz — dziś go żre poczwara\nŚmierci, i leży z roztrzaskanym czołem,\n  Choć jeszcze wczoraj huczała mu wiara\nI pił za zdrowie króla czy hetmana —\nDziś mu krew własna cieknie po kolana.\n\nLecz nasz bohater nie z tych, co to płaczą,\n  Gdy im fortuna figla w oczy spłata!\nOn tylko spojrzał z fantazją kozaczą,\n  Otarł z posoki szablę swego brata\n(Dziś poeci tak rycersko nie skaczą,\n  Bo nam skarlała ta polska komnata) —\nSpod ciała konia dobył się bez szwanku,\nGwizdnął na wiatr i ruszył o poranku.",
+  "input_tokens": 833,
+  "output_tokens": 232,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Poeto, po co piszesz, skoro nikt",
+  "text": "\n  Nie słucha dzisiaj twych oktaw ze spiżu?\nZamiast wawrzynów czeka cię li wikt\n  Marny i krytyk z gębą pełną ryżu!\nTaki już wydał na twą muzę wdykt\n  Świat, co kupieckie rachunki w Paryżu\nPrzekłada wyżej nad błyskawic granie\nI nad rycerskie po stepach hasanie.\n\nLecz mniejsza o to! Niech się kupiec śmieje,\n  Niechaj ziewają panie przy stoliku —\nJa będę rzucał słowa jak zawieje\n  I sypał iskry z mego kałamarza!\nBo póki w piersiach żywy ogień tleje,\n  Póki mi fantazja skrzydeł nie postarza,\nWolę z wiatrami gadać na kurhanie,\nNiż prosić głupców o zmiłowanie.",
+  "input_tokens": 834,
+  "output_tokens": 228,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Jesienny wiatr przyniósł z daleka",
+  "text": " znaki:\n  Od Baru grzmiały działa i rusznice,\nNa niebie krążył klucz żurawi taki,\n  Że krwią oblewał stepu okolice;\nA szlachcic spojrzał na puste folwarki,\n  Wziął tylko szablę, starą ojcowicę,\nI konia, który jeszcze nie szedł w fanty —\nTak ruszył w pole ten nasz panicz hardy.\n\nAch! dziś młodzieńcy, gdy stracą fortunę,\n  Płaczą w chusteczki haftowane złotem,\nAlbo w stolicy grają w ślepą runę,\n  By długi spłacić cudzym krwawym potem!\nLecz on miał w piersiach piorunową strunę:\n  Zaśmiał się tylko, trzasnął z bicza z grzmotem,\nI rzekł do wiatru: „Prowadź mnie, gdzie biją —\nTam może lepszy wyrok mi wypiją!”",
+  "input_tokens": 835,
+  "output_tokens": 243,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Nad stepem wschodził księżyc, a w starym dworze",
+  "text": "\n  Hulały tylko wiatry po komnatach;\nPusto i głucho jak w jesiennym borze,\n  Gdy mróz już złoto obrywa po kwiatach.\nPan dziedzic spojrzał na błękitne morze\n  Traw rozkołysanych w księżycowych szatach —\nI zadrżał, nie z chłodu, lecz z tej dziwnej dumy,\nCo lubi burze i kurhanów szumy.\n\nOstatni gąsior z piwnicy wytoczył,\n  Co przetrwał cudem woźnych i patronów;\nWychylił puchar, aż mu w oczach mroczył\n  Ten stary węgrzyn, brat królewskich tronów.\n(Dziś by poeta nad tem łzę roztoczył,\n  Lub pisał treny śród paryskich dzwonów!)\nOn zaś rzekł tylko, ściskając karabelę:\n„Dość tego płaczu! Czas na inne cele!”",
+  "input_tokens": 844,
+  "output_tokens": 255,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Rycerz zatrzymał konia i spojrzał na",
+  "text": " dworek,\n  Co niegdyś jaśniał niby perła biała,\nA dzisiaj w oknach jeno stary worek,\n  Gdzie ongiś szabla ojców migotała.\nW kieszeni został mu zaledwie korek\n  Od flaszy, w której resztka miodu wrzała;\nWestchnął głęboko, otarł pot z powieką,\nWiedząc, że los go pędzi w świat daleko.\n\nLecz cóż mu smutek! Wszak w dzisiejszej dobie\n  Młodzież nad stratą płacze jak niewiasta;\nDawniej, gdy szlachcic znalazł się w żałobie,\n  Wnet na koń siadał i uciekał z miasta.\nŚwiat cały przecież miał na własnej osobie,\n  A sława prędko na stepach wyrasta —\nSpiął więc ostrogą rumaka pod boki\nI skoczył z wiatrem w sine, mgliste mroki.",
+  "input_tokens": 837,
+  "output_tokens": 244,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "O moja młodości, gdzie jesteś? Czy jeszcze",
+  "text": "\n  W stepach ukraińskich gnasz na dzikim koniu?\nCzy cię kołyszą owe dumki wieszcze,\n  Kiedy z księżycem błądzisz sam po błoniu?\nAch, dziś po kościach jeno chodzą dreszcze,\n  A serce schnie mi w paryskim ustroniu,\nJak liść jesienny, co spadł na brukowce,\nGdy wiatr ojczysty rwie dawne manowce.\n\nLecz wróćmy lepiej do naszego pana,\n  Bo mu komornik już w opłotki wjeżdża.\nSzabla u boku brzęczy od zarana,\n  A myśl szalona zdrowy sąd wyprzedza;\nFortuna kołem toczy się pijana,\n  Więc klnie na prawo szlachecka gawiedza.\nPan Zbigniew wąsa gniewnie w górę kręci —\nWypędzi diabła, nim wieś mu poświęci!",
+  "input_tokens": 835,
+  "output_tokens": 240,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Panna stała przy oknie, a w ręku trzymała",
+  "text": "",
+  "input_tokens": 839,
+  "output_tokens": 4000,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Szlachta zjechała się na ucztę i zaraz",
+  "text": "\n  Brzęknęły szable przy dębowym stole;\nKażdy miał w głowie jakiś wielki frasunek,\n  Lecz go utopił w złocistym rosole.\nWino lał hojnie sam pan gospodarz,\n  Choć jutro puste miał zostawić pole,\nBo z każdej beczki, co w piwnicy pękła,\nPłynęła radość i fortuna miękła.\n\nDziś by zapewne każdy młody człowiek\n  Usiadł nad księgą i liczył procenty,\nNie spuszczając z grosza troskliwych powiek,\n  Zimny jak marmur i wielce nadęty.\nLecz mój bohater, nie dbając o wiek,\n  Żegnał majątek jak starych klientów:\nZ uśmiechem puchar podnosił do góry,\nPatrząc, jak w dymie nikną jego mury.",
+  "input_tokens": 837,
+  "output_tokens": 225,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Morze było spokojne, tylko jeden żagiel",
+  "text": "\n  Bielał daleko, jak skrzydełko mewy;\nNa czarnym maszcie nie świszczał już takiel,\n  Zasnął w zatoce żywioł wielki, lewy.\nWiatr nie chciał dmuchać, choć mu płacę za kiel-\n  Nię rymów moich i za dzikie śpiewy!\n(Wybaczcie, proszę, że tak słowo łamię,\nLecz rym poecie czasem chwyta ramię).\n\nNa tym okręcie stał nasz pan Maurycy,\n  Wsparty o burtę z miną zamyśloną;\nTęsknił do stepów, do dawnej granicy,\n  Gdzie wiatr kołysze trawę wyzłoconą.\nLecz cóż miał robić szlachcic bez ziemicy,\n  Gdy mu fortunę dawno rozkradziono?\nSplunął więc w wodę, poprawił czamary\nI rzekł do fal tych: „Płyńmy w świat, mój stary!”",
+  "input_tokens": 835,
+  "output_tokens": 255,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Stary sługa otworzył bramę i rzekł:",
+  "text": "\n  „Panie! już woźni jadą przez moczary!”\nA głos mu z żalu w gardle nagle zmiękł,\n  Bo wiedział dobrze, co niosą te mary;\nZa nimi szabel i ostrogi dźwięk,\n  I trybunalski dekret niezbyt stary,\nKtóry wyganiał pana z własnej chaty\nZa długi ojców i za własne straty.\n\nBeniowski tylko wąsa w górę wzbił,\n  Spojrzał na szablę, co wisiała w sieni —\nBo w tej żelaznej drużce tyle sił,\n  Że z nią się jeszcze los na lepsze zmieni;\nChoć dotąd jeno z dzbana gorycz pił,\n  Nie zadrżał wcale w tej złotej jesieni,\nLecz rzekł z uśmiechem, w którym duma grała:\n„Niech biorą mury! Mnie — szabla i chwała!”",
+  "input_tokens": 838,
+  "output_tokens": 241,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Kiedy umilkły działa, nad polem",
+  "text": "",
+  "input_tokens": 833,
+  "output_tokens": 4000,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Poeto, po co piszesz, skoro nikt",
+  "text": "\n  Nie słucha dzisiaj twych oktaw ze spiżu?\nŚwiat woli pieniądz, giełdę, pewny wikt,\n  A twoje pieśni — jak owe na krzyżu\nWestchnienia ciche — zagłusza dziś zgrzyt\n  Paryskich saloników i w Paryżu\nWydanych broszur, gdzie krytyk z zapałem\nMierzy wielkiego ducha... swoim kałem.\n\nJa jednak piszę! Nie dla owych głów,\n  Co pod peruką kryją mózg z ołowiu,\nLecz dla tych, którzy z moich gorzkich słów\n  Ulepią piorun — by na pustkowiu\nCiemnej ojczyzny zabłysnął nam znów;\n  Więc niechaj zoil w swoim pustosłowiu\nSzczeka na rymy — ja lecę jak żuraw,\nPonad błotami waszych dusz i muraw!",
+  "input_tokens": 834,
+  "output_tokens": 225,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Jesienny wiatr przyniósł z daleka",
+  "text": " odgłos\n  Kozackich pieśni i tętentu koni;\nPan szlachcic westchnął, odgarnąwszy pod włos\n  Czoło pogodne, i szablę wziął w dłoni.\nCóż jemu znaczył trybunałów pogłos,\n  Gdy tam za jarem ostra stal zadzwoni?\nTam wolność mieszka, tam nie ma regentów,\nPozwów na karcie ni krwawych procentów!\n\nWięc tylko spojrzał na swój dwór ubogi,\n  Gdzie bluszcz oplatał pochylone ściany,\nI ścisnął konia ostrogą u nogi —\n   Koń zarżał dziarsko, choć nie był karmiany.\nA ja mu życzę szerokiej tej drogi!\n  Bo dzisiaj człowiek, w długi zaplątany,\nZamiast na stepy lecieć z szablą gołą,\nPłacze w kantorze z pochylonym czołem.",
+  "input_tokens": 835,
+  "output_tokens": 237,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Nad stepem wschodził księżyc, a w starym dworze",
+  "text": "\n  Hulały tylko wiatry po komnatach;\nZnikły kobierce, znikło złote łoże,\n  Gołe się ściany śmiały w srebrnych szatach.\nKto wszystko przegrał, ten spać lekko może,\n  I nie rachuje strat w minionych latach,\nWięc nasz bohater stał w pustej świetlicy,\nMając za skarbiec blask bladej księżycy.\n\nU boku szabla — ta jedna została,\n  Bo jej nie chciał wziąć żaden z wierzycieli;\nRdzą trochę zaszła, lecz w boju bywała\n  I nieraz krwawą kąpielą się bieli.\n(Dzisiaj by młodzież nad stratą płakała,\n  Myśmy ze śmiechem w przepaść skakać śmieli!)\nBeniowski wąsa pokręcił z humorem,\nTrzasnął drzwiami i — tyle go za dworem.",
+  "input_tokens": 844,
+  "output_tokens": 243,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Rycerz zatrzymał konia i spojrzał na",
+  "text": "\n  Zbutwiałe dachy rodzinnego dworu,\nGdzie niegdyś beczka stała malowana,\n  A dziś wiatr świstał pieśni pełne moru.\nDłoń mu zadrżała, choć do krwi stargana,\n  Bo żal uderzył do oczu bez sporu —\nLecz łzę tę prędko otarł rękawicą,\nWstydząc się płakać przed pustą świetlicą.\n\nDzisiaj młodzieńcy, tracąc ojcowiznę,\n  Piszą elegie lub skaczą do wody;\nOn tylko splunął na losu zgniliznę,\n  Poprawił szabli i wąsa urody.\nWszak miał przed sobą step oraz ojczyznę,\n  Konia pod siodłem i animusz młody!\nWięc spiął ostrogą boki swego zwierza,\nZostawić sądząc krukom — co należy.",
+  "input_tokens": 837,
+  "output_tokens": 232,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "O moja młodości, gdzie jesteś? Czy jeszcze",
+  "text": "\n  W jakimś ustroniu, gdzie bzy pachną dziko,\nGrają ci dawne słowiki i deszcze\n  Swoją płaczącą, jesienną muzyką?\nAch, próżno dzisiaj piórem kartę pieszczę\n  I gonię mary z podniesioną piką!\nWyblakły tęcze, zgasły dawne zorze,\nA serce w piersi tłucze się jak morze.\n\nLecz wróćmy do spraw naszego szlachcica,\n  Bo nam poemat utonie w łzach rzewnych!\nGdy mu już pustką świeciła piwnica\n  I brakło w sakwie talarów tak pewnych,\nZrozumiał wreszcie, jak gorzka prawica\n  Bywa u dawnych kompanów i krewnych;\nWsiadł więc na konia, co mu został w stajni,\nI ruszył w stepy — gdzie ludzie zwyczajni.",
+  "input_tokens": 835,
+  "output_tokens": 232,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Panna stała przy oknie, a w ręku trzymała",
+  "text": "\n  Różę, co przed godziną jeszcze w cieniu kwitła;\nTwarz jej była jak marmur nieruchoma, biała,\n  Lecz w oku jakaś dziwna tęsknota się tliła.\nWidać, że na kogoś w tym zmierzchu czekała,\n  Bo pierś pod jedwabiami z cicha jej zabiła,\nGdy wiatr zaszemrał w liściach starego jaworu,\nNiosąc zapach jaśminów i gwar spod kościoła.\n\nAch! te panny podolskie! Kto ich serce zgadnie?\n  Dziś takie panny tylko w romansach czytamy;\nDawniej umiały kochać dumnie i układnie,\n  Choć łza kryształowa spadała na ramy\nKrosienek, gdzie jedwabiem szyły kwiaty ładnie.\n  Dziś — o zgrozo! — z Paryża sprowadzają damy\nSposób na mdłości, nerwy i miłosne żale,\nA serc używają... lecz tylko na bale.",
+  "input_tokens": 839,
+  "output_tokens": 262,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Szlachta zjechała się na ucztę i zaraz",
+  "text": "\n  Pękła ostatnia beczka z przednim miodem;\nChoć w kącie wierzycieli czyhał marazm,\n  Gospodarz gości witał przednim przodem.\nWiwaty grzmiały pod sam sufit naraz,\n  Jak to bywało w zwyczaju z narodem,\nCo kiedy tonął w długach aż po uszy,\nTo w winie szukał ratunku dla duszy.\n\nPito więc zdrowie gospodarza hucznie,\n  Choć jutro z rana miał przyjechać woźny;\nBrzęczały szable i dzwoniły włócznie,\n  A wzrok sąsiadów bywał czasem groźny.\nDziś w kawiarnianym dymie żyjem sztucznie,\n  Lecz wtenczas szlachcic, z fortuny ostrożny,\nGdy tracił wszystko z wyroku trybunału,\nŚmiał się i szablę przypinał pomału.",
+  "input_tokens": 837,
+  "output_tokens": 243,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Morze było spokojne, tylko jeden żagiel",
+  "text": "\n  Bielał daleko, jak skrzydełko mewy;\nTam nasz bohater, uniknąwszy nagiel,\n  I moskiewskiego więzienia ulewy,\nPłynął w nieznane, gdzie los rzucił wagiel,\n  Słuchając wiatru tajemniczej śpiewy;\nBo szlachcic polski, gdy mu grunt ucieka,\nNa falach szuka ojczyzny z daleka.\n\nAch, dziwna kolej ludzkiego żywota!\n  Wczoraj na stepie uganiał za zwierzem,\nDziś przed nim obca, szmaragdowa słota,\n  A on żeglarzem został i rycerzem.\nLecz w jego piersiach ta sama ochota\n  Pali się ogniem — choć nie wiem, czy szczerzem,\nBo czasem wzdychał, patrząc w modre tonie,\nZa tym, co zostało w podolskim zagonie.",
+  "input_tokens": 835,
+  "output_tokens": 229,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Stary sługa otworzył bramę i rzekł:",
+  "text": "\n  „Panie! już woźni jadą przez moczary!\nOstatni gąsior wina wczoraj wyciekł,\n  A w pustej stajni został jeno stary\nKulawy biegun, co spod szabel uciekł;\n  I ten nie udźwignie pańskiej fanfary!\nCzas nam wędrować, gdzie tatarskie szlaki,\nNim nam zlicytują nawet chodaki”.\n\nNa to Beniowski uśmiechnął się krzywo,\n  Wąsa pokręcił — choć wąs był niewielki —\nBo miał naturę dziwnie popędliwą\n  (Jakiej dziś próżno szukać u subiekta,\nCo nad księgami ślęczy miną tkliwą);\n  Rzekł więc: „Niech biorą piec, garnki i belki!\nSzablę mam przy boku, w głowie sto marzeń —\nRuszajmy, stary, szukać nowych zdarzeń!”",
+  "input_tokens": 838,
+  "output_tokens": 240,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Kiedy umilkły działa, nad polem",
+  "text": "\n  Dymy wisiały niby całun siny;\nLos znowu poił go piołunem, bolem,\n  Wiatr tylko świszczał pośród jarzębiny.\nTam, gdzie niedawno bił się z Moskalem,\n  Zostały zgliszcza i krwawe ruiny —\nLecz szlachcic na to nie uronił łezki,\nTylko poprawił swój kordzik królewski.\n\nSpojrzał na księżyc — ów profil blady,\n  Co jak lichwiarski dukat lśnił w obłoku,\nI rzekł do siebie, nie szukając rady:\n  „Fortuna kołem toczy się co kroku!\nDziś pośród trupów szukam śladu zdrady,\n  Jutro utonę w jakiejś panny oku”.\nTak rzekłszy, konia spiął ostrogą rdzawą\nI ruszył w ciemność — za zgubą lub sławą.",
+  "input_tokens": 833,
+  "output_tokens": 245,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Poeto, po co piszesz, skoro nikt",
+  "text": "\n  Nie słucha dzisiaj twych oktaw ze złota?\nGdy w cichym kącie dopala się wikt,\n  A pod okienkiem drży jesienna słota.\nKrytyk już dawno podpisał werdykt,\n  Że z twoich marzeń wieczysta pustota,\nI tylko wiatr się po kominie żali,\nŻeśmy te skrzydła w błocie powalali.\n\nLecz mniejsza o to! Niechaj sobie psiarnia\n  Szczeka po brukach paryskiej ulicy;\nMnie jeszcze dawna, stepowa męczarnia\n  Pali w źrenicach jak blask błyskawicy.\nGdy mnie samotność wieczorna ogarnia,\n  Stają przede mną dawni zapaśnicy —\nWięc pióro w żółci i w tęczach maczane\nRzucam jak szablę na losu kurhany!",
+  "input_tokens": 834,
+  "output_tokens": 218,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Jesienny wiatr przyniósł z daleka",
+  "text": " znamię,\n  Szumiąc żałośnie po zamarłym stepie;\nMój bohater wsparł na szabli swe ramię,\n  Ostatni dukat dźwięknął mu w czerepie.\nLecz polskiej dumy żaden los nie złamie,\n  Gdy młoda krew w gorącym sercu wrzepie,\nWięc splunął gorzko na sądowe kwity\nI ruszył w świat — choć goły, lecz nie zbity.\n\nZostał za plecy dwór z dziurawym dachem,\n  Gdzie teraz puszczyk z woźnym gospodarzą;\nPan Zbigniew jechał z tym szlacheckim zamachem,\n  Z jakim husarze na półksiężyc ważą.\nNie dlań kłanianie się przed lada gachem\n  Lub kupczenie własną, ojcowską twarzą!\nOstroga w bok! — koń parsknął w ciemną drogę,\nRzucając w błoto fortunę i trwogę.",
+  "input_tokens": 835,
+  "output_tokens": 251,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Nad stepem wschodził księżyc, a w starym dworze",
+  "text": "\n  Hulały tylko wiatry po komnatach;\nPająk rozwiesił sieci na przestworze,\n  Gdzie ongiś szlachta piła w złotych szatach.\nKto ma fantazję — śmiać się z biedy może,\n  Więc nasz bohater nie płakał po stratach,\nLecz zdjął ze ściany szablę rdzawą nieco,\nKtórą mu przodków dawne duchy świecą.\n\n„Żegnajcie — krzyknął — puste moje kąty!\n  Niech się tu teraz pan komornik pasie,\nNiech sobie liczy gwoździe oraz gonty;\n  Ja po fortunę ruszam w dobrym czasie!”\nDziś młodzież bierze weksle i dyskonty,\n  I w kawiarnianym dusi się hałasie —\nOn miał pod sobą konia, w sercu burzę,\nI ruszył w stepy, gdzie lśnią krwawe róże.",
+  "input_tokens": 844,
+  "output_tokens": 253,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Rycerz zatrzymał konia i spojrzał na",
+  "text": "\n  Kurhan samotny, co w błękity wrastał;\nWiatr mu podolski w szary kołpak gna,\n  A w dali miesiąc krwawą łuną zastał\nPola, gdzie niegdyś kwitła złota kra,\n  Dziś tylko chwastem stary szlak zarastał.\nWestchnął głęboko, dłoń oparł na stali —\nO tak! my dzisiaj z żalu byśmy łkali!\n\nLecz on nie płakał; wszak z rycerskiej kości\n  Ulepion, serce miał ze szczerej miedzi.\nChoć mu fortuna skąpiła czułości,\n  Choć na wygnaniu u obcych dziś siedzi —\nŚmiał się w twarz losom i ludzkiej podłości,\n  Z której się modni leczą u spowiedzi;\nBo wiedział dobrze, patrząc w stepu głuszę,\nŻe szabla wykpi i prawo, i duszę.",
+  "input_tokens": 837,
+  "output_tokens": 247,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "O moja młodości, gdzie jesteś? Czy jeszcze",
+  "text": "\n  W stepach ukraińskich szumisz jak wiatr w zbożu?\nCzy już cię pożarły krytyków złe kleszcze,\n  Gdy rym mój żegluje po łez gorzkim morzu?\nDawniej mnie budziły błyskawice wieszcze,\n  A serce skakało w rycerskim obrożu;\nDziś pióro mam tylko i kałamarz suchy,\nI zamiast przyjaciół — same blade duchy.\n\nLecz mniejsza o moje zwiędłe ideały!\n  Wracajmy do szlachty, co piła z gąsiora,\nNim jeszcze na obóz kozacki ruszały\n  Chorągwie pobożne z cichego klasztora.\nBeniowski miał szablę — kapitał swój cały —\n  I konia, co prychał u wrót od wieczora,\nGotowy polecieć choćby na kraj świata,\nGdzie los z awanturą jak z siostrą się brata.",
+  "input_tokens": 835,
+  "output_tokens": 249,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Panna stała przy oknie, a w ręku trzymała",
+  "text": "\n  List pisany pośpiesznie i piórem z łabędzia;\nTwarz jej, niby z marmuru wykuta i biała,\n  Kryła wzrok, jakim w grodzie patrzy srogi sędzia.\nChoć pierś pod jedwabiami z cicha falowała,\n  Nie wydała jej żadna z domowych gawędzia,\nBo panny w onych czasach, choć z ognia i z lodu,\nUmiały strzec tajemnic jak dawnego grodu.\n\nJa sam wolałbym pewnie bój stoczyć z Tatarem,\n  Albo z palestrą pijać w lubelskim ratuszu,\nNiż się mierzyć z jej oczu błękitnym pożarem,\n  Co już niejedną duszę pozbawił kontuszu!\nLecz nasz szlachcic nie zadrżał przed takim ciężarem,\n  Owszem, wąsa pokręcił, poprawił kołpaka,\nI wszedł śmiało, jak w ogień — natura Polaka!",
+  "input_tokens": 839,
+  "output_tokens": 259,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Szlachta zjechała się na ucztę i zaraz",
+  "text": "",
+  "input_tokens": 837,
+  "output_tokens": 4000,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Morze było spokojne, tylko jeden żagiel",
+  "text": "\n  Bielał daleko, jak skrzydełko mewy;\nCzasem z pokładu błysnął krwawy kragiel,\n  Czasem marynarz nucił dzikie śpiewy.\nA nasz wygnaniec (choć go los jak magiel\n  Gniótł i wyciskał zeń ostatnie gniewy)\nStał na dziobnicy, klnąc moskiewską czeladź,\nI myślał tylko, komu w łeb wypalić.\n\nBo taka już jest owa polska dusza,\n  Że choć ją wrzucisz w sam środek otchłani,\nChoć ją Syberia lodem na kość skrusza —\n  Ona wciąż marzy o jakiejś przystani,\nGdzie znowu szablę przypnie do kontusza\n  I znów zapłacze dla kochanej pani;\nWięc płynął śmiało przez błękitne tonie,\nGotów na berło — albo na pogonie.",
+  "input_tokens": 835,
+  "output_tokens": 247,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Stary sługa otworzył bramę i rzekł:",
+  "text": "\n  „Panie! już stoją u płota woźniacy,\nA z nimi pisarz, co aż dotąd biegł,\n  By ci zasekwestrować dach z tej pracy!\nOstatni gąsior dziś pod nożem legł,\n  By się najedli ci prawni żebracy;\nNie ma już owsa ni siana w stodole,\nZostała szabla — i szerokie pole!”\n\nBeniowski na to tylko wąsa skręcił,\n  Spojrzał na dworek swój ojcowski, krzywy,\nGdzie każdy kątek pamiątką się święcił,\n  I rzekł z uśmiechem, choć nieco zgryźliwy:\n„Niech biorą pustki! Mnie świat zawsze nęcił,\n  A los dla śmiałych bywa litościwy.\nDaj konia, stary! Nim słońce zagaśnie,\nZostawię dłużnikom — wiatr oraz waśnie”.",
+  "input_tokens": 838,
+  "output_tokens": 243,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Kiedy umilkły działa, nad polem",
+  "text": "\n  Podniosła księżyc twarz blada jak chusta;\nKto żyw, ten dumał nad sierocą dolą,\n  Komu śmierć zimna zasznurowała usta,\nTen spał spokojnie pod krwawą topolą.\n  A wokół była tylko ziemia pusta,\nGdzieniegdzie ogień dogasał w kurhanie,\nJakby ostatnie ojczyzny westchnienie.\n\nLecz nasz bohater, otrząsnąwszy prochy\n  Z wytartej burki (bo miał tylko jedną),\nNie był stworzony na niewieście szlochy,\n  Ani by klękać przed fortuną biedną.\nWskoczył na konia — choć los bywa płochy,\n  On wiedział dobrze, że gwiazdy nie bledną\nPrzed tym, kto szablą sam swój statut pisze —\nI w step pogonił za wiatrem, w zacisze.",
+  "input_tokens": 833,
+  "output_tokens": 228,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Poeto, po co piszesz, skoro nikt",
+  "text": "",
+  "input_tokens": 834,
+  "output_tokens": 4000,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Jesienny wiatr przyniósł z daleka",
+  "text": " znaki:\n  Od Baru grzmiały działa i rusznice,\nNa niebie dzikie kołowały ptaki,\n  Zwiastując krwawe na stepie gromnice.\nBeniowski spojrzał na te złote szlaki —\n  (Dziś by poeta wylał łez krynice,\nLecz on miał serce twardsze niż opoka) —\nI błysnął ogniem z błękitnego oka.\n\nWięc na koń skoczył, co mu został jeden,\n  Chudy jak szkielet, lecz z arabskiej krwi;\nZa pasem szabla — cały jego Eden! —\n  A w piersiach duma, co z wyroków drwi.\n„Żegnajcie — krzyknął — jurystów czeredy!\n  Niechaj was diabeł w swych pazurach ckli!\nJa jadę tam, gdzie ołów w polu śpiewa,\nGdzie z krwi szlacheckiej rosną lauru drzewa!”",
+  "input_tokens": 835,
+  "output_tokens": 242,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Nad stepem wschodził księżyc, a w starym dworze",
+  "text": "\n  Hulały tylko wiatry po komnatach;\nPusto tam było jak w jałowem borze,\n  Świeciła nędza w dziurawych łatach.\nLecz pan Maurycy miał fantazji morze —\n  Więc zamiast płakać po minionych stratach,\nKazał kulbaczyć ostatnią szkapinę,\nWziął starą szablę i wesołą minę.\n\nDziś by młodzieniec w takowej ruinie\n  Pisał elegie albo pił truciznę,\nI skarżył losy w francuskiej łacinie,\n  Przeklinając świat, bogów i ojczyznę!\nLecz dawna szlachta, gdy fortuna minie,\n  Brała na piersi nową, krwawą bliznę:\nWięc nasz bohater splunął na procesy\nI ruszył w dzikie, ukraińskie kresy.",
+  "input_tokens": 844,
+  "output_tokens": 235,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Rycerz zatrzymał konia i spojrzał na",
+  "text": "\n  Dach swego dworu, co krył się w zieleni.\nFortuna w życiu bywa bardzo zmienna,\n  Raz nas ozłoci, raz w żebraków zmieni;\nLecz polska dusza, chociaż bezimienna,\n  Nawet w ubóstwie szablę wyżej ceni,\nNiż pełne skrzynie u podłych sąsiadów,\nCo dzisiaj w zamkach siedzą miasto dziadów.\n\nWestchnął głęboko, lecz nie uronił łzy —\n  Bo łza przystoi pannom przy krosienkach,\nKiedy w ogrodach białe kwitną bzy\n  I słowik śpiewa o miłosnych mękach.\nOn wolał burzę, kiedy piorun grzmi,\n  I dobrą szablę trzymać w twardych rękach;\nWięc spiął rumaka i ruszył w te stepy,\nGdzie los prowadzi — choćby i był ślepy.",
+  "input_tokens": 837,
+  "output_tokens": 237,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "O moja młodości, gdzie jesteś? Czy jeszcze",
+  "text": "\n  W jakimś stepowym gwiżdżesz mi kurhanie?\nCzy dawne burze i wiosenne deszcze\n  Spłukały z ciebie ogniste kochanie?\nDzisiaj nad kartą jeno piórem szeleszczę,\n  Lecz wtenczas — szabla błyszczała u dłonie,\nA serce biło jak dzwon na pożogę,\nRwąc się z uździenic na szeroką drogę!\n\nLecz dajmy pokój tym rzewnym lamentom!\n  Bo cóż mi dzisiaj po dawnych płomieniach,\nGdy świat się kłania kupieckim procentom,\n  A dawni bogowie śpią w zimnych kamieniach?\nWróćmy do szlachty, co wierna patentom\n  Piła za zdrowie na cudzych imieniach;\nI do rycerza, co bez grosza w trzosem,\nŚmiał się, gdy przyszło za łby chodzić z losem.",
+  "input_tokens": 835,
+  "output_tokens": 240,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Panna stała przy oknie, a w ręku trzymała",
+  "text": "\n  List zmięty, który łzami oblała gorzko;\nPierś jej łabędzia z cicha westchnieniem zadrżała,\n  Bo w tym papierze widziała swą przyszłość gorzką,\nChoć róża na jej licach jak dawniej pałała,\n  A wzrok za mglistą gonił w oddali powłoką.\nAch, listy! Ileż w waszym szelestnym papierze\nKryje się gromów, zanim je serce odbierze!\n\nDziś panny czytają zgoła inne romanse,\n  Więcej w nich cyfr posagu niżeli płomieni;\nDawniej dla jednej łezki rzucano w szanse\n  Życie, fortunę, honor — świat się szybko mieni!\nLecz owa piękność, gubiąc w zadumie niuanse,\n  Patrzyła tylko w stepy złote od jesieni,\nGdzie wiatr podolski kurzem gościńce zamiata,\nCzekając, aż jej rycerz powróci ze świata.",
+  "input_tokens": 839,
+  "output_tokens": 267,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Szlachta zjechała się na ucztę i zaraz",
+  "text": "\n  Pękła ostatnia beczka z węgrzynami.\nKażdy nad losem gospodarza biadał,\n  Lecz pił za zdrowie wielkimi haustami;\nBo kiedy szlachcic przy stole zasiadał,\n  To płakał rzewnie nad cudzymi łzami,\nDopóki w dzbanie lśniła kropla złota —\nTaka już nasza staropolska cnota.\n\nDzisiaj przyjaciel, gdy ci noga zadrży,\n  Ucieka chyłkiem lub wzrusza ramieniem,\nW owych zaś czasach ludzie byli twardsi\n  I bankrutowi służyli sumieniem:\nWięc najprzód zjedli wszystko z jego tarczy,\n  Potem go czułym żegnali spojrzeniem,\nA na ostatek, z braterskiej czułości,\nWzięli ze stajni źrebca — na pamiątkę gości.",
+  "input_tokens": 837,
+  "output_tokens": 230,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Morze było spokojne, tylko jeden żagiel",
+  "text": "\n  Bielał daleko, jak skrzydełko mewy;\nTam nasz wygnaniec, losem bity nagiel,\n  Puszczał swe żale w wiatru ciche śpiewy.\nChoć za nim zgliszcza i ojczysty węgiel,\n  W sercu mu jeszcze nie zagasły gniewy,\nBo kto raz szablą o wolność zadzwoni,\nTen nawet w pętach swej dumy nie roni.\n\nO, dziwne losy! Dziś po falach płynie\n  Ten, co miał niegdyś podolskie zagony!\nZamiast przy starém grzać się kominie\n  I słuchać, jako w stepie dzwonią dzwony,\nMusi po słonej błąkać się głębinie,\n  Przez własnych braci i sądy zdradzony.\nLecz mniejsza o to! — rzekł i spojrzał w chmury —\nGdziekolwiek rzucą, tam znajdę pazury!",
+  "input_tokens": 835,
+  "output_tokens": 250,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Stary sługa otworzył bramę i rzekł:",
+  "text": "\n  „Panie! już woźni jadą z trybunału!” —\nA przy tem łzę gdzieś w siwy wąs swój wlekł,\n  Bo nie nawykły oczęta do szału,\nW jakim dzisiejszy nasz obraca wiek\n  Fortunę szlachty; więc drżał po kawału,\nJak gdyby widział przed gankiem upiora,\nNie zaś chudego z pozwem asesora.\n\nBeniowski tylko poprawił kołpaka,\n  Na kord swój spojrzał, co mu u boku brzękł,\nI rzekł z uśmiechem: „Niechaj wejdzie draka!\n  Nie dla mnie płacze i niewieści lęk.\nChoćby mi przyszło dziś dosiąść wiatraka,\n  Jak Don Kiszotowi — nie wydam ja jęk,\nLecz jeszcze wypcham tym papierem lufę\nI w świat szeroki ruszę na włóczęgę!”",
+  "input_tokens": 838,
+  "output_tokens": 243,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Kiedy umilkły działa, nad polem",
+  "text": "\n  Podniosła księżyc twarz blada jak chusta,\nI zadumał się szlachcic nad swym bolem,\n  Bo wkoło była jeno ziemia pusta.\nNie przywykł jeszcze karmić się kąkolem,\n  Choć gorycz piołun wycisnęła w usta;\nSpojrzał na szablę, co mu w dłoni drżała,\nI rzekł z uśmiechem: „Jeszcze głowa cała!”\n\nAch, dawni ludzie! Wszak wy dzisiaj wiecie,\n  Jak łatwo z byle drzazgi robić krzyże;\nGdy wiatr powieje, już płaczecie w świecie,\n  I każdy własne rany z płaczem liże.\nTamten otrzepał tylko kurz na grzbiecie,\n  Choć los go strącał coraz niżej, niżej —\nWskoczył na konia, czapkę na bakierze\nPoprawił dumnie i zmówił pacierze.",
+  "input_tokens": 833,
+  "output_tokens": 242,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Poeto, po co piszesz, skoro nikt",
+  "text": "\n  Nie słucha dzisiaj rymowanych żali?\nPrzebrzmiały lutnie, a poranny świt\n  Na zimnych szybach tylko mrozem pali.\nDawnych olbrzymów w proch obrócił mit,\n  A myśmy karły, z gliny nie ze stali;\nZamiast na stepie krzesać ogień z szabli,\nGrosz rachujemy — niech ten wiek porwą diabli!\n\nLecz póki w piersiach choć iskierka tleje,\n  I póki pióro w palcach się nie łamie,\nJa będę rzucał w ten wiatr beznadzieje\n  Słowa, co palą jak na czole znamię.\nNiech się krytyków chuda zgraja śmieje,\n  Że znów fantazji płaszcz zarzucam na ramię —\nWolę z chmur spadać na złą ludzką ziemię,\nNiż w ciepłym błocie drzemać, jak to plemię.",
+  "input_tokens": 834,
+  "output_tokens": 245,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Jesienny wiatr przyniósł z daleka",
+  "text": " dymy\n  I gorzki zapach palonych czaharów;\nZadrżały w izbach staroświeckie rymy,\n  Które na ścianach śród rycerskich darów\nWypisał pradziad, gdy wracał znad Krymy\n  Z szablą szczerbatą od tatarskich czarów.\nPan Zbigniew westchnął, popatrzył na blizny\nI wypił zdrowie gasnącej ojczyzny.\n\nBo trzeba wiedzieć, mój czytelnik miły,\n  Że dawniej ludzie inaczej tracili:\nNie szli w ukłony przed ołtarzem siły,\n  Ani przed złotym cielcem karku gili;\nChoć im fortuny w proch się rozsypały,\n  Z pustym kielichem jeszcze dumnie żyli,\nKlnąc na trybunał, los i czasy nowe —\nLecz zawsze niosąc pod chmurami głowę.",
+  "input_tokens": 835,
+  "output_tokens": 235,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Nad stepem wschodził księżyc, a w starym dworze",
+  "text": "\n  Hulały tylko wiatry po komnatach.\nFortuna zmienna bywa jak to morze,\n  Co dzisiaj łódź twą wyzłaca w szkarłatach,\nA jutro strzaska na skalnym zaporze,\n  Zostawić racząc w podartych bławatch —\nTak właśnie stał nasz szlachcic, bez talara,\nLecz duma w piersi grała mu jak wiara.\n\nSpojrzał na szablę, co wisiała w sieni —\n  Jedyny spadek, którego nie przepił,\nI którego mu krzykliwi patroni\n  Nie wydarli, choć pozew drzwi oblepiał.\n(Dziś młodzież nasza prędzej łzę uroni,\n  Gdy weksel przyjdzie, niżby duch swój krzepił!)\nOn tylko wąsa pokręcił z uśmiechem,\nTrzasnął drzwiami — i dwór odpowiedział echem.",
+  "input_tokens": 844,
+  "output_tokens": 240,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Rycerz zatrzymał konia i spojrzał na",
+  "text": "\n  Dach swego dworu, co krył się w zieleni;\nTam jego dola przeminęła dawna,\n  Dziś go wyroków srogich pędzi zgraja.\nFortuna dlań się stała niełaskawna,\n  Lecz on nie z takich, co wzdychają w sieni!\nPoprawił szablę, wąsa w górę podniósł,\nChoć z ojcowizny ledwie duszę odniósł.\n\nSpojrzał na stepy szerokie i dzikie,\n  Gdzie wiatr swobodnie z burzanami pląsa;\nTam znajdzie wkrótce wojenną muzykę,\n  Tam los go wreszcie z biedy nie ukąsa!\nO, wy dzisiejsi, co za lada klikę\n  Gotowi w kącie udawać wciąż dąsa,\nPatrzcie, jak dawniej szlachcic bez grosiwa\nŚmiał się do świata — gdy go trąbka wzywa!",
+  "input_tokens": 837,
+  "output_tokens": 248,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "O moja młodości, gdzie jesteś? Czy jeszcze",
+  "text": "\n  W błękitach twoje żurawie latają?\nCzy dotąd w piersiach budzisz ognie wieszcze,\n  Zanim je ludzie śmiechem poszargają?\nDziś tylko chłodne, jesienne mam deszcze,\n  I krytyk z głupcem za płotem szczekają,\nŻe mój Pegazus nie chodzi w chomącie,\nA rym się czasem zgubi w ciemnym kącie.\n\nLecz wróćmy lepiej na podolskie niwy,\n  Gdzie nasz bohater, choć bez grosza w trzosem,\nWciąż fantazyją pańską był szczęśliwy\n  I śmiał się głośno pod Fortuny nosem.\nMiał tylko szablę, pistolet rdzewiwy\n  Oraz kozaka, co basowym głosem\nKlął na jurystów — i na chude szkapy,\nKtórym już z głodu plątały się łapy.",
+  "input_tokens": 835,
+  "output_tokens": 234,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Panna stała przy oknie, a w ręku trzymała",
+  "text": "\n  List pisany pośpiesznie, z pieczęcią herbową;\nBledsza niż lilia, kiedy ją nawała\n  Siekła deszczem ulewnym nad ciemną dąbrową.\nCzytała, choć litera za literą drżała,\n  A każde tam skreślone, pożegnalne słowo\nPaliło jej źrenice niby żywym ogniem —\nTak bardzo ludzkie serce bywa praw niepomnem!\n\nAch, dzisiaj panny inne! Dziś z francuska płaczą,\n  Wzdychają do księżyca nad modnym romansem,\nI zaraz za granicę po pociechę skaczą,\n  Lecząc zranioną duszę wiedeńskim kadransem.\nDawniej, gdy los pokazał twarz swoją żebraczą,\n  Miłość nie była jeno salonowym szansem,\nLecz szła przez step szeroki, przez kurhany sine,\nWierząc w Boga, w szkaplerze — i w jedną godzinę.",
+  "input_tokens": 839,
+  "output_tokens": 257,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Szlachta zjechała się na ucztę i zaraz",
+  "text": "",
+  "input_tokens": 837,
+  "output_tokens": 4000,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Morze było spokojne, tylko jeden żagiel",
+  "text": "\n  Bielał daleko, jak skrzydełko mewie,\nGdy nasz bohater, losów swoich magiel\n  Przeszedłszy dumnie w staropolskim gniewie,\nRzucił ojczyznę, gdzie krwawy szedł szwagier\n  Na brata z szablą — o czem dziś nikt nie wie,\nBo nasi wieszcze, zamiast pisać dzieje,\nWolą rymować, kiedy wiatr powieje.\n\nPłynął więc szlachcic na wygnania wody,\n  Klnąc po łacinie na morskie bałwany,\nŻe mu zmywały z wąsów pył swobody,\n  I że w okręcie, jak śledź pakowany,\nMusi pić cienkusz miasto starej trzody\n  Węgierskich gąsiorów. Lecz choć był bez miana,\nI choć mu w kieszeń zaglądała nędza,\nŚmiał się z fortuny, co go w świat wypędza.",
+  "input_tokens": 835,
+  "output_tokens": 245,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Stary sługa otworzył bramę i rzekł:",
+  "text": "\n  „Panie! już woźni jadą z trybunału!”\nA mówiąc, łzę mu wiatr jesienny siekł,\n  Bo starzec płakał, choć nie miał zapału\nDo łez niewieścich, gdyż przez cały wiek\n  Krew raczej toczył śród bitew nawału;\nLecz dzisiaj zadrżał, widząc w rannym chłodzie\nCzapki prawników przy pańskim ogrodzie.\n\nPan Zbigniew tylko uśmiechnął się krzywo,\n  Wąsa pokręcił i poprawił pasa.\n„Niechaj zagarną tę strzechę sędziwą!\n  Dla mnie już stepów otwarta jest trasa.\nNiech się palestry nasycą pokrzywą,\n  Co dzisiaj bujnie po grzędach mi hasa!\nDaj konia, stary! Nim słońce zagaśnie,\nSzablą na wietrze spiszę moje waśnie”.",
+  "input_tokens": 838,
+  "output_tokens": 237,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Kiedy umilkły działa, nad polem",
+  "text": " i wioską\n  Rozlał się wieczór jak krew purpurowy.\nKsiężyc wyjrzał na zgliszcza z uśmiechem i troską,\n  Niby cichy powiernik szlacheckiej rozmowy;\nA dym się jeszcze snuł nad ziemią boską,\n  Która przygarnąć miała ścięte głowy.\nW ciszy tej słychać było tylko rżenie\nKoni, co same szły przez puste cienie.\n\nNasz bohater stał oparty o szablę —\n  W oczach miał ogień, choć płaszcz poszarpany.\n„Niechże to wszystko dziś porwą dyjable!” —\n  Mruknął i spojrzał na swe świeże rany\nZ taką pogardą, z jaką w starej fabule\n  Patrzą na burzę posągi lub pany.\nDziś tacy ludzie już się nam nie rodzą:\nMy tylko wzdychać umiemy — ci brodzą!",
+  "input_tokens": 833,
+  "output_tokens": 243,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Poeto, po co piszesz, skoro nikt",
+  "text": "\n  Nie słucha dzisiaj twych oktaw ze złota?\nMinął już dawno rycerski nasz wikt,\n  A Muzę wygnał rachunek bankruta.\nKażdy na giełdzie swój własny ma mit,\n  I w księgach kupców zamyka się cnota;\nWięc próżno struny naciągasz na lutni,\nGdy czytelnicy i głusi, i smutni.\n\nJa jednak śpiewam! — choć wiatr niesie karty\n  Tam, gdzie Sekwana brudne toczy piany,\nBo duch mój jeszcze przekorny i hardy,\n  A rym, jak sztylet w atłasy schowany,\nPotrafi przebić ten pancerz uparty,\n  Którym się dzisiaj świat grodzi drewniany.\nNiechaj więc krytyk z zawiści aż zzielenieje —\nJa kończę dygresję i wracam w zawieje!",
+  "input_tokens": 834,
+  "output_tokens": 228,
+  "model": "gemini-4-carbon"
+ },
+ {
+  "prompt": "Jesienny wiatr przyniósł z daleka",
+  "text": " znaki,\n  Szumiały wrzosy na podolskim stepie,\nW chmurach leciały spłoszone żurawie,\n  Bo w zawierusze zawsze bywa lepiej\nTym, którzy skrzydła mają albo haki,\n  Niż tym, co w cudzym kołyszą się sklepie;\nPan Zbigniew westchnął i na koń swój skoczył,\nChoć mu już woźny we dworze się tłoczył.\n\nOstatni puchar wychylił do spodu,\n  A wino było stare, węgrzyn czysty —\nDziś już takiego nie uświadczysz miodu,\n  Bo świat nasz zgorzkniał i stał się wodnisty,\nPełen frazesów, żółci oraz chłodu! —\n  On zaś miał w oczach ów płomień ognisty,\nWięc tylko szablę poprawił u boku\nI zniknął z oczu w jesiennym pomroku.",
+  "input_tokens": 835,
+  "output_tokens": 240,
+  "model": "gemini-4-carbon"
+ }
+]

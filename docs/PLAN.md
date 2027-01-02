@@ -107,11 +107,11 @@ Closed on 2026-12-31 without two things, by Michał's choice: the full rerun of 
 1. Generate the same number of passages from the untuned model, the prompted model, the LoRA model and Gemini.
 2. Score them with the classifier, next to real passages by the target poet.
 3. Look for long word-for-word matches with the training data.
-4. Michał, not the agent, rates 50 passages without knowing which model wrote them, and we compare that with the classifier.
+4. Skipped: Michał, not the agent, rates 50 passages without knowing which model wrote them, and we compare that with the classifier.
 
-- [ ] The style score is reported for all versions and for real passages
-- [ ] The copying check is reported for all versions
-- [ ] The agreement between Michał's ratings and the classifier is reported
+- [x] The style score is reported for all versions and for real passages
+- [x] The copying check is reported for all versions
+- [ ] The agreement between Michał's ratings and the classifier is reported. Skipped on 2027-01-02 for lack of time
 
 ## Phase 7: Demo
 

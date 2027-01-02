@@ -44,15 +44,17 @@ A phase is worth keeping only if it beats its baseline, or if the result explain
 
 ## The comparison with Gemini
 
-Filled in during Phase 6. Every version gets the same prompts and writes the same number of passages.
+Every version continued the same ten prompts, ten times each.
 
-| Version | Trained by us | Taken for the target poet | Copied text | Michał's blind rating |
-|---|---|---|---|---|
-| Small model, untuned | No | | | |
-| Small model, examples in the prompt | No | | | |
-| Small model with LoRA | Yes | | | |
-| Gemini, examples in the prompt | No | | | |
-| Real passages by the poet | - | | - | |
+| Version | Trained by us | Taken for the target poet | Copied text |
+|---|---|---|---|
+| Bielik 4.5B, untuned | No | 15% | 0.1% |
+| Bielik 4.5B, examples in the prompt | No | 21% | 0.7% |
+| Bielik 4.5B with LoRA | Yes | 39% | 0.0% |
+| Gemini, examples in the prompt | No | 47% | 0.0% |
+| Real passages by the poet | - | 63% | 0.0% |
+
+No person rated these texts. A blind rating of 50 passages was planned and skipped, so the style score rests on the classifier alone. The details are under Phase 6 below.
 
 Loss is not in this table. We can't measure Gemini's loss on our texts in the same way, so for our own models it is reported separately, per character.
 
@@ -105,6 +107,11 @@ Loss is the main metric. Accuracy is only a help for the reader: in a poem sever
 | 2027-01-01 | 5 | Always "Słowacki" | Five poets, validation set | Macro F1 | 0.085 | 1 |
 | 2027-01-01 | 5 | TF-IDF with logistic regression | Five poets, test set | Macro F1 | 0.766 | 1 |
 | 2027-01-01 | 5 | HerBERT, fine-tuned | Five poets, test set | Macro F1 | 0.664 | 3 |
+| 2027-01-02 | 6 | Real *Beniowski* | 82 passages of the test cantos | Taken for Słowacki | 63% | 1 |
+| 2027-01-02 | 6 | Bielik 4.5B, untuned | 99 generated passages | Taken for Słowacki | 15% | 1 |
+| 2027-01-02 | 6 | Bielik 4.5B, examples in the prompt | 100 generated passages | Taken for Słowacki | 21% | 1 |
+| 2027-01-02 | 6 | Bielik 4.5B with LoRA | 100 generated passages | Taken for Słowacki | 39% | 1 |
+| 2027-01-02 | 6 | Gemini, examples in the prompt | 92 generated passages | Taken for Słowacki | 47% | 1 |
 
 ## Phase 1b: what lowered the loss
 
@@ -278,3 +285,30 @@ TF-IDF made 67 mistakes in 286 passages. The coding agent read 36 of them and so
 - About three quarters of Konopnicka's training passages are for children. In the test set her two solemn works have 12 mistakes in 17 passages, and *O Janku Wędrowniczku*, for children, has 3 in 20. The model learned her children's poems more than her style.
 - All three HerBERT runs were also wrong on 33 of the 67, so about half of these passages are hard for both.
 - For Phase 6: real Słowacki is recognized in 55 of 81 passages, 68%. Generated text should be compared with that, not with 100%.
+
+## Phase 6: does it sound like Słowacki?
+
+The classifier of Phase 5 (TF-IDF) guessed the author of each generated passage. It was not trained on *Beniowski*. Each text was cut to 400 to 640 characters, like the classifier's own passages. A word counts as copied if it is inside a run of five or more words that is also in *Beniowski*. Real cantos were compared with the other cantos.
+
+| Version | Passages | Taken for Słowacki | 95% interval | Copied words | Most copied in one passage |
+|---|---|---|---|---|---|
+| Bielik 4.5B, untuned | 99 | 15% | 9 to 22% | 0.1% | 5.1% |
+| Bielik 4.5B, examples in the prompt | 100 | 21% | 14 to 29% | 0.7% | 37.7% |
+| **Bielik 4.5B with LoRA** | 100 | **39%** | 24 to 54% | 0.0% | 0.0% |
+| Gemini, examples in the prompt | 92 | 47% | 31 to 62% | 0.0% | 0.0% |
+| Real *Beniowski*, test cantos | 82 | 63% | - | 0.0% | 0.0% |
+
+The intervals come from drawing the ten prompts again with replacement, because passages from one prompt are alike.
+
+- **LoRA beat both baselines.** It is 12 to 37 points above the untuned model and 7 to 29 above the examples in the prompt.
+- **LoRA and Gemini can't be told apart.** The difference is between 5 points for LoRA and 22 for Gemini.
+- LoRA copied nothing. The examples tempted the model to copy: its longest copies come mostly from the verses in its own prompt.
+- Part of the gain is form. All 100 LoRA texts have at least six line breaks, and 52 of the 99 untuned ones.
+- Generated text is still taken for Słowacki less often than real Słowacki, which gets 63% and not 100%.
+
+What limits this result:
+
+- The classifier partly learned subjects, so a high score does not mean a good poem. No person rated the texts.
+- The conditions are not identical. Bielik continued the text with temperature 0.8 and top-p 0.9. Gemini got an instruction to write in Słowacki's style, and no temperature was set.
+- Gemini is `gemini-4-carbon`, asked on 2027-01-02 for $1.42. Eight of its 100 answers reached the token limit and came back empty. They were left out, not replaced. One untuned Bielik text was empty too.
+- One run per version. *Beniowski* is well known, so Bielik and Gemini may have seen it before.
