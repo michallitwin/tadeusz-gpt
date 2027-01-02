@@ -1,10 +1,12 @@
 """Guess the poet of a passage with TF-IDF and logistic regression.
 
-Tries a few settings and compares them on the validation set. The test set is not used here.
+Tries a few settings and compares them on the validation set. With --test it measures only the chosen
+one, on the test set. Run that once, after every setting is fixed.
 
 uv run python -m tadeusz.classify
 """
 
+import argparse
 import json
 from dataclasses import asdict, dataclass
 
@@ -75,7 +77,26 @@ def strongest_words(classifier: Pipeline, count: int = 12) -> dict[str, list[str
     }
 
 
-def main() -> None:
+def measure_test() -> None:
+    """Train the settings chosen on the validation set again, and save their scores and guesses."""
+    chosen = json.loads((ROOT / "results" / "5_tfidf_val.json").read_text(encoding="utf-8"))["best"]
+    config = TfidfConfig(**chosen | {"ngrams": tuple(chosen["ngrams"])})
+    result: dict = {"config": asdict(config)}
+    for name, hidden_names in (("names_shown", False), ("names_hidden", True)):
+        splits = load_split_texts(hidden_names)
+        classifier = build_classifier(config).fit(*splits["train"])
+        result[name] = {}
+        for split in ("val", "test"):
+            texts, poets = splits[split]
+            guesses = [str(poet) for poet in classifier.predict(texts)]
+            result[name][split] = score(poets, guesses) | {"guesses": guesses}
+        print(f"{name}: test macro F1 {result[name]['test']['macro_f1']:.3f}")
+    path = ROOT / "results" / "5_tfidf_test.json"
+    path.write_text(json.dumps(result, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def compare_settings() -> None:
+    """Measure every setting on the validation set, and the best one also with hidden names."""
     splits = load_split_texts()
     texts = {s: splits[s][0] for s in ("train", "val")}
     poets = {s: splits[s][1] for s in ("train", "val")}
@@ -102,6 +123,15 @@ def main() -> None:
 
     path = ROOT / "results" / "5_tfidf_val.json"
     path.write_text(json.dumps(result, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Train the TF-IDF classifier.")
+    parser.add_argument("--test", action="store_true", help="measure the chosen settings on the test set")
+    if parser.parse_args().test:
+        measure_test()
+    else:
+        compare_settings()
 
 
 if __name__ == "__main__":

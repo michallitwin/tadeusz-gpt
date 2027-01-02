@@ -42,11 +42,24 @@ int8 makes the model 3.5 times smaller with almost the same loss.
 
 These losses can't be compared with the table above: the small model reads shorter pieces of a slightly changed text. How everything was measured is in [`docs/EVALUATION.md`](docs/EVALUATION.md).
 
+## Who wrote it?
+
+A classifier reads about a dozen verses and guesses which of five poets wrote them: Mickiewicz, Słowacki, Syrokomla, Konopnicka or Tetmajer. It is tested on works it has never seen.
+
+| Model | Macro F1, test |
+|---|---|
+| **TF-IDF with logistic regression** | **0.77** |
+| HerBERT, a Polish BERT, fine-tuned | 0.66 |
+
+With the names of heroes and places hidden, the simple model still gets 0.74, so it does not just recognize the characters.
+
 ## What did not work
 
 - **LoRA did not protect the old style.** I expected it to forget much less of *Pan Tadeusz* than full fine-tuning. It forgot only slightly less, and on the small model full fine-tuning also learned *Beniowski* better.
 - **int8 did not make the small model faster.** It writes about 20% slower, because the weights are turned back into floats every time a layer runs.
 - **4 bits cost too much quality.** Bielik 1.5B went from a validation loss of 1.152 to 1.224 and lost most of what LoRA had gained.
+- **BERT lost to a much simpler model.** 1,367 training passages were probably too few for it, and its settings were not tuned.
+- **The classifier partly learns subjects, not style.** It takes Słowacki's poem about Teutonic Knights for Mickiewicz.
 - **The sense is still weak.** The small model learned what verse looks like, not what it means, and the tuned Bielik models lose the thread after a few lines.
 
 ## Run it
@@ -67,8 +80,9 @@ Without the browser: `uv run python -m tadeusz.generate "Litwo! Ojczyzno"`. The 
 - [`mini_gpt.ipynb`](mini_gpt.ipynb): the first version, from attention by hand to a working GPT
 - [`tadeusz/`](tadeusz): the code
 - [`bielik.ipynb`](bielik.ipynb) and [`compare.ipynb`](compare.ipynb): tuning the large models in Colab
+- [`classifier.ipynb`](classifier.ipynb): fine-tuning HerBERT in Colab
 
-Next is a classifier that guesses who wrote a passage. The plan is in [`docs/PLAN.md`](docs/PLAN.md).
+Next is using the classifier to check whether the tuned Bielik really sounds like Słowacki. The plan is in [`docs/PLAN.md`](docs/PLAN.md).
 
 ## License
 

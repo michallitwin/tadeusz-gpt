@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-12-31. Phases 1 to 4 of `docs/PLAN.md` are done; Phase 4 was closed without the Gemini reference and a full rerun of `bielik.ipynb`. The demo of Phase 7 is at https://tadeusz-gpt.streamlit.app and follows `main`. Next: Phase 5, the classifier.
+Last updated: 2027-01-02. Phases 1 to 5 of `docs/PLAN.md` are done; Phase 4 was closed without the Gemini reference and a full rerun of `bielik.ipynb`. The demo of Phase 7 is at https://tadeusz-gpt.streamlit.app and follows `main`. Next: Phase 6, scoring generated text.
 
 ## What exists
 
@@ -9,6 +9,9 @@ Last updated: 2026-12-31. Phases 1 to 4 of `docs/PLAN.md` are done; Phase 4 was 
 - `tadeusz/quantize.py`: int8 weights from scratch, and their size, loss and speed
 - `tadeusz/pretrained.py` and `bielik.ipynb`: LoRA on Bielik 1.5B with PEFT, for a Colab GPU
 - `tadeusz/compare.py` and `compare.ipynb`: the same measurements for Qwen3 1.7B and Bielik 4.5B
+- `tadeusz/poets.py` and `data/poets.jsonl`: 539 poems by five poets, cut into passages and split by whole work
+- `tadeusz/classify.py`: the classifier, TF-IDF with logistic regression
+- `tadeusz/bert.py` and `classifier.ipynb`: HerBERT fine-tuned on the same passages, for a Colab GPU
 - `app.py` and `.streamlit/config.toml`: the demo. The texts of the pretrained models are saved ones; only the small model writes live
 - `tests/` and a GitHub Actions workflow with the same checks
 - `mini_gpt.ipynb`: the original notebook, kept as the learning record
@@ -32,9 +35,11 @@ Bielik 1.5B goes from a test loss of 1.274 per character on *Beniowski* to 1.190
 
 Bielik 4.5B is the best model so far: 1.165 before LoRA and 1.080 after it. Qwen3 1.7B goes from 1.511 to 1.381. Their adapters are 25 MB and 13 MB, also in `checkpoints/`.
 
+The classifier tells five poets apart with a macro F1 of 0.766 on the test set. Fine-tuned HerBERT has 0.664, so the simple model is the one to use. The HerBERT weights of seed 0 are in `checkpoints/`.
+
 ## What does not exist yet
 
-A classifier, its guess in the demo, and anything with scans.
+The classifier's guess in the demo, a style score for generated text, and anything with scans.
 
 ## Commands
 
@@ -47,6 +52,7 @@ A classifier, its guess in the demo, and anything with scans.
 - `uv run python -m tadeusz.train --name v2 --d 128 --block-size 128 --steps 15000 --cosine --device mps`: trains v2 again, about four minutes
 - `uv run python -m tadeusz.finetune --method lora --r 4 --seed 0 --device mps`: adapts v2 to *Beniowski*, about a minute. For full fine-tuning use `--method full --lr 0.0001`
 - `uv run python -m tadeusz.final_test --device mps`: measures the tuned models on the test cantos. It needs their weights in `checkpoints/`
+- `uv run python -m tadeusz.classify`: compares the settings of the classifier on the validation set, about ten seconds. With `--test` it measures the chosen one on the test set
 - `uv run streamlit run app.py`: opens the demo
 - `uv run python -m tadeusz.quantize`: compares float32 with int8, a few seconds
 
