@@ -312,3 +312,24 @@ What limits this result:
 - The conditions are not identical. Bielik continued the text with temperature 0.8 and top-p 0.9. Gemini got an instruction to write in Słowacki's style, and no temperature was set.
 - Gemini is `gemini-4-carbon`, asked on 2027-01-02 for $1.42. Eight of its 100 answers reached the token limit and came back empty. They were left out, not replaced. One untuned Bielik text was empty too.
 - One run per version. *Beniowski* is well known, so Bielik and Gemini may have seen it before.
+
+## Phase 10: response time
+
+The Docker image on a MacBook with an M2 Pro, with the requests sent from the same computer. `/write` wrote 300 characters, and `/classify` read one passage of the test set. Each row is 24 requests, or 40 without the limit. The first request of each kind was not counted.
+
+| Endpoint | Requests at once | Median | 95% were faster than | Answers per second |
+|---|---|---|---|---|
+| `/write`, no limit | 1 | 1,038 ms | 1,054 ms | 1.0 |
+| `/write`, no limit | 4 | 2,112 ms | 2,179 ms | 1.9 |
+| `/write`, no limit | 8 | 14,016 ms | 14,132 ms | 0.6 |
+| `/write`, three at a time | 1 | 1,108 ms | 1,199 ms | 0.9 |
+| `/write`, three at a time | 4 | 1,668 ms | 3,322 ms | 1.8 |
+| **`/write`, three at a time** | 8 | **4,002 ms** | 4,808 ms | 1.9 |
+| `/classify` | 1 | 3 ms | 4 ms | 360 |
+| `/classify` | 4 | 7 ms | 8 ms | 541 |
+| `/classify` | 8 | 15 ms | 18 ms | 495 |
+
+- The model writes one character at a time, so most of the work is many short steps in Python, and Python runs one thread at a time. That is the likely reason why eight threads were slower than one; it was not profiled.
+- Limits of 1, 2, 3 and 4 were tried once each. With eight requests at once the medians were 8.4, 4.9, 3.9 and 4.4 seconds. Three and four are close.
+- At first a waiting request held one of the server's 40 threads, so with 45 texts requested at once even `/health` took 1.2 seconds. Now waiting takes no thread: in the same test `/health` took 2 ms and `/classify` 4 ms.
+- A real server with fewer or slower cores will give other numbers.

@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2027-01-02. Phases 1 to 6 of `docs/PLAN.md` are done; Phase 6 was closed without the blind rating by a person, and Phase 4 without the Gemini reference and a full rerun of `bielik.ipynb`. The demo of Phase 7 is at https://tadeusz-gpt.streamlit.app and follows `main`. Next: the classifier's guess in the demo.
+Last updated: 2027-01-02. Phases 1 to 7 and 10 of `docs/PLAN.md` are done; Phase 6 was closed without the blind rating by a person, and Phase 4 without the Gemini reference and a full rerun of `bielik.ipynb`. The demo of Phase 7 is at https://tadeusz-gpt.streamlit.app and follows `main`. Phase 9, the faster writing, is open. Phases 8 and 11 are optional.
 
 ## What exists
 
@@ -14,7 +14,9 @@ Last updated: 2027-01-02. Phases 1 to 6 of `docs/PLAN.md` are done; Phase 6 was 
 - `tadeusz/bert.py` and `classifier.ipynb`: HerBERT fine-tuned on the same passages, for a Colab GPU
 - `tadeusz/style.py` and `style.ipynb`: Bielik's generated passages, their style score and the copying check
 - `tadeusz/gemini.py`: the same passages from Gemini. It costs API credits and needs a key in `.env`
-- `app.py` and `.streamlit/config.toml`: the demo. The texts of the pretrained models are saved ones; only the small model writes live
+- `tadeusz/api.py` and `Dockerfile`: the service, with the small model and the classifier. CI builds the image and sends it a request
+- `tadeusz/load_test.py`: measures the response time of the running service
+- `app.py` and `.streamlit/config.toml`: the demo. The texts of the pretrained models are saved ones; only the small model writes live, and the classifier guesses the poet of a pasted text
 - `tests/` and a GitHub Actions workflow with the same checks
 - `mini_gpt.ipynb`: the original notebook, kept as the learning record
 - `results.ipynb`: the results of all phases with their outputs, and sample texts
@@ -43,7 +45,7 @@ The classifier takes 39% of the texts of Bielik 4.5B with LoRA for Słowacki, ag
 
 ## What does not exist yet
 
-The classifier's guess in the demo, a rating of the generated texts by people, and anything with scans.
+A rating of the generated texts by people, a faster way of writing with a cache, and anything with scans.
 
 ## Commands
 
@@ -59,6 +61,8 @@ The classifier's guess in the demo, a rating of the generated texts by people, a
 - `uv run python -m tadeusz.classify`: compares the settings of the classifier on the validation set, about ten seconds. With `--test` it measures the chosen one on the test set
 - `uv run python -m tadeusz.style`: scores the saved generated passages, a few seconds
 - `uv run streamlit run app.py`: opens the demo
+- `uv run uvicorn tadeusz.api:app`: starts the service without Docker
+- `uv run python -m tadeusz.load_test`: measures the running service, about a minute
 - `uv run python -m tadeusz.quantize`: compares float32 with int8, a few seconds
 
 Training saves scores to `results/` and weights to `checkpoints/`, which git ignores. The original weights are never overwritten by these commands. Running the whole notebook does overwrite them; restore them with `git restore minigpt_pan_tadeusz.pt`.

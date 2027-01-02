@@ -2,6 +2,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from tadeusz.data import ROOT
+from tadeusz.poets import POETS
 
 
 @pytest.fixture
@@ -14,7 +15,7 @@ def app():
 def write(app, prompt, poet=0):
     app.text_input[0].set_value(prompt)
     app.selectbox[2].select_index(poet)
-    app.button[0].click().run()
+    app.button[1].click().run()
     assert not app.exception
     return app
 
@@ -37,6 +38,19 @@ def test_unknown_characters_are_skipped_and_reported(app):
 
 def test_a_prompt_with_nothing_to_read_gives_a_warning(app):
     write(app, "777")
+    assert len(app.warning) == 1
+
+
+def test_the_classifier_shows_its_guess_for_the_example(app):
+    app.button[0].click().run()
+    assert not app.exception
+    assert app.subheader[-1].value in POETS
+
+
+def test_a_short_poem_gives_a_warning(app):
+    app.text_area[0].set_value("Litwo! Ojczyzno moja!")
+    app.button[0].click().run()
+    assert not app.exception
     assert len(app.warning) == 1
 
 

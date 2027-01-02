@@ -11,13 +11,12 @@ import re
 
 import torch
 from peft import PeftModel
-from sklearn.pipeline import Pipeline
 
 from tadeusz.beniowski import TEST_CANTOS, load_cantos, load_splits
-from tadeusz.classify import TfidfConfig, build_classifier
+from tadeusz.classify import train_classifier
 from tadeusz.compare import CANDIDATES
 from tadeusz.data import ROOT
-from tadeusz.poets import cut_passages, even_out, load_split_texts
+from tadeusz.poets import cut_passages, even_out
 from tadeusz.pretrained import PROMPTS, load_pretrained, start_id, to_ids
 from tadeusz.pretrained import cut_passages as cut_long_passages
 
@@ -114,13 +113,6 @@ def copied_share(text: str, source: set[tuple[str, ...]]) -> float:
         if tuple(words[i : i + RUN]) in source:
             copied.update(range(i, i + RUN))
     return len(copied) / max(len(words), 1)
-
-
-def train_classifier() -> Pipeline:
-    """The classifier of Phase 5, trained again. It takes about a second."""
-    chosen = json.loads((ROOT / "results" / "5_tfidf_val.json").read_text(encoding="utf-8"))["best"]
-    config = TfidfConfig(**chosen | {"ngrams": tuple(chosen["ngrams"])})
-    return build_classifier(config).fit(*load_split_texts()["train"])
 
 
 def score_style(classifier, passages: list[str]) -> dict:

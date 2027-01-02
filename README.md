@@ -74,6 +74,7 @@ LoRA more than doubled the score without copying the poem: no run of five words 
 - **4 bits cost too much quality.** Bielik 1.5B went from a validation loss of 1.152 to 1.224 and lost most of what LoRA had gained.
 - **BERT lost to a much simpler model.** 1,367 training passages were probably too few for it, and its settings were not tuned.
 - **The classifier partly learns subjects, not style.** It takes Słowacki's poem about Teutonic Knights for Mickiewicz.
+- **More threads made the service slower.** With eight requests at once each text took 14 seconds. Now three are written at a time, the others wait, and it takes 4.
 - **The sense is still weak.** The small model learned what verse looks like, not what it means, and the tuned Bielik models lose the thread after a few lines.
 
 ## Run it
@@ -89,6 +90,26 @@ uv run streamlit run app.py
 
 Without the browser: `uv run python -m tadeusz.generate "Litwo! Ojczyzno"`. The other commands are in [`docs/STATUS.md`](docs/STATUS.md).
 
+### Run the service
+
+The small model and the classifier are also an API. With [Docker](https://docs.docker.com/get-started/get-docker/), from the same folder:
+
+```bash
+docker build -t tadeusz-gpt .
+docker run --rm -p 8000:8000 tadeusz-gpt
+```
+
+Then, in another terminal:
+
+```bash
+curl localhost:8000/health
+curl localhost:8000/write -H "Content-Type: application/json" -d '{"prompt": "Litwo! Ojczyzno", "length": 200}'
+```
+
+`/classify` takes `{"text": "..."}` with 200 to 3,000 characters and returns the probability of each poet. All the options are at http://localhost:8000/docs.
+
+Writing 300 characters takes about one second, and a guess about 3 ms, on a MacBook with an M2 Pro.
+
 ## Where to look
 
 - [`mini_gpt.ipynb`](mini_gpt.ipynb): the first version, from attention by hand to a working GPT
@@ -97,7 +118,7 @@ Without the browser: `uv run python -m tadeusz.generate "Litwo! Ojczyzno"`. The 
 - [`classifier.ipynb`](classifier.ipynb): fine-tuning HerBERT in Colab
 - [`style.ipynb`](style.ipynb): writing the passages for the style score in Colab
 
-Next is showing the classifier's guess in the demo. The plan is in [`docs/PLAN.md`](docs/PLAN.md).
+The plan is in [`docs/PLAN.md`](docs/PLAN.md).
 
 ## License
 
