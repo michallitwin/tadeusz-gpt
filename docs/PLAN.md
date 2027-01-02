@@ -97,10 +97,10 @@ Closed on 2026-12-31 without two things, by Michał's choice: the full rerun of 
 3. Train TF-IDF with logistic regression, then fine-tune a Polish BERT model.
 4. Read the mistakes and look for shortcuts, such as old spelling or characters' names.
 
-- [ ] A test shows that no work is in more than one split
-- [ ] Macro F1 and a confusion matrix are reported for both models on the test set
-- [ ] At least 20 mistakes are read and sorted by cause
-- [ ] One shortcut is tested, for example by hiding proper names
+- [x] A test shows that no work is in more than one split
+- [x] Macro F1 and a confusion matrix are reported for both models on the test set
+- [x] At least 20 mistakes are read and sorted by cause
+- [x] One shortcut is tested, for example by hiding proper names
 
 ## Phase 6: Scoring generated text
 

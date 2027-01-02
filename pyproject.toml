@@ -8,6 +8,7 @@ dependencies = [
     "ipykernel>=7.3.0",
     "numpy>=2.5.5",
     "peft>=0.22",
+    "scikit-learn>=1.10.0",
     "streamlit>=1.69.0",
     "torch>=2.9",
     "transformers>=5.27",

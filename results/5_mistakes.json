@@ -1,0 +1,1 @@
+{"model": "TF-IDF, test set, names shown", "note": "positions in the test split; the cause is a judgement made by reading the passage", "read": 36, "of": 67, "causes": {"setting": [70, 77, 80, 82, 85, 90, 161, 189, 29, 50, 96, 99, 242, 243, 244, 246, 239, 263, 268], "solemn": [115, 117, 124, 135, 214, 218, 220, 223, 226], "unclear": [2, 36, 145, 202, 207, 236, 261, 270]}}

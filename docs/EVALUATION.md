@@ -102,6 +102,9 @@ Loss is the main metric. Accuracy is only a help for the reader: in a poem sever
 | 2026-12-30 | 4 | Qwen3 1.7B with LoRA | *Beniowski*, test set | Loss per character | 1.381 | 1 |
 | 2026-12-30 | 4 | Bielik 4.5B, untuned | *Beniowski*, test set | Loss per character | 1.165 | 1 |
 | 2026-12-30 | 4 | Bielik 4.5B with LoRA | *Beniowski*, test set | Loss per character | 1.080 | 1 |
+| 2027-01-01 | 5 | Always "Słowacki" | Five poets, validation set | Macro F1 | 0.085 | 1 |
+| 2027-01-01 | 5 | TF-IDF with logistic regression | Five poets, test set | Macro F1 | 0.766 | 1 |
+| 2027-01-01 | 5 | HerBERT, fine-tuned | Five poets, test set | Macro F1 | 0.664 | 3 |
 
 ## Phase 1b: what lowered the loss
 
@@ -225,3 +228,53 @@ The tuned model loaded with bitsandbytes on the same T4. The loss is on the vali
 - The differences between the models are over 100 times larger than those between the three seeds of Bielik 1.5B (0.0006). The new models have one seed.
 - Qwen's validation loss was still falling in the third and last epoch, so longer training might help it. The best epoch of both Bieliks was the second.
 - One difference in settings: Bielik 4.5B read the four blocks of a batch one at a time, to fit in memory. The gradients add up to the same update, apart from rounding.
+
+## Phase 5: who wrote it?
+
+Passages of about 400 characters by five poets, split by whole work. The data is described in `data/README.md`. HerBERT is the mean of three seeds, with the range. TF-IDF has no randomness, so it has one run.
+
+| Version | Validation | Test | Test, names hidden |
+|---|---|---|---|
+| **TF-IDF with logistic regression** | 0.711 | **0.766** | 0.739 |
+| HerBERT, fine-tuned | 0.625 (0.562 to 0.659) | 0.664 (0.633 to 0.682) | 0.658 (0.651 to 0.666) |
+
+- The simple model won, with every seed of HerBERT. HerBERT has over 100 million weights and only 1,367 training passages.
+- HerBERT may have stopped too early: in 4 of 6 runs its last epoch was the best. Its settings were fixed before the first run and were not tuned, while TF-IDF was chosen from nine settings on the validation set. Longer training was not tried after the test scores were known.
+- Pieces of words (2 to 5 characters) gave 0.711 on the validation set, and whole words 0.577. Polish has many endings, and pieces see what the forms of a word have in common.
+- **Shortcut tested:** 1,167 names of heroes and places were replaced with X, in training too. TF-IDF lost 0.027, so names help a little but are not the main clue.
+- The test set is small, 43 to 81 passages per poet, and passages from one work are alike. Differences of a few hundredths mean little.
+
+TF-IDF on the test set. Rows: who wrote it. Columns: the guess.
+
+| Written by | Mickiewicz | Słowacki | Syrokomla | Konopnicka | Tetmajer |
+|---|---|---|---|---|---|
+| Mickiewicz | **59** | 4 | 2 | 0 | 1 |
+| Słowacki | 17 | **55** | 2 | 5 | 2 |
+| Syrokomla | 5 | 0 | **41** | 0 | 0 |
+| Konopnicka | 2 | 4 | 6 | **27** | 4 |
+| Tetmajer | 3 | 6 | 4 | 0 | **37** |
+
+HerBERT on the test set, seed 0:
+
+| Written by | Mickiewicz | Słowacki | Syrokomla | Konopnicka | Tetmajer |
+|---|---|---|---|---|---|
+| Mickiewicz | **60** | 2 | 2 | 1 | 1 |
+| Słowacki | 21 | **36** | 11 | 5 | 8 |
+| Syrokomla | 11 | 0 | **35** | 0 | 0 |
+| Konopnicka | 3 | 2 | 6 | **23** | 9 |
+| Tetmajer | 5 | 2 | 2 | 0 | **41** |
+
+### The mistakes
+
+TF-IDF made 67 mistakes in 286 passages. The coding agent read 36 of them and sorted them by the likely cause. The positions are in `results/5_mistakes.json`.
+
+| Likely cause | Mistakes | Example |
+|---|---|---|
+| A subject or setting typical of another poet | 19 | Słowacki's *Hugo*, about Teutonic Knights and Lithuania, taken for Mickiewicz |
+| A solemn, religious or patriotic tone | 9 | Konopnicka's text for a mass, taken for Syrokomla |
+| No clear cause | 8 | |
+
+- *Hugo* alone gives 12 of Słowacki's 26 mistakes.
+- About three quarters of Konopnicka's training passages are for children. In the test set her two solemn works have 12 mistakes in 17 passages, and *O Janku Wędrowniczku*, for children, has 3 in 20. The model learned her children's poems more than her style.
+- All three HerBERT runs were also wrong on 33 of the 67, so about half of these passages are hard for both.
+- For Phase 6: real Słowacki is recognized in 55 of 81 passages, 68%. Generated text should be compared with that, not with 100%.
