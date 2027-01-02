@@ -52,6 +52,12 @@ def replace_unknown(text: str) -> tuple[str, dict[str, int]]:
     return text, counts
 
 
+def clean_prompt(prompt: str, stoi: dict[str, int]) -> tuple[str, list[str]]:
+    """Keep the characters TadeuszGPT knows, and list the ones that were skipped."""
+    text = replace_unknown(prompt)[0]
+    return "".join(c for c in text if c in stoi).strip(), sorted(set(text) - set(stoi))
+
+
 def load_cantos(only_known: bool = True) -> dict[str, str]:
     """Read all 14 cantos, cleaned. only_known keeps to the characters TadeuszGPT has."""
     cantos = {}

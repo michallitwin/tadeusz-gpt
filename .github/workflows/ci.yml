@@ -20,3 +20,17 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run pyright
       - run: uv run pytest
+
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t tadeusz-gpt .
+      - run: docker run -d --name service -p 8000:8000 tadeusz-gpt
+      - name: Wait for the health check, then send one request
+        run: |
+          curl --retry 30 --retry-delay 1 --retry-all-errors -sSf localhost:8000/health
+          curl -sSf localhost:8000/write --json '{"prompt": "Litwo! Ojczyzno", "length": 50}'
+      - run: docker logs service
+        if: always()

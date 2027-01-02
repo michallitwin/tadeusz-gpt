@@ -15,7 +15,17 @@ dependencies = [
 ]
 
 [dependency-groups]
+# Everything the service needs, so its Docker image can skip the demo and the large models.
+service = [
+    "fastapi>=0.115",
+    "numpy>=2.5.5",
+    "scikit-learn>=1.10.0",
+    "torch>=2.9",
+    "uvicorn>=0.34",
+]
 dev = [
+    { include-group = "service" },
+    "httpx>=0.28",
     "lefthook>=2.1",
     "pyright>=1.1.400",
     "pytest>=8.4",

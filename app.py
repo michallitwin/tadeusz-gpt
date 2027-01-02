@@ -8,11 +8,14 @@ from html import escape
 
 import streamlit as st
 import torch
+from sklearn.pipeline import Pipeline
 
-from tadeusz.beniowski import replace_unknown
+from tadeusz.beniowski import clean_prompt
+from tadeusz.classify import guess_poet, train_classifier
 from tadeusz.data import ROOT, build_vocab, decode, encode, load_text
 from tadeusz.generate import generate
 from tadeusz.model import CHECKPOINT, MiniGPT, load_model
+from tadeusz.poets import MIN_CHARS, load_split_texts
 
 POETS = {
     "Adam Mickiewicz, Pan Tadeusz": CHECKPOINT,
@@ -40,6 +43,19 @@ def get_model(poet: str) -> MiniGPT:
 def get_vocab() -> tuple[dict[str, int], dict[int, str]]:
     """The 87 characters the small model knows."""
     return build_vocab(load_text())
+
+
+@st.cache_resource
+def get_classifier() -> Pipeline:
+    """Train the classifier once and keep it for all visitors."""
+    return train_classifier()
+
+
+@st.cache_data
+def get_example() -> str:
+    """The first passage by Słowacki in the test set, which the classifier was not trained on."""
+    texts, poets = load_split_texts()["test"]
+    return texts[poets.index("Słowacki")]
 
 
 @st.cache_data
@@ -82,6 +98,32 @@ def show_pretrained() -> None:
     )
 
 
+def show_classifier() -> None:
+    """Guess the poet of a pasted poem."""
+    st.header("Who wrote it?")
+    st.write(
+        "Paste about a dozen verses in Polish. A classifier guesses which of five poets wrote them: "
+        "Mickiewicz, Słowacki, Syrokomla, Konopnicka or Tetmajer."
+    )
+    with st.form("classify"):
+        text = st.text_area("Poem", get_example(), height=300, max_chars=3000).strip()
+        pressed = st.form_submit_button("Guess", type="primary")
+    if not pressed:
+        return
+    if len(text) < MIN_CHARS:
+        st.warning(f"Write at least {MIN_CHARS} characters. A shorter text says too little about its author.")
+        return
+    chances = guess_poet(get_classifier(), text)
+    st.subheader(next(iter(chances)))
+    for poet, chance in chances.items():
+        st.progress(chance, f"{poet}: {chance:.0%}")
+    st.caption(
+        "It always picks one of the five, even if someone else wrote the text. "
+        "On works it had never seen, it was right in 77% of passages. "
+        "Poems from its training set are easier for it."
+    )
+
+
 def show_tadeusz() -> None:
     """The small model, writing live."""
     st.header("TadeuszGPT, live")
@@ -98,9 +140,7 @@ def show_tadeusz() -> None:
         return
 
     stoi, itos = get_vocab()
-    known = replace_unknown(prompt)[0]
-    unknown = sorted(set(known) - set(stoi))
-    known = "".join(c for c in known if c in stoi).strip()
+    known, unknown = clean_prompt(prompt, stoi)
     if unknown:
         st.info(f"The model has never seen these characters, so it skipped them: {' '.join(unknown)}")
     if not known:
@@ -122,5 +162,7 @@ st.write(
     "[The best model](https://huggingface.co/majkelo33/bielik-4.5b-beniowski-lora)"
 )
 show_pretrained()
+st.divider()
+show_classifier()
 st.divider()
 show_tadeusz()

@@ -147,9 +147,9 @@ Closed on 2026-12-31 without two things, by Michał's choice: the full rerun of 
 2. Check the input, limit its length and log the time of each request, but not the text.
 3. Pack it in a Docker image that CI builds and tests.
 
-- [ ] Tests cover a good request, an empty one and one that is too long
-- [ ] The image starts from the README alone and answers a health check
-- [ ] The response time is measured with several requests at once
+- [x] Tests cover a good request, an empty one and one that is too long
+- [x] The image starts from the README alone and answers a health check
+- [x] The response time is measured with several requests at once
 
 ## Phase 11: Learning from preferences (optional)
 

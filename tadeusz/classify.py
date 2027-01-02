@@ -17,7 +17,7 @@ from sklearn.metrics import confusion_matrix
 from sklearn.pipeline import Pipeline
 
 from tadeusz.data import ROOT
-from tadeusz.poets import POETS, load_split_texts
+from tadeusz.poets import POETS, even_out, load_split_texts
 
 
 @dataclass(frozen=True)
@@ -53,6 +53,24 @@ def build_classifier(config: TfidfConfig) -> Pipeline:
     return Pipeline([("tfidf", tfidf), ("regression", regression)])
 
 
+def chosen_config() -> TfidfConfig:
+    """The settings that were best on the validation set."""
+    chosen = json.loads((ROOT / "results" / "5_tfidf_val.json").read_text(encoding="utf-8"))["best"]
+    return TfidfConfig(**chosen | {"ngrams": tuple(chosen["ngrams"])})
+
+
+def train_classifier() -> Pipeline:
+    """Train the chosen classifier on the training passages. It takes a second or two."""
+    return build_classifier(chosen_config()).fit(*load_split_texts()["train"])
+
+
+def guess_poet(classifier: Pipeline, text: str) -> dict[str, float]:
+    """The probability of each poet, the likeliest first."""
+    chances = classifier.predict_proba([even_out(text)])[0]  # (poets,)
+    pairs = zip(classifier.classes_, chances, strict=True)
+    return {str(poet): float(chance) for poet, chance in sorted(pairs, key=lambda pair: -pair[1])}
+
+
 def score(true: list[str], guessed: list[str]) -> dict:
     """Macro F1, accuracy, F1 of each poet, and the confusion matrix (rows: true, columns: guessed)."""
     names = list(POETS)
@@ -79,8 +97,7 @@ def strongest_words(classifier: Pipeline, count: int = 12) -> dict[str, list[str
 
 def measure_test() -> None:
     """Train the settings chosen on the validation set again, and save their scores and guesses."""
-    chosen = json.loads((ROOT / "results" / "5_tfidf_val.json").read_text(encoding="utf-8"))["best"]
-    config = TfidfConfig(**chosen | {"ngrams": tuple(chosen["ngrams"])})
+    config = chosen_config()
     result: dict = {"config": asdict(config)}
     for name, hidden_names in (("names_shown", False), ("names_hidden", True)):
         splits = load_split_texts(hidden_names)

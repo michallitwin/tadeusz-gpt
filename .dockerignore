@@ -1,0 +1,11 @@
+# Only what the Dockerfile copies. Keys, notes and checkpoints never get into the image.
+*
+!pyproject.toml
+!uv.lock
+!tadeusz
+!data
+!results/5_tfidf_val.json
+!pan_tadeusz.txt
+!tadeusz_gpt_v2.pt
+!tadeusz_gpt_beniowski.pt
+**/__pycache__
